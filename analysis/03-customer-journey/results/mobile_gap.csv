@@ -1,0 +1,10 @@
+,value
+mobile_carts,8899.0
+mobile_cart_to_order,0.09540397797505337
+desktop_cart_to_order,0.17764325227011793
+mobile_orders,849.0
+extra_orders_if_desktop_rate,731.8473019517794
+mobile_avg_order_value,66.48358068315665
+total_revenue,1047685.54
+avg_order_value,66.48358068315665
+extra_revenue,48655.82914706163

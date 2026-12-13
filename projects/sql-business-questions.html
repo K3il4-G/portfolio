@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL: Answering Business Questions | Keila Payares</title>
+  <meta name="description" content="Seven business questions answered in SQL on a music store's database: joins, CTEs, anti-joins, self-joins and window functions, with each query and its result.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#tools" class="back-link">Tool showcase</a>
+        <p class="eyebrow">Tool showcase · SQL</p>
+        <h1>Answering business questions with SQL</h1>
+        <p class="page-hero__summary">
+          Seven questions a music store's manager might ask, each answered with one query on the store's database.
+          Each one uses a different SQL technique: joins, CTEs, anti-joins, a self-join, ranking and window functions.
+        </p>
+        <ul class="tools"><li>SQL</li><li>SQLite</li><li>CTEs</li><li>Window functions</li></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content">
+
+        <h2>The database</h2>
+        <p>
+          <strong>Chinook</strong> is a widely used sample database of a digital music store, built from real iTunes catalog data and made-up customers and sales.
+          It has 11 related tables: 59 customers in 24 countries, 412 invoices from 2009 to 2013, 3,503 tracks by 275 artists, and the 8 employees who look after the customers.
+          Because the sales are made up, the point here is the SQL, and how a query can show that data isn't what it seems (question 7).
+        </p>
+        <ul class="fix-list">
+          <li><strong>Sales:</strong> Invoice → InvoiceLine → Track, and Invoice → Customer → Employee (the customer's support agent).</li>
+          <li><strong>Catalog:</strong> Track → Album → Artist, plus Genre, MediaType and Playlist.</li>
+        </ul>
+
+        <h2>1. Which countries bring the most revenue?</h2>
+        <p class="answer">
+          The USA, with 13 customers and $523 (22.5% of all sales), then Canada with $304. Revenue per customer barely moves between countries ($38 to $45),
+          so a market's size depends on how many customers it has, not on how much each one spends.
+        </p>
+        <div class="sql-block" data-q="q1"></div>
+
+        <h2>2. Does the catalog match what customers buy?</h2>
+        <p class="answer">
+          Almost exactly. Rock is 37.0% of the catalog and 37.3% of sales; in the ten largest genres, the share of sales is never more than 1.4 points from the share of the catalog.
+          Real stores rarely look like this; it's a first sign that the sales were generated.
+        </p>
+        <div class="sql-block" data-q="q2"></div>
+
+        <h2>3. How much of the catalog has never sold?</h2>
+        <p class="answer">
+          <strong>1,519 of 3,503 tracks (43%)</strong> have never been bought once. A <code>LEFT JOIN</code> that keeps tracks with no matching invoice line finds them,
+          a list a buyer could use to clean up the catalog or promote forgotten titles.
+        </p>
+        <div class="sql-block" data-q="q3"></div>
+
+        <h2>4. How does each support agent perform?</h2>
+        <p class="answer">
+          Three agents handle all customers, all reporting to Nancy Edwards (found by joining the Employee table to itself).
+          Jane Peacock leads with $833, but only because she has more customers: revenue per customer is about $39–40 for all three.
+        </p>
+        <div class="sql-block" data-q="q4"></div>
+
+        <h2>5. Who is the top customer in each big market?</h2>
+        <p class="answer">
+          <code>RANK()</code> inside each country finds the top spender. In the United Kingdom three customers tie at $37.62, and <code>RANK()</code> keeps all three;
+          <code>ROW_NUMBER()</code> would have picked one of them at random, a choice that matters when the list feeds a loyalty campaign.
+        </p>
+        <div class="sql-block" data-q="q5"></div>
+
+        <h2>6. How is revenue trending?</h2>
+        <p class="answer">
+          Flat: between $449 and $481 a year, with 2013 down 5.6% on 2012. <code>LAG()</code> gives the change on the year before, and a running <code>SUM() OVER</code>
+          the total to date: $2,328.60 over five years.
+        </p>
+        <div class="sql-block" data-q="q6"></div>
+
+        <h2>7. How often do customers come back?</h2>
+        <p class="answer">
+          Here the data gives itself away. The gap between a customer's purchases takes only six values (94, 41, 233, 243, 540 and 584 days), and 58 of the 59 customers
+          have exactly 7 purchases on the same cycle. That's a generator's schedule, not human behavior, so no retention analysis should be built on it.
+          The same query on real data would show how quickly customers return.
+        </p>
+        <div class="sql-block" data-q="q7"></div>
+
+        <h2>What this shows</h2>
+        <ul>
+          <li><strong>Turning a question into a query:</strong> each answer starts from what a manager wants to know, not from the tables.</li>
+          <li><strong>The right tool for each step:</strong> CTEs to keep long queries readable, anti-joins for what's missing, window functions for shares, rankings, changes and running totals.</li>
+          <li><strong>Checking the data, not just querying it:</strong> two of the seven answers say more about the data than about the business, and that's worth knowing before building a report on it.</li>
+        </ul>
+        <p>
+          Files: each query's .sql file is linked under its result, and <a href="../analysis/07-sql-showcase/run_queries.py">run_queries.py</a> runs them all and writes the results on this page.
+          Database: <a href="https://github.com/lerocha/chinook-database">Chinook</a> (MIT licence). For SQL on large data in BigQuery, see the <a href="operational-kpis.html">Operational KPIs</a> project.
+        </p>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="python-cleaning-automation.html" class="btn btn--ghost">Python showcase</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../assets/data/sql.js"></script>
+  <script src="../js/sql.js"></script>
+</body>
+</html>

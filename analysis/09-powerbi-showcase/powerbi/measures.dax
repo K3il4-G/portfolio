@@ -1,0 +1,139 @@
+﻿// ============================================================
+// Measures for the Online Retail executive dashboard.
+// Create each one in the _Measures table (Modeling -> New measure).
+// Money is in pounds (£). The fiscal year runs December to November.
+// ============================================================
+
+// ---------- Sales ----------
+Gross Sales = SUM ( fact_sales[revenue] )
+
+Returns = SUM ( fact_returns[return_value] )
+
+Net Revenue = [Gross Sales] - [Returns]
+
+Orders = DISTINCTCOUNT ( fact_sales[invoice] )
+
+Units = SUM ( fact_sales[quantity] )
+
+Avg Order Value = DIVIDE ( [Gross Sales], [Orders] )
+
+Return Rate % = DIVIDE ( [Returns], [Gross Sales] )
+
+// Share of net revenue from the UK, whatever country filter is on the page
+UK Share % =
+DIVIDE (
+    CALCULATE ( [Net Revenue], dim_country[country] = "United Kingdom" ),
+    CALCULATE ( [Net Revenue], REMOVEFILTERS ( dim_country ) )
+)
+
+// ---------- Same period, year before ----------
+Net Revenue PY =
+CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Net Revenue YoY % =
+DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+
+Orders YoY % =
+VAR PY = CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+RETURN DIVIDE ( [Orders] - PY, PY )
+
+Avg Order Value YoY % =
+VAR PY = CALCULATE ( [Avg Order Value], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+RETURN DIVIDE ( [Avg Order Value] - PY, PY )
+
+Customers YoY % =
+VAR PY = CALCULATE ( [Customers], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+RETURN DIVIDE ( [Customers] - PY, PY )
+
+Return Rate Change (pts) =
+VAR PY = CALCULATE ( [Return Rate %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+RETURN IF ( NOT ISBLANK ( PY ), ( [Return Rate %] - PY ) * 100 )
+
+// ---------- Customers ----------
+// Orders without a customer ID are "guest" orders: they count in sales,
+// not in customer numbers.
+Customers = DISTINCTCOUNTNOBLANK ( fact_sales[customer_id] )
+
+Guest Sales =
+CALCULATE ( [Gross Sales], ISBLANK ( fact_sales[customer_id] ) )
+
+// New = first purchase falls inside the dates in the filter.
+// The data starts in Dec 2009, so in FY2010 every customer counts as new.
+New Customers =
+VAR FirstDay = MIN ( dim_date[date] )
+VAR LastDay = MAX ( dim_date[date] )
+RETURN
+    CALCULATE (
+        [Customers],
+        KEEPFILTERS ( dim_customer[first_purchase] >= FirstDay
+            && dim_customer[first_purchase] <= LastDay )
+    )
+
+New Customer Sales =
+VAR FirstDay = MIN ( dim_date[date] )
+VAR LastDay = MAX ( dim_date[date] )
+RETURN
+    CALCULATE (
+        [Gross Sales],
+        KEEPFILTERS ( dim_customer[first_purchase] >= FirstDay
+            && dim_customer[first_purchase] <= LastDay )
+    )
+
+Returning Customer Sales =
+[Gross Sales] - [Guest Sales] - [New Customer Sales]
+
+// Of the customers who bought in the same period a year before,
+// the share who bought again in this period.
+Customers Kept % =
+VAR LastYear =
+    CALCULATETABLE (
+        VALUES ( fact_sales[customer_id] ),
+        SAMEPERIODLASTYEAR ( dim_date[date] ),
+        NOT ISBLANK ( fact_sales[customer_id] )
+    )
+VAR ThisYear =
+    CALCULATETABLE (
+        VALUES ( fact_sales[customer_id] ),
+        NOT ISBLANK ( fact_sales[customer_id] )
+    )
+RETURN DIVIDE ( COUNTROWS ( INTERSECT ( LastYear, ThisYear ) ), COUNTROWS ( LastYear ) )
+
+// ---------- KPI card labels and colors ----------
+// Each card shows its year-over-year change as a reference label.
+// The Label measure only repeats the number; its custom format string adds the words:
+//   % changes: +0.0%" vs last year";-0.0%" vs last year";"no change vs last year"
+//   points:    +0.0" pts vs last year";-0.0" pts vs last year";"no change vs last year"
+// The Color measure returns a hex color, used in the reference label's
+// conditional formatting (Format → Reference label → Color → fx → Field value).
+
+Net Revenue YoY % Label = [Net Revenue YoY %]
+
+Net Revenue YoY % Color =
+// up is good: green when it helps, red when it hurts
+VAR V = [Net Revenue YoY %]
+RETURN SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V > 0, "#1e7b4f", V < 0, "#c0392b", "#7a8ca3" )
+
+Orders YoY % Label = [Orders YoY %]
+
+Orders YoY % Color =
+VAR V = [Orders YoY %]
+RETURN SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V > 0, "#1e7b4f", V < 0, "#c0392b", "#7a8ca3" )
+
+Avg Order Value YoY % Label = [Avg Order Value YoY %]
+
+Avg Order Value YoY % Color =
+VAR V = [Avg Order Value YoY %]
+RETURN SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V > 0, "#1e7b4f", V < 0, "#c0392b", "#7a8ca3" )
+
+Customers YoY % Label = [Customers YoY %]
+
+Customers YoY % Color =
+VAR V = [Customers YoY %]
+RETURN SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V > 0, "#1e7b4f", V < 0, "#c0392b", "#7a8ca3" )
+
+Return Rate Change (pts) Label = [Return Rate Change (pts)]
+
+Return Rate Change (pts) Color =
+// up is bad: a higher return rate shows red
+VAR V = [Return Rate Change (pts)]
+RETURN SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V < 0, "#1e7b4f", V > 0, "#c0392b", "#7a8ca3" )

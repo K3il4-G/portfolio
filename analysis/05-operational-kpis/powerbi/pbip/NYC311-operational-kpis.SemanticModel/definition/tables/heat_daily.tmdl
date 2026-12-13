@@ -1,0 +1,59 @@
+table heat_daily
+	lineageTag: 6ed4dd43-69a5-4e72-a024-ec82774e3025
+
+	column date
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 853a4864-0e5f-4b29-894e-3ac6e766a913
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_mean_c
+		dataType: double
+		formatString: 0.0
+		lineageTag: 28110f50-fad4-472d-8d64-40b07d67139d
+		summarizeBy: none
+		sourceColumn: temp_mean_c
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_min_c
+		dataType: double
+		formatString: 0.0
+		lineageTag: bd141f49-7cc1-41b3-80d2-4f7a03060a5a
+		summarizeBy: none
+		sourceColumn: temp_min_c
+
+		annotation SummarizationSetBy = Automatic
+
+	column heat_requests
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5dcbd1dc-cc78-4f86-9c48-d803bded0c3e
+		summarizeBy: none
+		sourceColumn: heat_requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column within_3d
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4e6d076f-62e4-431f-8cb2-c5a6dec54cfe
+		summarizeBy: none
+		sourceColumn: within_3d
+
+		annotation SummarizationSetBy = Automatic
+
+	partition heat_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "heat_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"temp_mean_c", type number}, {"temp_min_c", type number}, {"heat_requests", Int64.Type}, {"within_3d", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

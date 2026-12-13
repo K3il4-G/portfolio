@@ -1,0 +1,102 @@
+table fact_daily
+	lineageTag: 8a783ed8-50c8-4b05-bfc4-425eccef308f
+
+	column date
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 81ddde22-5a88-46f2-b75d-8709aa6ed3d6
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency
+		dataType: string
+		lineageTag: a53c1b91-eb39-4b6e-856b-7fbfff365890
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_group
+		dataType: string
+		lineageTag: 49eebbc7-1fea-45e5-8699-f8fecf7fda69
+		summarizeBy: none
+		sourceColumn: request_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column requests
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8d0e7351-05be-438b-9341-62afad0012b8
+		summarizeBy: sum
+		sourceColumn: requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column closed_valid
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7770f598-9a85-411d-a81e-a0b6adf5051b
+		summarizeBy: sum
+		sourceColumn: closed_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column within_1d
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7243b8c3-8dbe-4e9e-b0bd-e0952f2474de
+		summarizeBy: sum
+		sourceColumn: within_1d
+
+		annotation SummarizationSetBy = Automatic
+
+	column within_3d
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b35b4d8-c46c-4cf1-808b-d3a56d482ea2
+		summarizeBy: sum
+		sourceColumn: within_3d
+
+		annotation SummarizationSetBy = Automatic
+
+	column within_7d
+		dataType: int64
+		formatString: #,0
+		lineageTag: b0b887fa-18f3-4349-9d9a-55d460ac73cc
+		summarizeBy: sum
+		sourceColumn: within_7d
+
+		annotation SummarizationSetBy = Automatic
+
+	column within_30d
+		dataType: int64
+		formatString: #,0
+		lineageTag: de4f94b9-b790-4a5a-a9d4-098912c351d4
+		summarizeBy: sum
+		sourceColumn: within_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_close_time
+		dataType: int64
+		formatString: #,0
+		lineageTag: 66442a40-f756-44de-9b2e-f127611e348f
+		summarizeBy: sum
+		sourceColumn: no_close_time
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"agency", type text}, {"request_group", type text}, {"requests", Int64.Type}, {"closed_valid", Int64.Type}, {"within_1d", Int64.Type}, {"within_3d", Int64.Type}, {"within_7d", Int64.Type}, {"within_30d", Int64.Type}, {"no_close_time", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

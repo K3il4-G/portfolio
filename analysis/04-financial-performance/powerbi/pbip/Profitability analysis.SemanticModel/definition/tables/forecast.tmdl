@@ -1,0 +1,62 @@
+table forecast
+	lineageTag: 093a3838-f6ad-4b1f-9978-54522ec7bb96
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 65344c51-0716-423a-90fa-78a1e8965d48
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sales
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 4dc3aa3d-495b-446c-868e-bd6d7ca8f22a
+		summarizeBy: sum
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column low
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: ea3d6726-0e47-4544-a70e-6bb2b089b451
+		summarizeBy: sum
+		sourceColumn: low
+
+		annotation SummarizationSetBy = Automatic
+
+	column high
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 5c591930-e3fc-4e16-9f80-c07a9f8d3c07
+		summarizeBy: sum
+		sourceColumn: high
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_profit
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 2117a889-1f68-4800-a3ee-1b070804817e
+		summarizeBy: sum
+		sourceColumn: gross_profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"month", type date}, {"sales", Currency.Type}, {"low", Currency.Type}, {"high", Currency.Type}, {"gross_profit", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

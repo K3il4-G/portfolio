@@ -1,0 +1,58 @@
+table backlog_monthly
+	lineageTag: 0ae0c2dc-c96b-41b3-963b-e24d33fba813
+
+	column agency
+		dataType: string
+		lineageTag: 933589fa-8ec8-48a0-a1b3-f8e4f08ab906
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: ec54b376-7a57-4480-9b3e-10dca37cfa80
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column backlog
+		dataType: int64
+		formatString: #,0
+		lineageTag: b4d255d3-da27-41e5-b6de-93c508a3103e
+		summarizeBy: sum
+		sourceColumn: backlog
+
+		annotation SummarizationSetBy = Automatic
+
+	column aged_backlog
+		dataType: int64
+		formatString: #,0
+		lineageTag: 069f4497-d3f4-4acd-ad47-7a78f3eecf45
+		summarizeBy: sum
+		sourceColumn: aged_backlog
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_1y_plus
+		dataType: int64
+		formatString: #,0
+		lineageTag: c326f032-8244-4f4f-bd0a-87b1684b499a
+		summarizeBy: sum
+		sourceColumn: open_1y_plus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition backlog_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "backlog_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"agency", type text}, {"month_start", type date}, {"backlog", Int64.Type}, {"aged_backlog", Int64.Type}, {"open_1y_plus", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

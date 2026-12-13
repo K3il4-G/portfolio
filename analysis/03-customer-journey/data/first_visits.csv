@@ -1,0 +1,1754 @@
+period,step,pages,searched,device,is_us,channel,visitors,buyers,revenue
+test,Bounce,1,False,desktop,False,Affiliates,1663,0,0.0
+test,Bounce,1,False,desktop,False,Direct,5898,1,88.85
+test,Bounce,1,False,desktop,False,Display,1,0,0.0
+test,Bounce,1,False,desktop,False,Organic Search,28733,1,901.71
+test,Bounce,1,False,desktop,False,Paid Search,116,0,0.0
+test,Bounce,1,False,desktop,False,Referral,3067,1,103.39
+test,Bounce,1,False,desktop,False,Social,11561,1,1518.49
+test,Bounce,1,False,desktop,True,Affiliates,514,0,0.0
+test,Bounce,1,False,desktop,True,Direct,4755,27,7396.18
+test,Bounce,1,False,desktop,True,Display,22,0,0.0
+test,Bounce,1,False,desktop,True,Organic Search,8016,12,7806.34
+test,Bounce,1,False,desktop,True,Paid Search,605,7,677.08
+test,Bounce,1,False,desktop,True,Referral,964,2,101.42
+test,Bounce,1,False,desktop,True,Social,1673,2,53.27
+test,Bounce,1,False,mobile,False,Affiliates,152,0,0.0
+test,Bounce,1,False,mobile,False,Direct,4338,0,0.0
+test,Bounce,1,False,mobile,False,Display,2,0,0.0
+test,Bounce,1,False,mobile,False,Organic Search,12307,0,0.0
+test,Bounce,1,False,mobile,False,Paid Search,45,0,0.0
+test,Bounce,1,False,mobile,False,Referral,375,0,0.0
+test,Bounce,1,False,mobile,False,Social,3754,0,0.0
+test,Bounce,1,False,mobile,True,Affiliates,46,0,0.0
+test,Bounce,1,False,mobile,True,Direct,3605,2,62.97
+test,Bounce,1,False,mobile,True,Display,29,0,0.0
+test,Bounce,1,False,mobile,True,Organic Search,5244,6,314.07
+test,Bounce,1,False,mobile,True,Paid Search,612,5,217.75
+test,Bounce,1,False,mobile,True,Referral,106,0,0.0
+test,Bounce,1,False,mobile,True,Social,804,1,53.99
+test,Bounce,1,False,tablet,False,Affiliates,38,0,0.0
+test,Bounce,1,False,tablet,False,Direct,404,0,0.0
+test,Bounce,1,False,tablet,False,Display,1,0,0.0
+test,Bounce,1,False,tablet,False,Organic Search,1719,0,0.0
+test,Bounce,1,False,tablet,False,Paid Search,7,0,0.0
+test,Bounce,1,False,tablet,False,Referral,52,0,0.0
+test,Bounce,1,False,tablet,False,Social,507,0,0.0
+test,Bounce,1,False,tablet,True,Affiliates,10,0,0.0
+test,Bounce,1,False,tablet,True,Direct,304,2,54.97
+test,Bounce,1,False,tablet,True,Display,3,0,0.0
+test,Bounce,1,False,tablet,True,Organic Search,672,1,21.99
+test,Bounce,1,False,tablet,True,Paid Search,201,1,57.97
+test,Bounce,1,False,tablet,True,Referral,20,0,0.0
+test,Bounce,1,False,tablet,True,Social,115,0,0.0
+test,Bounce,1,True,desktop,False,Direct,33,0,0.0
+test,Bounce,1,True,desktop,False,Referral,23,0,0.0
+test,Bounce,1,True,desktop,False,Social,3,0,0.0
+test,Bounce,1,True,desktop,True,Direct,56,0,0.0
+test,Bounce,1,True,desktop,True,Referral,1,0,0.0
+test,Bounce,1,True,desktop,True,Social,1,0,0.0
+test,Bounce,1,True,mobile,False,Direct,66,0,0.0
+test,Bounce,1,True,mobile,True,Direct,43,0,0.0
+test,Bounce,1,True,mobile,True,Social,2,0,0.0
+test,Bounce,1,True,tablet,False,Direct,3,0,0.0
+test,Bounce,1,True,tablet,False,Referral,2,0,0.0
+test,Bounce,1,True,tablet,True,Direct,7,0,0.0
+test,Browse,10-19,False,desktop,False,Affiliates,18,0,0.0
+test,Browse,10-19,False,desktop,False,Direct,171,0,0.0
+test,Browse,10-19,False,desktop,False,Organic Search,416,0,0.0
+test,Browse,10-19,False,desktop,False,Paid Search,2,0,0.0
+test,Browse,10-19,False,desktop,False,Referral,33,0,0.0
+test,Browse,10-19,False,desktop,False,Social,46,0,0.0
+test,Browse,10-19,False,desktop,True,Affiliates,3,0,0.0
+test,Browse,10-19,False,desktop,True,Direct,125,4,708.55
+test,Browse,10-19,False,desktop,True,Display,3,1,36.98
+test,Browse,10-19,False,desktop,True,Organic Search,413,8,1146.12
+test,Browse,10-19,False,desktop,True,Paid Search,40,1,35.48
+test,Browse,10-19,False,desktop,True,Referral,24,0,0.0
+test,Browse,10-19,False,desktop,True,Social,21,0,0.0
+test,Browse,10-19,False,mobile,False,Affiliates,9,0,0.0
+test,Browse,10-19,False,mobile,False,Direct,87,0,0.0
+test,Browse,10-19,False,mobile,False,Organic Search,182,0,0.0
+test,Browse,10-19,False,mobile,False,Paid Search,2,0,0.0
+test,Browse,10-19,False,mobile,False,Referral,12,0,0.0
+test,Browse,10-19,False,mobile,False,Social,43,0,0.0
+test,Browse,10-19,False,mobile,True,Affiliates,1,0,0.0
+test,Browse,10-19,False,mobile,True,Direct,90,2,336.95
+test,Browse,10-19,False,mobile,True,Display,1,0,0.0
+test,Browse,10-19,False,mobile,True,Organic Search,244,1,76.48
+test,Browse,10-19,False,mobile,True,Paid Search,29,1,92.95
+test,Browse,10-19,False,mobile,True,Referral,19,0,0.0
+test,Browse,10-19,False,mobile,True,Social,12,0,0.0
+test,Browse,10-19,False,tablet,False,Direct,19,0,0.0
+test,Browse,10-19,False,tablet,False,Organic Search,74,0,0.0
+test,Browse,10-19,False,tablet,False,Paid Search,1,0,0.0
+test,Browse,10-19,False,tablet,False,Referral,3,0,0.0
+test,Browse,10-19,False,tablet,False,Social,5,0,0.0
+test,Browse,10-19,False,tablet,True,Direct,16,0,0.0
+test,Browse,10-19,False,tablet,True,Display,1,0,0.0
+test,Browse,10-19,False,tablet,True,Organic Search,61,0,0.0
+test,Browse,10-19,False,tablet,True,Paid Search,8,0,0.0
+test,Browse,10-19,False,tablet,True,Referral,3,0,0.0
+test,Browse,10-19,False,tablet,True,Social,1,0,0.0
+test,Browse,10-19,True,desktop,False,Affiliates,1,0,0.0
+test,Browse,10-19,True,desktop,False,Direct,9,0,0.0
+test,Browse,10-19,True,desktop,False,Display,1,0,0.0
+test,Browse,10-19,True,desktop,False,Organic Search,35,0,0.0
+test,Browse,10-19,True,desktop,False,Referral,5,0,0.0
+test,Browse,10-19,True,desktop,False,Social,7,0,0.0
+test,Browse,10-19,True,desktop,True,Direct,23,4,454.33
+test,Browse,10-19,True,desktop,True,Organic Search,45,0,0.0
+test,Browse,10-19,True,desktop,True,Paid Search,5,0,0.0
+test,Browse,10-19,True,desktop,True,Referral,3,0,0.0
+test,Browse,10-19,True,desktop,True,Social,4,0,0.0
+test,Browse,10-19,True,mobile,False,Affiliates,2,0,0.0
+test,Browse,10-19,True,mobile,False,Direct,13,0,0.0
+test,Browse,10-19,True,mobile,False,Organic Search,54,0,0.0
+test,Browse,10-19,True,mobile,False,Paid Search,2,0,0.0
+test,Browse,10-19,True,mobile,False,Referral,1,0,0.0
+test,Browse,10-19,True,mobile,False,Social,11,0,0.0
+test,Browse,10-19,True,mobile,True,Affiliates,2,0,0.0
+test,Browse,10-19,True,mobile,True,Direct,21,0,0.0
+test,Browse,10-19,True,mobile,True,Organic Search,71,0,0.0
+test,Browse,10-19,True,mobile,True,Paid Search,11,0,0.0
+test,Browse,10-19,True,mobile,True,Referral,2,0,0.0
+test,Browse,10-19,True,mobile,True,Social,2,0,0.0
+test,Browse,10-19,True,tablet,False,Affiliates,1,0,0.0
+test,Browse,10-19,True,tablet,False,Direct,3,0,0.0
+test,Browse,10-19,True,tablet,False,Organic Search,9,0,0.0
+test,Browse,10-19,True,tablet,True,Organic Search,6,0,0.0
+test,Browse,2-3,False,desktop,False,Affiliates,625,0,0.0
+test,Browse,2-3,False,desktop,False,Direct,2267,3,573.09
+test,Browse,2-3,False,desktop,False,Display,2,0,0.0
+test,Browse,2-3,False,desktop,False,Organic Search,7640,3,225.67
+test,Browse,2-3,False,desktop,False,Paid Search,43,0,0.0
+test,Browse,2-3,False,desktop,False,Referral,1188,0,0.0
+test,Browse,2-3,False,desktop,False,Social,3550,0,0.0
+test,Browse,2-3,False,desktop,True,Affiliates,142,0,0.0
+test,Browse,2-3,False,desktop,True,Direct,2255,27,9586.45
+test,Browse,2-3,False,desktop,True,Display,28,0,0.0
+test,Browse,2-3,False,desktop,True,Organic Search,5431,33,3309.66
+test,Browse,2-3,False,desktop,True,Paid Search,455,5,336.73
+test,Browse,2-3,False,desktop,True,Referral,490,0,0.0
+test,Browse,2-3,False,desktop,True,Social,784,0,0.0
+test,Browse,2-3,False,mobile,False,Affiliates,67,0,0.0
+test,Browse,2-3,False,mobile,False,Direct,1439,0,0.0
+test,Browse,2-3,False,mobile,False,Organic Search,3767,0,0.0
+test,Browse,2-3,False,mobile,False,Paid Search,26,0,0.0
+test,Browse,2-3,False,mobile,False,Referral,205,0,0.0
+test,Browse,2-3,False,mobile,False,Social,1183,0,0.0
+test,Browse,2-3,False,mobile,True,Affiliates,33,0,0.0
+test,Browse,2-3,False,mobile,True,Direct,1218,2,34.55
+test,Browse,2-3,False,mobile,True,Display,16,0,0.0
+test,Browse,2-3,False,mobile,True,Organic Search,3006,5,403.02
+test,Browse,2-3,False,mobile,True,Paid Search,367,1,46.57
+test,Browse,2-3,False,mobile,True,Referral,98,0,0.0
+test,Browse,2-3,False,mobile,True,Social,270,0,0.0
+test,Browse,2-3,False,tablet,False,Affiliates,13,0,0.0
+test,Browse,2-3,False,tablet,False,Direct,158,0,0.0
+test,Browse,2-3,False,tablet,False,Organic Search,669,0,0.0
+test,Browse,2-3,False,tablet,False,Paid Search,4,0,0.0
+test,Browse,2-3,False,tablet,False,Referral,27,0,0.0
+test,Browse,2-3,False,tablet,False,Social,148,0,0.0
+test,Browse,2-3,False,tablet,True,Affiliates,4,0,0.0
+test,Browse,2-3,False,tablet,True,Direct,135,1,110.38
+test,Browse,2-3,False,tablet,True,Display,1,0,0.0
+test,Browse,2-3,False,tablet,True,Organic Search,447,3,240.04
+test,Browse,2-3,False,tablet,True,Paid Search,81,0,0.0
+test,Browse,2-3,False,tablet,True,Referral,16,0,0.0
+test,Browse,2-3,False,tablet,True,Social,48,0,0.0
+test,Browse,2-3,True,desktop,False,Affiliates,10,0,0.0
+test,Browse,2-3,True,desktop,False,Direct,102,0,0.0
+test,Browse,2-3,True,desktop,False,Organic Search,284,0,0.0
+test,Browse,2-3,True,desktop,False,Paid Search,13,0,0.0
+test,Browse,2-3,True,desktop,False,Referral,57,0,0.0
+test,Browse,2-3,True,desktop,False,Social,85,0,0.0
+test,Browse,2-3,True,desktop,True,Affiliates,4,0,0.0
+test,Browse,2-3,True,desktop,True,Direct,127,0,0.0
+test,Browse,2-3,True,desktop,True,Display,2,0,0.0
+test,Browse,2-3,True,desktop,True,Organic Search,299,2,76.55
+test,Browse,2-3,True,desktop,True,Paid Search,31,0,0.0
+test,Browse,2-3,True,desktop,True,Referral,33,1,34.59
+test,Browse,2-3,True,desktop,True,Social,48,0,0.0
+test,Browse,2-3,True,mobile,False,Affiliates,5,0,0.0
+test,Browse,2-3,True,mobile,False,Direct,178,0,0.0
+test,Browse,2-3,True,mobile,False,Organic Search,554,0,0.0
+test,Browse,2-3,True,mobile,False,Paid Search,2,0,0.0
+test,Browse,2-3,True,mobile,False,Referral,16,0,0.0
+test,Browse,2-3,True,mobile,False,Social,39,0,0.0
+test,Browse,2-3,True,mobile,True,Affiliates,3,0,0.0
+test,Browse,2-3,True,mobile,True,Direct,125,0,0.0
+test,Browse,2-3,True,mobile,True,Display,2,0,0.0
+test,Browse,2-3,True,mobile,True,Organic Search,526,0,0.0
+test,Browse,2-3,True,mobile,True,Paid Search,83,0,0.0
+test,Browse,2-3,True,mobile,True,Referral,9,0,0.0
+test,Browse,2-3,True,mobile,True,Social,26,0,0.0
+test,Browse,2-3,True,tablet,False,Direct,7,0,0.0
+test,Browse,2-3,True,tablet,False,Organic Search,45,0,0.0
+test,Browse,2-3,True,tablet,False,Referral,2,0,0.0
+test,Browse,2-3,True,tablet,True,Affiliates,1,0,0.0
+test,Browse,2-3,True,tablet,True,Direct,12,0,0.0
+test,Browse,2-3,True,tablet,True,Organic Search,26,0,0.0
+test,Browse,2-3,True,tablet,True,Paid Search,14,0,0.0
+test,Browse,2-3,True,tablet,True,Referral,2,0,0.0
+test,Browse,2-3,True,tablet,True,Social,2,0,0.0
+test,Browse,20+,False,desktop,False,Affiliates,2,0,0.0
+test,Browse,20+,False,desktop,False,Direct,13,0,0.0
+test,Browse,20+,False,desktop,False,Organic Search,30,1,77.9
+test,Browse,20+,False,desktop,False,Paid Search,1,0,0.0
+test,Browse,20+,False,desktop,False,Referral,2,0,0.0
+test,Browse,20+,False,desktop,False,Social,4,0,0.0
+test,Browse,20+,False,desktop,True,Direct,11,0,0.0
+test,Browse,20+,False,desktop,True,Display,1,0,0.0
+test,Browse,20+,False,desktop,True,Organic Search,28,0,0.0
+test,Browse,20+,False,desktop,True,Paid Search,6,0,0.0
+test,Browse,20+,False,desktop,True,Social,3,0,0.0
+test,Browse,20+,False,mobile,False,Direct,10,0,0.0
+test,Browse,20+,False,mobile,False,Organic Search,21,0,0.0
+test,Browse,20+,False,mobile,False,Referral,1,0,0.0
+test,Browse,20+,False,mobile,False,Social,7,0,0.0
+test,Browse,20+,False,mobile,True,Direct,11,0,0.0
+test,Browse,20+,False,mobile,True,Organic Search,14,0,0.0
+test,Browse,20+,False,mobile,True,Paid Search,1,0,0.0
+test,Browse,20+,False,mobile,True,Referral,1,0,0.0
+test,Browse,20+,False,mobile,True,Social,2,0,0.0
+test,Browse,20+,False,tablet,False,Direct,3,0,0.0
+test,Browse,20+,False,tablet,False,Organic Search,6,0,0.0
+test,Browse,20+,False,tablet,False,Social,1,0,0.0
+test,Browse,20+,False,tablet,True,Organic Search,7,0,0.0
+test,Browse,20+,False,tablet,True,Paid Search,3,0,0.0
+test,Browse,20+,False,tablet,True,Social,1,0,0.0
+test,Browse,20+,True,desktop,False,Direct,2,0,0.0
+test,Browse,20+,True,desktop,False,Organic Search,4,0,0.0
+test,Browse,20+,True,desktop,False,Referral,3,0,0.0
+test,Browse,20+,True,desktop,True,Organic Search,4,0,0.0
+test,Browse,20+,True,desktop,True,Paid Search,1,0,0.0
+test,Browse,20+,True,mobile,False,Direct,1,0,0.0
+test,Browse,20+,True,mobile,False,Organic Search,4,0,0.0
+test,Browse,20+,True,mobile,True,Direct,4,0,0.0
+test,Browse,20+,True,mobile,True,Organic Search,5,0,0.0
+test,Browse,20+,True,mobile,True,Paid Search,1,0,0.0
+test,Browse,4-9,False,desktop,False,Affiliates,245,0,0.0
+test,Browse,4-9,False,desktop,False,Direct,1225,4,219.83
+test,Browse,4-9,False,desktop,False,Organic Search,3133,6,2522.61
+test,Browse,4-9,False,desktop,False,Paid Search,21,0,0.0
+test,Browse,4-9,False,desktop,False,Referral,454,0,0.0
+test,Browse,4-9,False,desktop,False,Social,543,0,0.0
+test,Browse,4-9,False,desktop,True,Affiliates,55,0,0.0
+test,Browse,4-9,False,desktop,True,Direct,1168,19,3024.66
+test,Browse,4-9,False,desktop,True,Display,19,1,75.69
+test,Browse,4-9,False,desktop,True,Organic Search,3492,26,2873.04
+test,Browse,4-9,False,desktop,True,Paid Search,310,2,142.25
+test,Browse,4-9,False,desktop,True,Referral,244,1,34.59
+test,Browse,4-9,False,desktop,True,Social,245,0,0.0
+test,Browse,4-9,False,mobile,False,Affiliates,53,0,0.0
+test,Browse,4-9,False,mobile,False,Direct,627,1,44.98
+test,Browse,4-9,False,mobile,False,Organic Search,1440,0,0.0
+test,Browse,4-9,False,mobile,False,Paid Search,10,0,0.0
+test,Browse,4-9,False,mobile,False,Referral,99,0,0.0
+test,Browse,4-9,False,mobile,False,Social,457,0,0.0
+test,Browse,4-9,False,mobile,True,Affiliates,21,0,0.0
+test,Browse,4-9,False,mobile,True,Direct,677,2,55.97
+test,Browse,4-9,False,mobile,True,Display,11,0,0.0
+test,Browse,4-9,False,mobile,True,Organic Search,1778,5,267.05
+test,Browse,4-9,False,mobile,True,Paid Search,279,0,0.0
+test,Browse,4-9,False,mobile,True,Referral,77,0,0.0
+test,Browse,4-9,False,mobile,True,Social,106,0,0.0
+test,Browse,4-9,False,tablet,False,Affiliates,1,0,0.0
+test,Browse,4-9,False,tablet,False,Direct,103,0,0.0
+test,Browse,4-9,False,tablet,False,Display,1,0,0.0
+test,Browse,4-9,False,tablet,False,Organic Search,308,0,0.0
+test,Browse,4-9,False,tablet,False,Paid Search,3,0,0.0
+test,Browse,4-9,False,tablet,False,Referral,19,0,0.0
+test,Browse,4-9,False,tablet,False,Social,34,0,0.0
+test,Browse,4-9,False,tablet,True,Affiliates,2,0,0.0
+test,Browse,4-9,False,tablet,True,Direct,72,1,26.99
+test,Browse,4-9,False,tablet,True,Organic Search,262,1,67.97
+test,Browse,4-9,False,tablet,True,Paid Search,71,0,0.0
+test,Browse,4-9,False,tablet,True,Referral,22,0,0.0
+test,Browse,4-9,False,tablet,True,Social,16,0,0.0
+test,Browse,4-9,True,desktop,False,Affiliates,11,0,0.0
+test,Browse,4-9,True,desktop,False,Direct,90,0,0.0
+test,Browse,4-9,True,desktop,False,Organic Search,317,0,0.0
+test,Browse,4-9,True,desktop,False,Paid Search,4,0,0.0
+test,Browse,4-9,True,desktop,False,Referral,54,0,0.0
+test,Browse,4-9,True,desktop,False,Social,103,0,0.0
+test,Browse,4-9,True,desktop,True,Affiliates,3,0,0.0
+test,Browse,4-9,True,desktop,True,Direct,133,8,346.9
+test,Browse,4-9,True,desktop,True,Display,7,0,0.0
+test,Browse,4-9,True,desktop,True,Organic Search,412,2,416.88
+test,Browse,4-9,True,desktop,True,Paid Search,34,0,0.0
+test,Browse,4-9,True,desktop,True,Referral,47,0,0.0
+test,Browse,4-9,True,desktop,True,Social,59,0,0.0
+test,Browse,4-9,True,mobile,False,Affiliates,9,0,0.0
+test,Browse,4-9,True,mobile,False,Direct,121,0,0.0
+test,Browse,4-9,True,mobile,False,Organic Search,403,0,0.0
+test,Browse,4-9,True,mobile,False,Paid Search,4,0,0.0
+test,Browse,4-9,True,mobile,False,Referral,6,0,0.0
+test,Browse,4-9,True,mobile,False,Social,37,0,0.0
+test,Browse,4-9,True,mobile,True,Affiliates,2,0,0.0
+test,Browse,4-9,True,mobile,True,Direct,104,1,61.97
+test,Browse,4-9,True,mobile,True,Display,4,0,0.0
+test,Browse,4-9,True,mobile,True,Organic Search,534,0,0.0
+test,Browse,4-9,True,mobile,True,Paid Search,72,0,0.0
+test,Browse,4-9,True,mobile,True,Referral,15,0,0.0
+test,Browse,4-9,True,mobile,True,Social,16,0,0.0
+test,Browse,4-9,True,tablet,False,Affiliates,1,0,0.0
+test,Browse,4-9,True,tablet,False,Direct,7,0,0.0
+test,Browse,4-9,True,tablet,False,Organic Search,40,0,0.0
+test,Browse,4-9,True,tablet,False,Referral,1,0,0.0
+test,Browse,4-9,True,tablet,False,Social,3,0,0.0
+test,Browse,4-9,True,tablet,True,Direct,18,0,0.0
+test,Browse,4-9,True,tablet,True,Organic Search,46,0,0.0
+test,Browse,4-9,True,tablet,True,Paid Search,9,0,0.0
+test,Cart,1,False,desktop,False,Direct,9,0,0.0
+test,Cart,1,False,desktop,False,Organic Search,1,0,0.0
+test,Cart,1,False,desktop,False,Social,1,0,0.0
+test,Cart,1,False,desktop,True,Direct,17,0,0.0
+test,Cart,1,False,desktop,True,Social,3,0,0.0
+test,Cart,1,False,mobile,False,Direct,7,0,0.0
+test,Cart,1,False,mobile,False,Organic Search,9,0,0.0
+test,Cart,1,False,mobile,False,Social,3,0,0.0
+test,Cart,1,False,mobile,True,Organic Search,6,0,0.0
+test,Cart,1,False,mobile,True,Social,2,0,0.0
+test,Cart,1,False,tablet,False,Direct,1,0,0.0
+test,Cart,1,False,tablet,False,Social,1,0,0.0
+test,Cart,1,False,tablet,True,Direct,2,0,0.0
+test,Cart,1,False,tablet,True,Organic Search,1,0,0.0
+test,Cart,10-19,False,desktop,False,Affiliates,19,0,0.0
+test,Cart,10-19,False,desktop,False,Direct,109,0,0.0
+test,Cart,10-19,False,desktop,False,Organic Search,335,5,771.62
+test,Cart,10-19,False,desktop,False,Paid Search,2,0,0.0
+test,Cart,10-19,False,desktop,False,Referral,16,0,0.0
+test,Cart,10-19,False,desktop,False,Social,26,0,0.0
+test,Cart,10-19,False,desktop,True,Affiliates,3,0,0.0
+test,Cart,10-19,False,desktop,True,Direct,103,8,737.65
+test,Cart,10-19,False,desktop,True,Display,8,2,296.99
+test,Cart,10-19,False,desktop,True,Organic Search,359,20,1252.46
+test,Cart,10-19,False,desktop,True,Paid Search,43,4,596.05
+test,Cart,10-19,False,desktop,True,Referral,6,0,0.0
+test,Cart,10-19,False,desktop,True,Social,10,0,0.0
+test,Cart,10-19,False,mobile,False,Direct,53,0,0.0
+test,Cart,10-19,False,mobile,False,Organic Search,124,0,0.0
+test,Cart,10-19,False,mobile,False,Paid Search,1,0,0.0
+test,Cart,10-19,False,mobile,False,Referral,5,0,0.0
+test,Cart,10-19,False,mobile,False,Social,18,0,0.0
+test,Cart,10-19,False,mobile,True,Direct,36,1,19.99
+test,Cart,10-19,False,mobile,True,Display,1,0,0.0
+test,Cart,10-19,False,mobile,True,Organic Search,145,7,205.87
+test,Cart,10-19,False,mobile,True,Paid Search,25,1,40.98
+test,Cart,10-19,False,mobile,True,Referral,1,0,0.0
+test,Cart,10-19,False,mobile,True,Social,5,0,0.0
+test,Cart,10-19,False,tablet,False,Direct,6,0,0.0
+test,Cart,10-19,False,tablet,False,Organic Search,25,1,15.98
+test,Cart,10-19,False,tablet,False,Social,2,0,0.0
+test,Cart,10-19,False,tablet,True,Direct,10,0,0.0
+test,Cart,10-19,False,tablet,True,Organic Search,30,2,56.74
+test,Cart,10-19,False,tablet,True,Paid Search,5,0,0.0
+test,Cart,10-19,True,desktop,False,Affiliates,3,0,0.0
+test,Cart,10-19,True,desktop,False,Direct,16,0,0.0
+test,Cart,10-19,True,desktop,False,Organic Search,18,0,0.0
+test,Cart,10-19,True,desktop,False,Referral,2,0,0.0
+test,Cart,10-19,True,desktop,False,Social,5,0,0.0
+test,Cart,10-19,True,desktop,True,Direct,14,2,1150.6
+test,Cart,10-19,True,desktop,True,Display,2,0,0.0
+test,Cart,10-19,True,desktop,True,Organic Search,25,2,539.2
+test,Cart,10-19,True,desktop,True,Paid Search,5,0,0.0
+test,Cart,10-19,True,mobile,False,Affiliates,1,0,0.0
+test,Cart,10-19,True,mobile,False,Direct,16,0,0.0
+test,Cart,10-19,True,mobile,False,Organic Search,45,0,0.0
+test,Cart,10-19,True,mobile,True,Direct,13,0,0.0
+test,Cart,10-19,True,mobile,True,Organic Search,54,1,13.98
+test,Cart,10-19,True,mobile,True,Paid Search,9,0,0.0
+test,Cart,10-19,True,mobile,True,Social,3,0,0.0
+test,Cart,10-19,True,tablet,False,Direct,1,0,0.0
+test,Cart,10-19,True,tablet,False,Organic Search,4,0,0.0
+test,Cart,10-19,True,tablet,True,Direct,1,0,0.0
+test,Cart,10-19,True,tablet,True,Organic Search,5,0,0.0
+test,Cart,10-19,True,tablet,True,Paid Search,1,0,0.0
+test,Cart,10-19,True,tablet,True,Social,1,0,0.0
+test,Cart,2-3,False,desktop,False,Affiliates,8,0,0.0
+test,Cart,2-3,False,desktop,False,Direct,35,0,0.0
+test,Cart,2-3,False,desktop,False,Organic Search,74,0,0.0
+test,Cart,2-3,False,desktop,False,Referral,5,0,0.0
+test,Cart,2-3,False,desktop,False,Social,24,0,0.0
+test,Cart,2-3,False,desktop,True,Affiliates,2,0,0.0
+test,Cart,2-3,False,desktop,True,Direct,38,2,54.97
+test,Cart,2-3,False,desktop,True,Organic Search,43,0,0.0
+test,Cart,2-3,False,desktop,True,Paid Search,1,0,0.0
+test,Cart,2-3,False,desktop,True,Referral,1,1,36.59
+test,Cart,2-3,False,desktop,True,Social,34,0,0.0
+test,Cart,2-3,False,mobile,False,Affiliates,1,0,0.0
+test,Cart,2-3,False,mobile,False,Direct,30,0,0.0
+test,Cart,2-3,False,mobile,False,Organic Search,44,0,0.0
+test,Cart,2-3,False,mobile,False,Referral,2,0,0.0
+test,Cart,2-3,False,mobile,False,Social,32,0,0.0
+test,Cart,2-3,False,mobile,True,Direct,21,0,0.0
+test,Cart,2-3,False,mobile,True,Organic Search,29,0,0.0
+test,Cart,2-3,False,mobile,True,Paid Search,1,0,0.0
+test,Cart,2-3,False,mobile,True,Referral,5,0,0.0
+test,Cart,2-3,False,mobile,True,Social,15,0,0.0
+test,Cart,2-3,False,tablet,False,Direct,1,0,0.0
+test,Cart,2-3,False,tablet,False,Organic Search,6,0,0.0
+test,Cart,2-3,False,tablet,False,Social,4,0,0.0
+test,Cart,2-3,False,tablet,True,Direct,3,0,0.0
+test,Cart,2-3,False,tablet,True,Organic Search,7,0,0.0
+test,Cart,2-3,False,tablet,True,Paid Search,1,0,0.0
+test,Cart,2-3,False,tablet,True,Social,4,0,0.0
+test,Cart,20+,False,desktop,False,Affiliates,1,0,0.0
+test,Cart,20+,False,desktop,False,Direct,48,0,0.0
+test,Cart,20+,False,desktop,False,Organic Search,175,3,113.84
+test,Cart,20+,False,desktop,False,Paid Search,1,0,0.0
+test,Cart,20+,False,desktop,False,Referral,6,0,0.0
+test,Cart,20+,False,desktop,False,Social,14,0,0.0
+test,Cart,20+,False,desktop,True,Direct,83,10,1778.46
+test,Cart,20+,False,desktop,True,Organic Search,230,27,3304.65
+test,Cart,20+,False,desktop,True,Paid Search,27,0,0.0
+test,Cart,20+,False,desktop,True,Referral,6,0,0.0
+test,Cart,20+,False,desktop,True,Social,12,0,0.0
+test,Cart,20+,False,mobile,False,Affiliates,1,0,0.0
+test,Cart,20+,False,mobile,False,Direct,24,0,0.0
+test,Cart,20+,False,mobile,False,Organic Search,51,0,0.0
+test,Cart,20+,False,mobile,False,Referral,8,0,0.0
+test,Cart,20+,False,mobile,False,Social,7,0,0.0
+test,Cart,20+,False,mobile,True,Affiliates,1,0,0.0
+test,Cart,20+,False,mobile,True,Direct,17,0,0.0
+test,Cart,20+,False,mobile,True,Organic Search,56,3,76.95
+test,Cart,20+,False,mobile,True,Paid Search,6,0,0.0
+test,Cart,20+,False,mobile,True,Referral,3,0,0.0
+test,Cart,20+,False,mobile,True,Social,1,0,0.0
+test,Cart,20+,False,tablet,False,Direct,1,0,0.0
+test,Cart,20+,False,tablet,False,Organic Search,14,0,0.0
+test,Cart,20+,False,tablet,False,Referral,1,0,0.0
+test,Cart,20+,False,tablet,False,Social,1,0,0.0
+test,Cart,20+,False,tablet,True,Direct,5,0,0.0
+test,Cart,20+,False,tablet,True,Display,1,0,0.0
+test,Cart,20+,False,tablet,True,Organic Search,18,3,147.79
+test,Cart,20+,False,tablet,True,Paid Search,8,0,0.0
+test,Cart,20+,False,tablet,True,Referral,2,0,0.0
+test,Cart,20+,True,desktop,False,Affiliates,1,0,0.0
+test,Cart,20+,True,desktop,False,Direct,2,0,0.0
+test,Cart,20+,True,desktop,False,Organic Search,10,0,0.0
+test,Cart,20+,True,desktop,False,Referral,1,0,0.0
+test,Cart,20+,True,desktop,False,Social,1,0,0.0
+test,Cart,20+,True,desktop,True,Affiliates,1,0,0.0
+test,Cart,20+,True,desktop,True,Direct,18,2,182.34
+test,Cart,20+,True,desktop,True,Organic Search,23,1,142.75
+test,Cart,20+,True,desktop,True,Referral,1,0,0.0
+test,Cart,20+,True,desktop,True,Social,1,0,0.0
+test,Cart,20+,True,mobile,False,Direct,10,0,0.0
+test,Cart,20+,True,mobile,False,Organic Search,15,0,0.0
+test,Cart,20+,True,mobile,False,Referral,1,0,0.0
+test,Cart,20+,True,mobile,False,Social,1,0,0.0
+test,Cart,20+,True,mobile,True,Direct,6,0,0.0
+test,Cart,20+,True,mobile,True,Organic Search,26,0,0.0
+test,Cart,20+,True,mobile,True,Paid Search,3,0,0.0
+test,Cart,20+,True,tablet,False,Direct,1,0,0.0
+test,Cart,20+,True,tablet,False,Organic Search,4,0,0.0
+test,Cart,20+,True,tablet,True,Organic Search,1,0,0.0
+test,Cart,20+,True,tablet,True,Paid Search,1,0,0.0
+test,Cart,4-9,False,desktop,False,Affiliates,63,0,0.0
+test,Cart,4-9,False,desktop,False,Direct,193,2,289.27
+test,Cart,4-9,False,desktop,False,Organic Search,521,0,0.0
+test,Cart,4-9,False,desktop,False,Paid Search,1,0,0.0
+test,Cart,4-9,False,desktop,False,Referral,41,0,0.0
+test,Cart,4-9,False,desktop,False,Social,60,1,49.99
+test,Cart,4-9,False,desktop,True,Affiliates,9,0,0.0
+test,Cart,4-9,False,desktop,True,Direct,170,19,2837.9
+test,Cart,4-9,False,desktop,True,Display,3,1,36.98
+test,Cart,4-9,False,desktop,True,Organic Search,379,18,907.08
+test,Cart,4-9,False,desktop,True,Paid Search,44,2,42.98
+test,Cart,4-9,False,desktop,True,Referral,11,0,0.0
+test,Cart,4-9,False,desktop,True,Social,30,1,20.97
+test,Cart,4-9,False,mobile,False,Affiliates,6,0,0.0
+test,Cart,4-9,False,mobile,False,Direct,90,0,0.0
+test,Cart,4-9,False,mobile,False,Organic Search,205,0,0.0
+test,Cart,4-9,False,mobile,False,Paid Search,1,0,0.0
+test,Cart,4-9,False,mobile,False,Referral,10,0,0.0
+test,Cart,4-9,False,mobile,False,Social,38,0,0.0
+test,Cart,4-9,False,mobile,True,Affiliates,4,0,0.0
+test,Cart,4-9,False,mobile,True,Direct,61,1,17.29
+test,Cart,4-9,False,mobile,True,Display,3,0,0.0
+test,Cart,4-9,False,mobile,True,Organic Search,176,6,254.0
+test,Cart,4-9,False,mobile,True,Paid Search,21,0,0.0
+test,Cart,4-9,False,mobile,True,Referral,4,0,0.0
+test,Cart,4-9,False,mobile,True,Social,11,0,0.0
+test,Cart,4-9,False,tablet,False,Direct,10,0,0.0
+test,Cart,4-9,False,tablet,False,Organic Search,23,0,0.0
+test,Cart,4-9,False,tablet,False,Referral,2,0,0.0
+test,Cart,4-9,False,tablet,False,Social,3,0,0.0
+test,Cart,4-9,False,tablet,True,Direct,8,0,0.0
+test,Cart,4-9,False,tablet,True,Organic Search,20,2,115.44
+test,Cart,4-9,False,tablet,True,Paid Search,3,0,0.0
+test,Cart,4-9,False,tablet,True,Social,3,0,0.0
+test,Cart,4-9,True,desktop,False,Direct,6,0,0.0
+test,Cart,4-9,True,desktop,False,Organic Search,15,0,0.0
+test,Cart,4-9,True,desktop,False,Referral,2,0,0.0
+test,Cart,4-9,True,desktop,False,Social,2,0,0.0
+test,Cart,4-9,True,desktop,True,Direct,14,1,77.18
+test,Cart,4-9,True,desktop,True,Display,1,0,0.0
+test,Cart,4-9,True,desktop,True,Organic Search,16,0,0.0
+test,Cart,4-9,True,desktop,True,Paid Search,2,0,0.0
+test,Cart,4-9,True,mobile,False,Direct,6,0,0.0
+test,Cart,4-9,True,mobile,False,Organic Search,25,0,0.0
+test,Cart,4-9,True,mobile,False,Referral,1,0,0.0
+test,Cart,4-9,True,mobile,False,Social,5,0,0.0
+test,Cart,4-9,True,mobile,True,Affiliates,1,0,0.0
+test,Cart,4-9,True,mobile,True,Direct,8,0,0.0
+test,Cart,4-9,True,mobile,True,Organic Search,34,0,0.0
+test,Cart,4-9,True,mobile,True,Paid Search,4,0,0.0
+test,Cart,4-9,True,mobile,True,Social,1,0,0.0
+test,Cart,4-9,True,tablet,False,Organic Search,1,0,0.0
+test,Cart,4-9,True,tablet,True,Direct,3,1,13.96
+test,Cart,4-9,True,tablet,True,Organic Search,2,0,0.0
+test,Checkout,1,False,desktop,False,Direct,1,0,0.0
+test,Checkout,10-19,False,desktop,False,Affiliates,9,0,0.0
+test,Checkout,10-19,False,desktop,False,Direct,105,2,52.97
+test,Checkout,10-19,False,desktop,False,Organic Search,264,2,261.06
+test,Checkout,10-19,False,desktop,False,Paid Search,2,0,0.0
+test,Checkout,10-19,False,desktop,False,Referral,10,0,0.0
+test,Checkout,10-19,False,desktop,False,Social,22,0,0.0
+test,Checkout,10-19,False,desktop,True,Affiliates,1,0,0.0
+test,Checkout,10-19,False,desktop,True,Direct,68,8,2493.47
+test,Checkout,10-19,False,desktop,True,Organic Search,111,14,1503.29
+test,Checkout,10-19,False,desktop,True,Paid Search,9,2,476.25
+test,Checkout,10-19,False,desktop,True,Referral,2,1,16.29
+test,Checkout,10-19,False,desktop,True,Social,13,2,81.58
+test,Checkout,10-19,False,mobile,False,Direct,52,0,0.0
+test,Checkout,10-19,False,mobile,False,Organic Search,90,0,0.0
+test,Checkout,10-19,False,mobile,False,Referral,2,0,0.0
+test,Checkout,10-19,False,mobile,False,Social,9,0,0.0
+test,Checkout,10-19,False,mobile,True,Direct,15,1,24.98
+test,Checkout,10-19,False,mobile,True,Organic Search,57,3,76.95
+test,Checkout,10-19,False,mobile,True,Paid Search,4,1,57.99
+test,Checkout,10-19,False,mobile,True,Referral,1,0,0.0
+test,Checkout,10-19,False,mobile,True,Social,1,0,0.0
+test,Checkout,10-19,False,tablet,False,Direct,3,0,0.0
+test,Checkout,10-19,False,tablet,False,Organic Search,9,0,0.0
+test,Checkout,10-19,False,tablet,False,Referral,1,0,0.0
+test,Checkout,10-19,False,tablet,False,Social,1,0,0.0
+test,Checkout,10-19,False,tablet,True,Direct,4,0,0.0
+test,Checkout,10-19,False,tablet,True,Organic Search,5,0,0.0
+test,Checkout,10-19,False,tablet,True,Paid Search,1,0,0.0
+test,Checkout,10-19,True,desktop,False,Affiliates,1,0,0.0
+test,Checkout,10-19,True,desktop,False,Direct,5,1,4.5
+test,Checkout,10-19,True,desktop,False,Organic Search,13,0,0.0
+test,Checkout,10-19,True,desktop,False,Referral,1,0,0.0
+test,Checkout,10-19,True,desktop,False,Social,1,0,0.0
+test,Checkout,10-19,True,desktop,True,Direct,6,0,0.0
+test,Checkout,10-19,True,desktop,True,Organic Search,7,1,11.5
+test,Checkout,10-19,True,desktop,True,Paid Search,1,0,0.0
+test,Checkout,10-19,True,mobile,False,Direct,9,0,0.0
+test,Checkout,10-19,True,mobile,False,Organic Search,15,0,0.0
+test,Checkout,10-19,True,mobile,True,Direct,7,0,0.0
+test,Checkout,10-19,True,mobile,True,Organic Search,10,1,29.94
+test,Checkout,10-19,True,mobile,True,Paid Search,1,0,0.0
+test,Checkout,10-19,True,tablet,False,Direct,2,0,0.0
+test,Checkout,10-19,True,tablet,False,Organic Search,1,0,0.0
+test,Checkout,10-19,True,tablet,True,Organic Search,1,0,0.0
+test,Checkout,2-3,False,desktop,False,Direct,3,0,0.0
+test,Checkout,2-3,False,mobile,False,Direct,1,0,0.0
+test,Checkout,2-3,False,mobile,True,Direct,1,0,0.0
+test,Checkout,20+,False,desktop,False,Affiliates,2,0,0.0
+test,Checkout,20+,False,desktop,False,Direct,54,0,0.0
+test,Checkout,20+,False,desktop,False,Organic Search,191,5,1193.25
+test,Checkout,20+,False,desktop,False,Referral,7,0,0.0
+test,Checkout,20+,False,desktop,False,Social,14,0,0.0
+test,Checkout,20+,False,desktop,True,Affiliates,1,0,0.0
+test,Checkout,20+,False,desktop,True,Direct,26,6,2554.55
+test,Checkout,20+,False,desktop,True,Organic Search,81,12,2264.72
+test,Checkout,20+,False,desktop,True,Paid Search,10,1,7.39
+test,Checkout,20+,False,desktop,True,Social,3,0,0.0
+test,Checkout,20+,False,mobile,False,Direct,20,0,0.0
+test,Checkout,20+,False,mobile,False,Organic Search,34,0,0.0
+test,Checkout,20+,False,mobile,False,Social,2,0,0.0
+test,Checkout,20+,False,mobile,True,Affiliates,1,0,0.0
+test,Checkout,20+,False,mobile,True,Direct,6,0,0.0
+test,Checkout,20+,False,mobile,True,Organic Search,29,2,201.17
+test,Checkout,20+,False,mobile,True,Paid Search,6,1,11.99
+test,Checkout,20+,False,mobile,True,Referral,2,0,0.0
+test,Checkout,20+,False,mobile,True,Social,1,0,0.0
+test,Checkout,20+,False,tablet,False,Direct,5,0,0.0
+test,Checkout,20+,False,tablet,False,Organic Search,4,0,0.0
+test,Checkout,20+,False,tablet,True,Direct,2,0,0.0
+test,Checkout,20+,False,tablet,True,Organic Search,6,0,0.0
+test,Checkout,20+,False,tablet,True,Paid Search,1,0,0.0
+test,Checkout,20+,True,desktop,False,Affiliates,2,0,0.0
+test,Checkout,20+,True,desktop,False,Direct,3,1,2336.65
+test,Checkout,20+,True,desktop,False,Organic Search,11,1,124.98
+test,Checkout,20+,True,desktop,False,Referral,1,0,0.0
+test,Checkout,20+,True,desktop,False,Social,2,0,0.0
+test,Checkout,20+,True,desktop,True,Affiliates,2,0,0.0
+test,Checkout,20+,True,desktop,True,Direct,8,0,0.0
+test,Checkout,20+,True,desktop,True,Organic Search,10,3,168.36
+test,Checkout,20+,True,desktop,True,Paid Search,3,0,0.0
+test,Checkout,20+,True,mobile,False,Direct,4,0,0.0
+test,Checkout,20+,True,mobile,False,Organic Search,11,0,0.0
+test,Checkout,20+,True,mobile,False,Referral,1,0,0.0
+test,Checkout,20+,True,mobile,False,Social,1,0,0.0
+test,Checkout,20+,True,mobile,True,Affiliates,1,0,0.0
+test,Checkout,20+,True,mobile,True,Direct,2,1,34.79
+test,Checkout,20+,True,mobile,True,Organic Search,21,1,27.99
+test,Checkout,20+,True,mobile,True,Paid Search,3,1,798.08
+test,Checkout,20+,True,tablet,False,Direct,1,0,0.0
+test,Checkout,20+,True,tablet,False,Organic Search,1,0,0.0
+test,Checkout,4-9,False,desktop,False,Affiliates,4,0,0.0
+test,Checkout,4-9,False,desktop,False,Direct,52,2,147.64
+test,Checkout,4-9,False,desktop,False,Organic Search,62,0,0.0
+test,Checkout,4-9,False,desktop,False,Referral,4,0,0.0
+test,Checkout,4-9,False,desktop,False,Social,6,0,0.0
+test,Checkout,4-9,False,desktop,True,Direct,24,1,40.59
+test,Checkout,4-9,False,desktop,True,Organic Search,13,0,0.0
+test,Checkout,4-9,False,desktop,True,Paid Search,1,0,0.0
+test,Checkout,4-9,False,desktop,True,Referral,1,0,0.0
+test,Checkout,4-9,False,desktop,True,Social,1,0,0.0
+test,Checkout,4-9,False,mobile,False,Direct,35,0,0.0
+test,Checkout,4-9,False,mobile,False,Organic Search,18,0,0.0
+test,Checkout,4-9,False,mobile,False,Referral,1,0,0.0
+test,Checkout,4-9,False,mobile,False,Social,2,0,0.0
+test,Checkout,4-9,False,mobile,True,Direct,10,0,0.0
+test,Checkout,4-9,False,mobile,True,Organic Search,8,0,0.0
+test,Checkout,4-9,False,mobile,True,Paid Search,2,0,0.0
+test,Checkout,4-9,False,mobile,True,Social,1,0,0.0
+test,Checkout,4-9,False,tablet,False,Direct,2,0,0.0
+test,Checkout,4-9,False,tablet,False,Organic Search,2,0,0.0
+test,Checkout,4-9,False,tablet,True,Direct,3,1,16.99
+test,Checkout,4-9,False,tablet,True,Organic Search,1,0,0.0
+test,Checkout,4-9,True,desktop,True,Direct,1,0,0.0
+test,Checkout,4-9,True,desktop,True,Organic Search,1,0,0.0
+test,Checkout,4-9,True,mobile,False,Organic Search,1,0,0.0
+test,Checkout,4-9,True,mobile,True,Direct,2,0,0.0
+test,Product,1,False,desktop,False,Direct,3,0,0.0
+test,Product,1,False,mobile,False,Direct,1,0,0.0
+test,Product,1,False,mobile,False,Referral,1,0,0.0
+test,Product,10-19,False,desktop,False,Affiliates,22,0,0.0
+test,Product,10-19,False,desktop,False,Direct,236,1,20.99
+test,Product,10-19,False,desktop,False,Display,1,0,0.0
+test,Product,10-19,False,desktop,False,Organic Search,733,0,0.0
+test,Product,10-19,False,desktop,False,Paid Search,4,0,0.0
+test,Product,10-19,False,desktop,False,Referral,45,0,0.0
+test,Product,10-19,False,desktop,False,Social,73,0,0.0
+test,Product,10-19,False,desktop,True,Affiliates,6,0,0.0
+test,Product,10-19,False,desktop,True,Direct,244,3,480.35
+test,Product,10-19,False,desktop,True,Display,4,0,0.0
+test,Product,10-19,False,desktop,True,Organic Search,871,23,8639.01
+test,Product,10-19,False,desktop,True,Paid Search,99,2,154.86
+test,Product,10-19,False,desktop,True,Referral,27,0,0.0
+test,Product,10-19,False,desktop,True,Social,26,0,0.0
+test,Product,10-19,False,mobile,False,Affiliates,5,0,0.0
+test,Product,10-19,False,mobile,False,Direct,122,0,0.0
+test,Product,10-19,False,mobile,False,Organic Search,222,0,0.0
+test,Product,10-19,False,mobile,False,Paid Search,5,0,0.0
+test,Product,10-19,False,mobile,False,Referral,13,0,0.0
+test,Product,10-19,False,mobile,False,Social,29,0,0.0
+test,Product,10-19,False,mobile,True,Direct,105,0,0.0
+test,Product,10-19,False,mobile,True,Display,1,0,0.0
+test,Product,10-19,False,mobile,True,Organic Search,291,2,39.98
+test,Product,10-19,False,mobile,True,Paid Search,55,1,9.99
+test,Product,10-19,False,mobile,True,Referral,7,0,0.0
+test,Product,10-19,False,mobile,True,Social,20,0,0.0
+test,Product,10-19,False,tablet,False,Direct,9,0,0.0
+test,Product,10-19,False,tablet,False,Organic Search,44,0,0.0
+test,Product,10-19,False,tablet,False,Referral,1,0,0.0
+test,Product,10-19,False,tablet,False,Social,1,0,0.0
+test,Product,10-19,False,tablet,True,Direct,17,0,0.0
+test,Product,10-19,False,tablet,True,Display,1,0,0.0
+test,Product,10-19,False,tablet,True,Organic Search,48,0,0.0
+test,Product,10-19,False,tablet,True,Paid Search,9,0,0.0
+test,Product,10-19,False,tablet,True,Referral,2,0,0.0
+test,Product,10-19,False,tablet,True,Social,1,0,0.0
+test,Product,10-19,True,desktop,False,Affiliates,1,0,0.0
+test,Product,10-19,True,desktop,False,Direct,21,0,0.0
+test,Product,10-19,True,desktop,False,Organic Search,42,0,0.0
+test,Product,10-19,True,desktop,False,Referral,8,0,0.0
+test,Product,10-19,True,desktop,False,Social,3,0,0.0
+test,Product,10-19,True,desktop,True,Direct,21,1,555.6
+test,Product,10-19,True,desktop,True,Organic Search,53,1,523.61
+test,Product,10-19,True,desktop,True,Paid Search,7,0,0.0
+test,Product,10-19,True,desktop,True,Referral,3,0,0.0
+test,Product,10-19,True,desktop,True,Social,2,0,0.0
+test,Product,10-19,True,mobile,False,Affiliates,1,0,0.0
+test,Product,10-19,True,mobile,False,Direct,28,0,0.0
+test,Product,10-19,True,mobile,False,Organic Search,55,0,0.0
+test,Product,10-19,True,mobile,False,Referral,1,0,0.0
+test,Product,10-19,True,mobile,False,Social,6,0,0.0
+test,Product,10-19,True,mobile,True,Affiliates,3,0,0.0
+test,Product,10-19,True,mobile,True,Direct,20,0,0.0
+test,Product,10-19,True,mobile,True,Display,1,0,0.0
+test,Product,10-19,True,mobile,True,Organic Search,97,0,0.0
+test,Product,10-19,True,mobile,True,Paid Search,16,0,0.0
+test,Product,10-19,True,mobile,True,Referral,2,0,0.0
+test,Product,10-19,True,mobile,True,Social,7,0,0.0
+test,Product,10-19,True,tablet,False,Direct,1,0,0.0
+test,Product,10-19,True,tablet,False,Organic Search,15,0,0.0
+test,Product,10-19,True,tablet,True,Affiliates,1,0,0.0
+test,Product,10-19,True,tablet,True,Direct,3,0,0.0
+test,Product,10-19,True,tablet,True,Organic Search,8,0,0.0
+test,Product,2-3,False,desktop,False,Affiliates,18,0,0.0
+test,Product,2-3,False,desktop,False,Direct,125,0,0.0
+test,Product,2-3,False,desktop,False,Organic Search,670,0,0.0
+test,Product,2-3,False,desktop,False,Paid Search,4,0,0.0
+test,Product,2-3,False,desktop,False,Referral,22,0,0.0
+test,Product,2-3,False,desktop,False,Social,51,0,0.0
+test,Product,2-3,False,desktop,True,Affiliates,5,0,0.0
+test,Product,2-3,False,desktop,True,Direct,133,0,0.0
+test,Product,2-3,False,desktop,True,Display,2,0,0.0
+test,Product,2-3,False,desktop,True,Organic Search,384,4,538.64
+test,Product,2-3,False,desktop,True,Paid Search,28,1,83.99
+test,Product,2-3,False,desktop,True,Referral,11,0,0.0
+test,Product,2-3,False,desktop,True,Social,46,0,0.0
+test,Product,2-3,False,mobile,False,Direct,192,0,0.0
+test,Product,2-3,False,mobile,False,Organic Search,469,1,23.99
+test,Product,2-3,False,mobile,False,Referral,5,0,0.0
+test,Product,2-3,False,mobile,False,Social,36,0,0.0
+test,Product,2-3,False,mobile,True,Direct,76,0,0.0
+test,Product,2-3,False,mobile,True,Display,1,0,0.0
+test,Product,2-3,False,mobile,True,Organic Search,299,0,0.0
+test,Product,2-3,False,mobile,True,Paid Search,22,0,0.0
+test,Product,2-3,False,mobile,True,Social,18,0,0.0
+test,Product,2-3,False,tablet,False,Direct,3,0,0.0
+test,Product,2-3,False,tablet,False,Organic Search,44,0,0.0
+test,Product,2-3,False,tablet,False,Referral,1,0,0.0
+test,Product,2-3,False,tablet,False,Social,2,0,0.0
+test,Product,2-3,False,tablet,True,Direct,13,0,0.0
+test,Product,2-3,False,tablet,True,Organic Search,25,0,0.0
+test,Product,2-3,False,tablet,True,Paid Search,4,0,0.0
+test,Product,2-3,False,tablet,True,Referral,1,0,0.0
+test,Product,2-3,False,tablet,True,Social,2,0,0.0
+test,Product,2-3,True,desktop,False,Direct,10,0,0.0
+test,Product,2-3,True,desktop,False,Organic Search,11,0,0.0
+test,Product,2-3,True,desktop,False,Referral,1,0,0.0
+test,Product,2-3,True,desktop,True,Direct,8,0,0.0
+test,Product,2-3,True,desktop,True,Display,1,0,0.0
+test,Product,2-3,True,desktop,True,Organic Search,4,0,0.0
+test,Product,2-3,True,desktop,True,Social,2,0,0.0
+test,Product,2-3,True,mobile,False,Direct,4,0,0.0
+test,Product,2-3,True,mobile,False,Organic Search,17,0,0.0
+test,Product,2-3,True,mobile,False,Paid Search,1,0,0.0
+test,Product,2-3,True,mobile,False,Social,1,0,0.0
+test,Product,2-3,True,mobile,True,Direct,7,0,0.0
+test,Product,2-3,True,mobile,True,Organic Search,7,0,0.0
+test,Product,2-3,True,mobile,True,Paid Search,2,0,0.0
+test,Product,2-3,True,mobile,True,Social,1,0,0.0
+test,Product,2-3,True,tablet,False,Direct,1,0,0.0
+test,Product,2-3,True,tablet,False,Organic Search,1,0,0.0
+test,Product,2-3,True,tablet,True,Organic Search,1,0,0.0
+test,Product,20+,False,desktop,False,Affiliates,5,0,0.0
+test,Product,20+,False,desktop,False,Direct,95,0,0.0
+test,Product,20+,False,desktop,False,Organic Search,230,0,0.0
+test,Product,20+,False,desktop,False,Paid Search,3,0,0.0
+test,Product,20+,False,desktop,False,Referral,12,0,0.0
+test,Product,20+,False,desktop,False,Social,18,0,0.0
+test,Product,20+,False,desktop,True,Direct,73,3,1487.46
+test,Product,20+,False,desktop,True,Display,1,0,0.0
+test,Product,20+,False,desktop,True,Organic Search,225,3,471.09
+test,Product,20+,False,desktop,True,Paid Search,28,0,0.0
+test,Product,20+,False,desktop,True,Referral,11,1,63.97
+test,Product,20+,False,desktop,True,Social,8,0,0.0
+test,Product,20+,False,mobile,False,Direct,24,0,0.0
+test,Product,20+,False,mobile,False,Organic Search,50,0,0.0
+test,Product,20+,False,mobile,False,Paid Search,4,0,0.0
+test,Product,20+,False,mobile,False,Referral,3,0,0.0
+test,Product,20+,False,mobile,False,Social,13,0,0.0
+test,Product,20+,False,mobile,True,Direct,26,0,0.0
+test,Product,20+,False,mobile,True,Organic Search,65,2,43.83
+test,Product,20+,False,mobile,True,Paid Search,17,0,0.0
+test,Product,20+,False,mobile,True,Referral,5,0,0.0
+test,Product,20+,False,mobile,True,Social,6,0,0.0
+test,Product,20+,False,tablet,False,Direct,5,0,0.0
+test,Product,20+,False,tablet,False,Organic Search,15,0,0.0
+test,Product,20+,False,tablet,False,Paid Search,2,0,0.0
+test,Product,20+,False,tablet,False,Referral,2,0,0.0
+test,Product,20+,False,tablet,True,Direct,6,0,0.0
+test,Product,20+,False,tablet,True,Organic Search,12,0,0.0
+test,Product,20+,False,tablet,True,Paid Search,1,0,0.0
+test,Product,20+,False,tablet,True,Social,2,0,0.0
+test,Product,20+,True,desktop,False,Direct,6,0,0.0
+test,Product,20+,True,desktop,False,Organic Search,13,0,0.0
+test,Product,20+,True,desktop,False,Social,4,0,0.0
+test,Product,20+,True,desktop,True,Direct,4,0,0.0
+test,Product,20+,True,desktop,True,Organic Search,16,1,78.47
+test,Product,20+,True,desktop,True,Paid Search,4,0,0.0
+test,Product,20+,True,desktop,True,Referral,2,0,0.0
+test,Product,20+,True,desktop,True,Social,1,0,0.0
+test,Product,20+,True,mobile,False,Direct,6,0,0.0
+test,Product,20+,True,mobile,False,Organic Search,22,0,0.0
+test,Product,20+,True,mobile,False,Social,1,0,0.0
+test,Product,20+,True,mobile,True,Direct,7,0,0.0
+test,Product,20+,True,mobile,True,Organic Search,20,0,0.0
+test,Product,20+,True,mobile,True,Paid Search,6,0,0.0
+test,Product,20+,True,mobile,True,Referral,2,0,0.0
+test,Product,20+,True,mobile,True,Social,2,0,0.0
+test,Product,20+,True,tablet,False,Direct,1,0,0.0
+test,Product,20+,True,tablet,False,Organic Search,6,0,0.0
+test,Product,20+,True,tablet,True,Organic Search,2,0,0.0
+test,Product,20+,True,tablet,True,Paid Search,1,0,0.0
+test,Product,4-9,False,desktop,False,Affiliates,85,0,0.0
+test,Product,4-9,False,desktop,False,Direct,463,3,184.7
+test,Product,4-9,False,desktop,False,Display,1,0,0.0
+test,Product,4-9,False,desktop,False,Organic Search,1372,1,72.95
+test,Product,4-9,False,desktop,False,Paid Search,7,0,0.0
+test,Product,4-9,False,desktop,False,Referral,112,0,0.0
+test,Product,4-9,False,desktop,False,Social,151,0,0.0
+test,Product,4-9,False,desktop,True,Affiliates,18,0,0.0
+test,Product,4-9,False,desktop,True,Direct,454,13,5714.61
+test,Product,4-9,False,desktop,True,Display,20,0,0.0
+test,Product,4-9,False,desktop,True,Organic Search,1563,24,1641.39
+test,Product,4-9,False,desktop,True,Paid Search,175,3,100.74
+test,Product,4-9,False,desktop,True,Referral,57,0,0.0
+test,Product,4-9,False,desktop,True,Social,72,0,0.0
+test,Product,4-9,False,mobile,False,Affiliates,6,0,0.0
+test,Product,4-9,False,mobile,False,Direct,286,0,0.0
+test,Product,4-9,False,mobile,False,Organic Search,592,0,0.0
+test,Product,4-9,False,mobile,False,Paid Search,12,0,0.0
+test,Product,4-9,False,mobile,False,Referral,33,0,0.0
+test,Product,4-9,False,mobile,False,Social,136,0,0.0
+test,Product,4-9,False,mobile,True,Affiliates,4,0,0.0
+test,Product,4-9,False,mobile,True,Direct,206,1,17.99
+test,Product,4-9,False,mobile,True,Display,3,0,0.0
+test,Product,4-9,False,mobile,True,Organic Search,687,2,149.74
+test,Product,4-9,False,mobile,True,Paid Search,111,2,43.98
+test,Product,4-9,False,mobile,True,Referral,23,0,0.0
+test,Product,4-9,False,mobile,True,Social,35,0,0.0
+test,Product,4-9,False,tablet,False,Affiliates,1,0,0.0
+test,Product,4-9,False,tablet,False,Direct,30,0,0.0
+test,Product,4-9,False,tablet,False,Organic Search,76,0,0.0
+test,Product,4-9,False,tablet,False,Referral,4,0,0.0
+test,Product,4-9,False,tablet,False,Social,7,0,0.0
+test,Product,4-9,False,tablet,True,Affiliates,1,0,0.0
+test,Product,4-9,False,tablet,True,Direct,22,0,0.0
+test,Product,4-9,False,tablet,True,Organic Search,74,0,0.0
+test,Product,4-9,False,tablet,True,Paid Search,13,0,0.0
+test,Product,4-9,False,tablet,True,Referral,2,0,0.0
+test,Product,4-9,False,tablet,True,Social,4,0,0.0
+test,Product,4-9,True,desktop,False,Affiliates,3,0,0.0
+test,Product,4-9,True,desktop,False,Direct,30,0,0.0
+test,Product,4-9,True,desktop,False,Organic Search,83,0,0.0
+test,Product,4-9,True,desktop,False,Referral,5,0,0.0
+test,Product,4-9,True,desktop,False,Social,10,0,0.0
+test,Product,4-9,True,desktop,True,Affiliates,1,0,0.0
+test,Product,4-9,True,desktop,True,Direct,35,2,774.4
+test,Product,4-9,True,desktop,True,Display,2,0,0.0
+test,Product,4-9,True,desktop,True,Organic Search,122,2,35.91
+test,Product,4-9,True,desktop,True,Paid Search,8,0,0.0
+test,Product,4-9,True,desktop,True,Referral,4,0,0.0
+test,Product,4-9,True,desktop,True,Social,5,0,0.0
+test,Product,4-9,True,mobile,False,Direct,39,0,0.0
+test,Product,4-9,True,mobile,False,Organic Search,109,0,0.0
+test,Product,4-9,True,mobile,False,Paid Search,1,0,0.0
+test,Product,4-9,True,mobile,False,Referral,3,0,0.0
+test,Product,4-9,True,mobile,False,Social,12,0,0.0
+test,Product,4-9,True,mobile,True,Direct,49,0,0.0
+test,Product,4-9,True,mobile,True,Display,2,0,0.0
+test,Product,4-9,True,mobile,True,Organic Search,164,0,0.0
+test,Product,4-9,True,mobile,True,Paid Search,23,0,0.0
+test,Product,4-9,True,mobile,True,Referral,1,0,0.0
+test,Product,4-9,True,mobile,True,Social,4,0,0.0
+test,Product,4-9,True,tablet,False,Direct,4,0,0.0
+test,Product,4-9,True,tablet,False,Organic Search,9,0,0.0
+test,Product,4-9,True,tablet,True,Direct,5,0,0.0
+test,Product,4-9,True,tablet,True,Organic Search,11,0,0.0
+test,Product,4-9,True,tablet,True,Paid Search,3,0,0.0
+test,Product,4-9,True,tablet,True,Social,2,0,0.0
+train,Bounce,1,False,desktop,False,Affiliates,2457,0,0.0
+train,Bounce,1,False,desktop,False,Direct,8254,1,145.92
+train,Bounce,1,False,desktop,False,Display,55,0,0.0
+train,Bounce,1,False,desktop,False,Organic Search,39004,6,8110.81
+train,Bounce,1,False,desktop,False,Paid Search,181,0,0.0
+train,Bounce,1,False,desktop,False,Referral,3234,0,0.0
+train,Bounce,1,False,desktop,False,Social,100095,0,0.0
+train,Bounce,1,False,desktop,True,Affiliates,806,0,0.0
+train,Bounce,1,False,desktop,True,Direct,8032,42,12120.15
+train,Bounce,1,False,desktop,True,Display,335,1,99.69
+train,Bounce,1,False,desktop,True,Organic Search,10557,18,2501.96
+train,Bounce,1,False,desktop,True,Paid Search,1255,11,455.27
+train,Bounce,1,False,desktop,True,Referral,1151,1,532.89
+train,Bounce,1,False,desktop,True,Social,7068,1,36.98
+train,Bounce,1,False,mobile,False,Affiliates,125,0,0.0
+train,Bounce,1,False,mobile,False,Direct,5353,0,0.0
+train,Bounce,1,False,mobile,False,Display,6,0,0.0
+train,Bounce,1,False,mobile,False,Organic Search,14249,0,0.0
+train,Bounce,1,False,mobile,False,Paid Search,526,0,0.0
+train,Bounce,1,False,mobile,False,Referral,639,0,0.0
+train,Bounce,1,False,mobile,False,Social,5388,0,0.0
+train,Bounce,1,False,mobile,True,Affiliates,53,0,0.0
+train,Bounce,1,False,mobile,True,Direct,5592,9,1790.82
+train,Bounce,1,False,mobile,True,Display,46,0,0.0
+train,Bounce,1,False,mobile,True,Organic Search,6027,4,73.47
+train,Bounce,1,False,mobile,True,Paid Search,922,3,90.44
+train,Bounce,1,False,mobile,True,Referral,195,0,0.0
+train,Bounce,1,False,mobile,True,Social,772,0,0.0
+train,Bounce,1,False,tablet,False,Affiliates,29,0,0.0
+train,Bounce,1,False,tablet,False,Direct,606,0,0.0
+train,Bounce,1,False,tablet,False,Display,5,0,0.0
+train,Bounce,1,False,tablet,False,Organic Search,2412,0,0.0
+train,Bounce,1,False,tablet,False,Paid Search,61,0,0.0
+train,Bounce,1,False,tablet,False,Referral,77,0,0.0
+train,Bounce,1,False,tablet,False,Social,1008,0,0.0
+train,Bounce,1,False,tablet,True,Affiliates,9,0,0.0
+train,Bounce,1,False,tablet,True,Direct,508,0,0.0
+train,Bounce,1,False,tablet,True,Display,9,0,0.0
+train,Bounce,1,False,tablet,True,Organic Search,890,1,24.99
+train,Bounce,1,False,tablet,True,Paid Search,287,2,230.89
+train,Bounce,1,False,tablet,True,Referral,36,0,0.0
+train,Bounce,1,False,tablet,True,Social,201,0,0.0
+train,Bounce,1,True,desktop,False,Direct,40,0,0.0
+train,Bounce,1,True,desktop,False,Organic Search,2,0,0.0
+train,Bounce,1,True,desktop,False,Referral,20,0,0.0
+train,Bounce,1,True,desktop,False,Social,2,0,0.0
+train,Bounce,1,True,desktop,True,Direct,65,1,266.96
+train,Bounce,1,True,desktop,True,Organic Search,1,0,0.0
+train,Bounce,1,True,desktop,True,Referral,2,0,0.0
+train,Bounce,1,True,desktop,True,Social,16,0,0.0
+train,Bounce,1,True,mobile,False,Direct,63,0,0.0
+train,Bounce,1,True,mobile,False,Social,2,0,0.0
+train,Bounce,1,True,mobile,True,Direct,89,1,13.68
+train,Bounce,1,True,mobile,True,Social,4,0,0.0
+train,Bounce,1,True,tablet,False,Direct,11,0,0.0
+train,Bounce,1,True,tablet,True,Direct,6,0,0.0
+train,Bounce,1,True,tablet,True,Social,1,0,0.0
+train,Browse,10-19,False,desktop,False,Affiliates,51,0,0.0
+train,Browse,10-19,False,desktop,False,Direct,293,1,701.39
+train,Browse,10-19,False,desktop,False,Display,3,0,0.0
+train,Browse,10-19,False,desktop,False,Organic Search,859,0,0.0
+train,Browse,10-19,False,desktop,False,Paid Search,6,0,0.0
+train,Browse,10-19,False,desktop,False,Referral,96,0,0.0
+train,Browse,10-19,False,desktop,False,Social,156,0,0.0
+train,Browse,10-19,False,desktop,True,Affiliates,12,0,0.0
+train,Browse,10-19,False,desktop,True,Direct,296,9,1276.58
+train,Browse,10-19,False,desktop,True,Display,24,0,0.0
+train,Browse,10-19,False,desktop,True,Organic Search,1006,6,549.64
+train,Browse,10-19,False,desktop,True,Paid Search,123,3,181.94
+train,Browse,10-19,False,desktop,True,Referral,57,1,602.99
+train,Browse,10-19,False,desktop,True,Social,78,0,0.0
+train,Browse,10-19,False,mobile,False,Affiliates,7,0,0.0
+train,Browse,10-19,False,mobile,False,Direct,121,0,0.0
+train,Browse,10-19,False,mobile,False,Organic Search,339,0,0.0
+train,Browse,10-19,False,mobile,False,Paid Search,2,0,0.0
+train,Browse,10-19,False,mobile,False,Referral,33,0,0.0
+train,Browse,10-19,False,mobile,False,Social,92,0,0.0
+train,Browse,10-19,False,mobile,True,Affiliates,5,0,0.0
+train,Browse,10-19,False,mobile,True,Direct,145,1,10.99
+train,Browse,10-19,False,mobile,True,Display,6,0,0.0
+train,Browse,10-19,False,mobile,True,Organic Search,547,1,13.48
+train,Browse,10-19,False,mobile,True,Paid Search,100,1,40.0
+train,Browse,10-19,False,mobile,True,Referral,31,0,0.0
+train,Browse,10-19,False,mobile,True,Social,29,0,0.0
+train,Browse,10-19,False,tablet,False,Affiliates,2,0,0.0
+train,Browse,10-19,False,tablet,False,Direct,26,0,0.0
+train,Browse,10-19,False,tablet,False,Organic Search,118,1,102.46
+train,Browse,10-19,False,tablet,False,Referral,5,0,0.0
+train,Browse,10-19,False,tablet,False,Social,4,0,0.0
+train,Browse,10-19,False,tablet,True,Direct,32,0,0.0
+train,Browse,10-19,False,tablet,True,Display,1,0,0.0
+train,Browse,10-19,False,tablet,True,Organic Search,141,0,0.0
+train,Browse,10-19,False,tablet,True,Paid Search,32,0,0.0
+train,Browse,10-19,False,tablet,True,Referral,6,0,0.0
+train,Browse,10-19,False,tablet,True,Social,10,0,0.0
+train,Browse,10-19,True,desktop,False,Affiliates,2,0,0.0
+train,Browse,10-19,True,desktop,False,Direct,20,0,0.0
+train,Browse,10-19,True,desktop,False,Organic Search,123,0,0.0
+train,Browse,10-19,True,desktop,False,Paid Search,1,0,0.0
+train,Browse,10-19,True,desktop,False,Referral,8,0,0.0
+train,Browse,10-19,True,desktop,False,Social,20,0,0.0
+train,Browse,10-19,True,desktop,True,Affiliates,2,0,0.0
+train,Browse,10-19,True,desktop,True,Direct,30,0,0.0
+train,Browse,10-19,True,desktop,True,Display,5,0,0.0
+train,Browse,10-19,True,desktop,True,Organic Search,140,0,0.0
+train,Browse,10-19,True,desktop,True,Paid Search,25,0,0.0
+train,Browse,10-19,True,desktop,True,Referral,12,0,0.0
+train,Browse,10-19,True,desktop,True,Social,16,0,0.0
+train,Browse,10-19,True,mobile,False,Affiliates,1,0,0.0
+train,Browse,10-19,True,mobile,False,Direct,18,0,0.0
+train,Browse,10-19,True,mobile,False,Organic Search,120,0,0.0
+train,Browse,10-19,True,mobile,False,Paid Search,1,0,0.0
+train,Browse,10-19,True,mobile,False,Referral,11,0,0.0
+train,Browse,10-19,True,mobile,False,Social,14,0,0.0
+train,Browse,10-19,True,mobile,True,Affiliates,2,0,0.0
+train,Browse,10-19,True,mobile,True,Direct,38,1,38.99
+train,Browse,10-19,True,mobile,True,Display,2,0,0.0
+train,Browse,10-19,True,mobile,True,Organic Search,176,0,0.0
+train,Browse,10-19,True,mobile,True,Paid Search,31,0,0.0
+train,Browse,10-19,True,mobile,True,Referral,4,0,0.0
+train,Browse,10-19,True,mobile,True,Social,9,0,0.0
+train,Browse,10-19,True,tablet,False,Direct,3,0,0.0
+train,Browse,10-19,True,tablet,False,Organic Search,30,0,0.0
+train,Browse,10-19,True,tablet,False,Social,3,0,0.0
+train,Browse,10-19,True,tablet,True,Direct,6,0,0.0
+train,Browse,10-19,True,tablet,True,Organic Search,21,0,0.0
+train,Browse,10-19,True,tablet,True,Paid Search,5,0,0.0
+train,Browse,10-19,True,tablet,True,Referral,1,0,0.0
+train,Browse,10-19,True,tablet,True,Social,3,0,0.0
+train,Browse,2-3,False,desktop,False,Affiliates,1180,0,0.0
+train,Browse,2-3,False,desktop,False,Direct,2907,1,1251.33
+train,Browse,2-3,False,desktop,False,Display,3,0,0.0
+train,Browse,2-3,False,desktop,False,Organic Search,12018,5,505.88
+train,Browse,2-3,False,desktop,False,Paid Search,87,0,0.0
+train,Browse,2-3,False,desktop,False,Referral,1696,1,260.46
+train,Browse,2-3,False,desktop,False,Social,45501,0,0.0
+train,Browse,2-3,False,desktop,True,Affiliates,353,1,30.99
+train,Browse,2-3,False,desktop,True,Direct,3347,46,13121.65
+train,Browse,2-3,False,desktop,True,Display,162,3,384.86
+train,Browse,2-3,False,desktop,True,Organic Search,8166,47,8965.14
+train,Browse,2-3,False,desktop,True,Paid Search,952,8,1957.82
+train,Browse,2-3,False,desktop,True,Referral,807,3,1636.54
+train,Browse,2-3,False,desktop,True,Social,3668,2,47.96
+train,Browse,2-3,False,mobile,False,Affiliates,93,0,0.0
+train,Browse,2-3,False,mobile,False,Direct,1970,0,0.0
+train,Browse,2-3,False,mobile,False,Display,2,0,0.0
+train,Browse,2-3,False,mobile,False,Organic Search,5324,1,24.99
+train,Browse,2-3,False,mobile,False,Paid Search,67,0,0.0
+train,Browse,2-3,False,mobile,False,Referral,310,0,0.0
+train,Browse,2-3,False,mobile,False,Social,1903,0,0.0
+train,Browse,2-3,False,mobile,True,Affiliates,38,0,0.0
+train,Browse,2-3,False,mobile,True,Direct,1820,9,2160.17
+train,Browse,2-3,False,mobile,True,Display,48,0,0.0
+train,Browse,2-3,False,mobile,True,Organic Search,4299,8,366.82
+train,Browse,2-3,False,mobile,True,Paid Search,639,6,231.42
+train,Browse,2-3,False,mobile,True,Referral,227,0,0.0
+train,Browse,2-3,False,mobile,True,Social,440,0,0.0
+train,Browse,2-3,False,tablet,False,Affiliates,11,0,0.0
+train,Browse,2-3,False,tablet,False,Direct,224,0,0.0
+train,Browse,2-3,False,tablet,False,Display,2,0,0.0
+train,Browse,2-3,False,tablet,False,Organic Search,1029,0,0.0
+train,Browse,2-3,False,tablet,False,Paid Search,15,0,0.0
+train,Browse,2-3,False,tablet,False,Referral,37,0,0.0
+train,Browse,2-3,False,tablet,False,Social,257,0,0.0
+train,Browse,2-3,False,tablet,True,Affiliates,3,0,0.0
+train,Browse,2-3,False,tablet,True,Direct,231,2,76.96
+train,Browse,2-3,False,tablet,True,Display,2,0,0.0
+train,Browse,2-3,False,tablet,True,Organic Search,615,2,79.38
+train,Browse,2-3,False,tablet,True,Paid Search,149,1,27.38
+train,Browse,2-3,False,tablet,True,Referral,34,0,0.0
+train,Browse,2-3,False,tablet,True,Social,96,0,0.0
+train,Browse,2-3,True,desktop,False,Affiliates,16,0,0.0
+train,Browse,2-3,True,desktop,False,Direct,170,0,0.0
+train,Browse,2-3,True,desktop,False,Organic Search,515,1,24.8
+train,Browse,2-3,True,desktop,False,Paid Search,4,0,0.0
+train,Browse,2-3,True,desktop,False,Referral,54,0,0.0
+train,Browse,2-3,True,desktop,False,Social,139,0,0.0
+train,Browse,2-3,True,desktop,True,Affiliates,13,0,0.0
+train,Browse,2-3,True,desktop,True,Direct,165,1,29.99
+train,Browse,2-3,True,desktop,True,Display,8,0,0.0
+train,Browse,2-3,True,desktop,True,Organic Search,549,1,26.99
+train,Browse,2-3,True,desktop,True,Paid Search,47,0,0.0
+train,Browse,2-3,True,desktop,True,Referral,45,0,0.0
+train,Browse,2-3,True,desktop,True,Social,87,0,0.0
+train,Browse,2-3,True,mobile,False,Affiliates,9,0,0.0
+train,Browse,2-3,True,mobile,False,Direct,205,0,0.0
+train,Browse,2-3,True,mobile,False,Organic Search,661,0,0.0
+train,Browse,2-3,True,mobile,False,Paid Search,7,0,0.0
+train,Browse,2-3,True,mobile,False,Referral,27,0,0.0
+train,Browse,2-3,True,mobile,False,Social,32,0,0.0
+train,Browse,2-3,True,mobile,True,Affiliates,6,0,0.0
+train,Browse,2-3,True,mobile,True,Direct,199,2,217.96
+train,Browse,2-3,True,mobile,True,Display,4,0,0.0
+train,Browse,2-3,True,mobile,True,Organic Search,693,1,17.49
+train,Browse,2-3,True,mobile,True,Paid Search,67,1,63.17
+train,Browse,2-3,True,mobile,True,Referral,15,0,0.0
+train,Browse,2-3,True,mobile,True,Social,27,0,0.0
+train,Browse,2-3,True,tablet,False,Direct,17,0,0.0
+train,Browse,2-3,True,tablet,False,Organic Search,68,0,0.0
+train,Browse,2-3,True,tablet,False,Referral,1,0,0.0
+train,Browse,2-3,True,tablet,False,Social,2,0,0.0
+train,Browse,2-3,True,tablet,True,Direct,20,0,0.0
+train,Browse,2-3,True,tablet,True,Organic Search,63,0,0.0
+train,Browse,2-3,True,tablet,True,Paid Search,7,0,0.0
+train,Browse,2-3,True,tablet,True,Referral,2,0,0.0
+train,Browse,2-3,True,tablet,True,Social,5,0,0.0
+train,Browse,20+,False,desktop,False,Affiliates,2,0,0.0
+train,Browse,20+,False,desktop,False,Direct,19,0,0.0
+train,Browse,20+,False,desktop,False,Organic Search,81,0,0.0
+train,Browse,20+,False,desktop,False,Referral,8,0,0.0
+train,Browse,20+,False,desktop,False,Social,26,0,0.0
+train,Browse,20+,False,desktop,True,Affiliates,1,0,0.0
+train,Browse,20+,False,desktop,True,Direct,19,1,57.99
+train,Browse,20+,False,desktop,True,Display,1,0,0.0
+train,Browse,20+,False,desktop,True,Organic Search,53,0,0.0
+train,Browse,20+,False,desktop,True,Paid Search,19,0,0.0
+train,Browse,20+,False,desktop,True,Referral,2,0,0.0
+train,Browse,20+,False,desktop,True,Social,2,0,0.0
+train,Browse,20+,False,mobile,False,Direct,12,0,0.0
+train,Browse,20+,False,mobile,False,Display,1,0,0.0
+train,Browse,20+,False,mobile,False,Organic Search,34,0,0.0
+train,Browse,20+,False,mobile,False,Referral,3,0,0.0
+train,Browse,20+,False,mobile,False,Social,12,0,0.0
+train,Browse,20+,False,mobile,True,Affiliates,1,0,0.0
+train,Browse,20+,False,mobile,True,Direct,15,1,3.53
+train,Browse,20+,False,mobile,True,Organic Search,56,0,0.0
+train,Browse,20+,False,mobile,True,Paid Search,13,0,0.0
+train,Browse,20+,False,mobile,True,Referral,4,0,0.0
+train,Browse,20+,False,mobile,True,Social,4,0,0.0
+train,Browse,20+,False,tablet,False,Affiliates,1,0,0.0
+train,Browse,20+,False,tablet,False,Direct,6,0,0.0
+train,Browse,20+,False,tablet,False,Organic Search,26,0,0.0
+train,Browse,20+,False,tablet,False,Social,1,0,0.0
+train,Browse,20+,False,tablet,True,Direct,3,0,0.0
+train,Browse,20+,False,tablet,True,Organic Search,15,0,0.0
+train,Browse,20+,False,tablet,True,Paid Search,4,0,0.0
+train,Browse,20+,False,tablet,True,Social,1,0,0.0
+train,Browse,20+,True,desktop,False,Affiliates,1,0,0.0
+train,Browse,20+,True,desktop,False,Direct,3,0,0.0
+train,Browse,20+,True,desktop,False,Organic Search,8,0,0.0
+train,Browse,20+,True,desktop,False,Social,2,0,0.0
+train,Browse,20+,True,desktop,True,Direct,4,0,0.0
+train,Browse,20+,True,desktop,True,Organic Search,6,0,0.0
+train,Browse,20+,True,desktop,True,Paid Search,1,0,0.0
+train,Browse,20+,True,desktop,True,Referral,1,0,0.0
+train,Browse,20+,True,desktop,True,Social,1,0,0.0
+train,Browse,20+,True,mobile,False,Direct,1,0,0.0
+train,Browse,20+,True,mobile,False,Organic Search,12,0,0.0
+train,Browse,20+,True,mobile,False,Referral,1,0,0.0
+train,Browse,20+,True,mobile,False,Social,1,0,0.0
+train,Browse,20+,True,mobile,True,Direct,3,0,0.0
+train,Browse,20+,True,mobile,True,Organic Search,20,0,0.0
+train,Browse,20+,True,mobile,True,Paid Search,2,0,0.0
+train,Browse,20+,True,mobile,True,Social,2,0,0.0
+train,Browse,20+,True,tablet,False,Organic Search,6,0,0.0
+train,Browse,20+,True,tablet,False,Referral,1,0,0.0
+train,Browse,20+,True,tablet,True,Direct,1,0,0.0
+train,Browse,20+,True,tablet,True,Organic Search,7,0,0.0
+train,Browse,4-9,False,desktop,False,Affiliates,525,0,0.0
+train,Browse,4-9,False,desktop,False,Direct,1598,3,303.51
+train,Browse,4-9,False,desktop,False,Organic Search,5467,10,519.05
+train,Browse,4-9,False,desktop,False,Paid Search,46,0,0.0
+train,Browse,4-9,False,desktop,False,Referral,626,1,107.98
+train,Browse,4-9,False,desktop,False,Social,2719,0,0.0
+train,Browse,4-9,False,desktop,True,Affiliates,152,0,0.0
+train,Browse,4-9,False,desktop,True,Direct,2105,31,7340.19
+train,Browse,4-9,False,desktop,True,Display,161,2,177.2
+train,Browse,4-9,False,desktop,True,Organic Search,6388,58,8041.06
+train,Browse,4-9,False,desktop,True,Paid Search,884,14,5047.18
+train,Browse,4-9,False,desktop,True,Referral,434,1,113.98
+train,Browse,4-9,False,desktop,True,Social,983,1,36.98
+train,Browse,4-9,False,mobile,False,Affiliates,56,0,0.0
+train,Browse,4-9,False,mobile,False,Direct,880,1,36.93
+train,Browse,4-9,False,mobile,False,Display,4,0,0.0
+train,Browse,4-9,False,mobile,False,Organic Search,2237,0,0.0
+train,Browse,4-9,False,mobile,False,Paid Search,29,0,0.0
+train,Browse,4-9,False,mobile,False,Referral,181,0,0.0
+train,Browse,4-9,False,mobile,False,Social,803,0,0.0
+train,Browse,4-9,False,mobile,True,Affiliates,24,0,0.0
+train,Browse,4-9,False,mobile,True,Direct,1104,1,30.55
+train,Browse,4-9,False,mobile,True,Display,38,0,0.0
+train,Browse,4-9,False,mobile,True,Organic Search,3146,9,643.75
+train,Browse,4-9,False,mobile,True,Paid Search,627,3,66.0
+train,Browse,4-9,False,mobile,True,Referral,165,0,0.0
+train,Browse,4-9,False,mobile,True,Social,197,0,0.0
+train,Browse,4-9,False,tablet,False,Affiliates,8,0,0.0
+train,Browse,4-9,False,tablet,False,Direct,134,0,0.0
+train,Browse,4-9,False,tablet,False,Organic Search,592,0,0.0
+train,Browse,4-9,False,tablet,False,Paid Search,3,0,0.0
+train,Browse,4-9,False,tablet,False,Referral,29,0,0.0
+train,Browse,4-9,False,tablet,False,Social,62,0,0.0
+train,Browse,4-9,False,tablet,True,Affiliates,3,0,0.0
+train,Browse,4-9,False,tablet,True,Direct,157,1,32.98
+train,Browse,4-9,False,tablet,True,Display,1,0,0.0
+train,Browse,4-9,False,tablet,True,Organic Search,576,1,173.97
+train,Browse,4-9,False,tablet,True,Paid Search,102,1,169.93
+train,Browse,4-9,False,tablet,True,Referral,23,1,85.99
+train,Browse,4-9,False,tablet,True,Social,57,0,0.0
+train,Browse,4-9,True,desktop,False,Affiliates,16,0,0.0
+train,Browse,4-9,True,desktop,False,Direct,143,0,0.0
+train,Browse,4-9,True,desktop,False,Organic Search,743,1,62.96
+train,Browse,4-9,True,desktop,False,Paid Search,8,0,0.0
+train,Browse,4-9,True,desktop,False,Referral,73,0,0.0
+train,Browse,4-9,True,desktop,False,Social,203,0,0.0
+train,Browse,4-9,True,desktop,True,Affiliates,9,0,0.0
+train,Browse,4-9,True,desktop,True,Direct,193,3,1128.03
+train,Browse,4-9,True,desktop,True,Display,34,0,0.0
+train,Browse,4-9,True,desktop,True,Organic Search,921,3,468.07
+train,Browse,4-9,True,desktop,True,Paid Search,142,1,30.98
+train,Browse,4-9,True,desktop,True,Referral,59,0,0.0
+train,Browse,4-9,True,desktop,True,Social,128,0,0.0
+train,Browse,4-9,True,mobile,False,Affiliates,15,0,0.0
+train,Browse,4-9,True,mobile,False,Direct,178,0,0.0
+train,Browse,4-9,True,mobile,False,Organic Search,720,0,0.0
+train,Browse,4-9,True,mobile,False,Paid Search,24,0,0.0
+train,Browse,4-9,True,mobile,False,Referral,28,0,0.0
+train,Browse,4-9,True,mobile,False,Social,79,0,0.0
+train,Browse,4-9,True,mobile,True,Affiliates,7,0,0.0
+train,Browse,4-9,True,mobile,True,Direct,201,1,79.25
+train,Browse,4-9,True,mobile,True,Display,15,0,0.0
+train,Browse,4-9,True,mobile,True,Organic Search,1075,3,149.87
+train,Browse,4-9,True,mobile,True,Paid Search,206,0,0.0
+train,Browse,4-9,True,mobile,True,Referral,27,0,0.0
+train,Browse,4-9,True,mobile,True,Social,48,0,0.0
+train,Browse,4-9,True,tablet,False,Affiliates,1,0,0.0
+train,Browse,4-9,True,tablet,False,Direct,13,0,0.0
+train,Browse,4-9,True,tablet,False,Organic Search,112,0,0.0
+train,Browse,4-9,True,tablet,False,Paid Search,3,0,0.0
+train,Browse,4-9,True,tablet,False,Referral,4,0,0.0
+train,Browse,4-9,True,tablet,False,Social,6,0,0.0
+train,Browse,4-9,True,tablet,True,Direct,26,0,0.0
+train,Browse,4-9,True,tablet,True,Organic Search,124,1,30.96
+train,Browse,4-9,True,tablet,True,Paid Search,28,0,0.0
+train,Browse,4-9,True,tablet,True,Referral,5,0,0.0
+train,Browse,4-9,True,tablet,True,Social,6,0,0.0
+train,Cart,1,False,desktop,False,Direct,4,0,0.0
+train,Cart,1,False,desktop,False,Organic Search,1,0,0.0
+train,Cart,1,False,desktop,False,Referral,1,0,0.0
+train,Cart,1,False,desktop,False,Social,1,0,0.0
+train,Cart,1,False,desktop,True,Direct,15,0,0.0
+train,Cart,1,False,desktop,True,Organic Search,1,0,0.0
+train,Cart,1,False,desktop,True,Referral,3,0,0.0
+train,Cart,1,False,desktop,True,Social,3,0,0.0
+train,Cart,1,False,mobile,False,Direct,9,0,0.0
+train,Cart,1,False,mobile,False,Referral,1,0,0.0
+train,Cart,1,False,mobile,True,Direct,7,0,0.0
+train,Cart,10-19,False,desktop,False,Affiliates,82,0,0.0
+train,Cart,10-19,False,desktop,False,Direct,211,1,28.98
+train,Cart,10-19,False,desktop,False,Organic Search,748,4,362.19
+train,Cart,10-19,False,desktop,False,Referral,60,0,0.0
+train,Cart,10-19,False,desktop,False,Social,87,0,0.0
+train,Cart,10-19,False,desktop,True,Affiliates,9,0,0.0
+train,Cart,10-19,False,desktop,True,Direct,189,22,2477.3
+train,Cart,10-19,False,desktop,True,Display,14,2,235.72
+train,Cart,10-19,False,desktop,True,Organic Search,727,43,2992.46
+train,Cart,10-19,False,desktop,True,Paid Search,81,4,207.27
+train,Cart,10-19,False,desktop,True,Referral,30,1,278.7
+train,Cart,10-19,False,desktop,True,Social,36,0,0.0
+train,Cart,10-19,False,mobile,False,Affiliates,3,0,0.0
+train,Cart,10-19,False,mobile,False,Direct,102,1,26.99
+train,Cart,10-19,False,mobile,False,Organic Search,202,0,0.0
+train,Cart,10-19,False,mobile,False,Paid Search,1,0,0.0
+train,Cart,10-19,False,mobile,False,Referral,11,0,0.0
+train,Cart,10-19,False,mobile,False,Social,34,0,0.0
+train,Cart,10-19,False,mobile,True,Direct,71,2,151.9
+train,Cart,10-19,False,mobile,True,Display,2,0,0.0
+train,Cart,10-19,False,mobile,True,Organic Search,235,6,114.43
+train,Cart,10-19,False,mobile,True,Paid Search,40,0,0.0
+train,Cart,10-19,False,mobile,True,Referral,3,0,0.0
+train,Cart,10-19,False,mobile,True,Social,9,0,0.0
+train,Cart,10-19,False,tablet,False,Direct,4,0,0.0
+train,Cart,10-19,False,tablet,False,Organic Search,43,0,0.0
+train,Cart,10-19,False,tablet,False,Social,3,0,0.0
+train,Cart,10-19,False,tablet,True,Direct,12,1,69.96
+train,Cart,10-19,False,tablet,True,Organic Search,40,1,49.6
+train,Cart,10-19,False,tablet,True,Paid Search,7,1,34.98
+train,Cart,10-19,False,tablet,True,Social,2,0,0.0
+train,Cart,10-19,True,desktop,False,Affiliates,2,0,0.0
+train,Cart,10-19,True,desktop,False,Direct,12,0,0.0
+train,Cart,10-19,True,desktop,False,Organic Search,41,0,0.0
+train,Cart,10-19,True,desktop,False,Paid Search,1,0,0.0
+train,Cart,10-19,True,desktop,False,Referral,4,0,0.0
+train,Cart,10-19,True,desktop,False,Social,4,0,0.0
+train,Cart,10-19,True,desktop,True,Direct,18,1,484.82
+train,Cart,10-19,True,desktop,True,Display,1,1,160.85
+train,Cart,10-19,True,desktop,True,Organic Search,60,5,769.08
+train,Cart,10-19,True,desktop,True,Paid Search,7,2,123.99
+train,Cart,10-19,True,desktop,True,Social,2,1,7.98
+train,Cart,10-19,True,mobile,False,Direct,20,0,0.0
+train,Cart,10-19,True,mobile,False,Organic Search,61,0,0.0
+train,Cart,10-19,True,mobile,False,Paid Search,1,0,0.0
+train,Cart,10-19,True,mobile,False,Referral,1,0,0.0
+train,Cart,10-19,True,mobile,False,Social,4,0,0.0
+train,Cart,10-19,True,mobile,True,Direct,32,0,0.0
+train,Cart,10-19,True,mobile,True,Display,1,0,0.0
+train,Cart,10-19,True,mobile,True,Organic Search,75,1,18.99
+train,Cart,10-19,True,mobile,True,Paid Search,10,0,0.0
+train,Cart,10-19,True,mobile,True,Social,1,0,0.0
+train,Cart,10-19,True,tablet,False,Organic Search,12,0,0.0
+train,Cart,10-19,True,tablet,True,Direct,2,0,0.0
+train,Cart,10-19,True,tablet,True,Organic Search,10,1,26.99
+train,Cart,10-19,True,tablet,True,Social,1,0,0.0
+train,Cart,2-3,False,desktop,False,Direct,52,0,0.0
+train,Cart,2-3,False,desktop,False,Organic Search,75,0,0.0
+train,Cart,2-3,False,desktop,False,Referral,2,0,0.0
+train,Cart,2-3,False,desktop,False,Social,16,0,0.0
+train,Cart,2-3,False,desktop,True,Direct,52,6,753.03
+train,Cart,2-3,False,desktop,True,Organic Search,69,5,4711.58
+train,Cart,2-3,False,desktop,True,Referral,3,0,0.0
+train,Cart,2-3,False,desktop,True,Social,26,0,0.0
+train,Cart,2-3,False,mobile,False,Direct,22,0,0.0
+train,Cart,2-3,False,mobile,False,Organic Search,31,0,0.0
+train,Cart,2-3,False,mobile,False,Referral,1,0,0.0
+train,Cart,2-3,False,mobile,False,Social,9,0,0.0
+train,Cart,2-3,False,mobile,True,Direct,23,1,27.99
+train,Cart,2-3,False,mobile,True,Organic Search,27,1,27.45
+train,Cart,2-3,False,mobile,True,Social,4,0,0.0
+train,Cart,2-3,False,tablet,False,Direct,3,0,0.0
+train,Cart,2-3,False,tablet,False,Organic Search,4,0,0.0
+train,Cart,2-3,False,tablet,True,Direct,4,1,23.99
+train,Cart,2-3,False,tablet,True,Organic Search,6,0,0.0
+train,Cart,2-3,True,desktop,True,Direct,1,0,0.0
+train,Cart,2-3,True,mobile,False,Direct,2,0,0.0
+train,Cart,20+,False,desktop,False,Affiliates,18,0,0.0
+train,Cart,20+,False,desktop,False,Direct,95,4,2270.75
+train,Cart,20+,False,desktop,False,Organic Search,467,9,1200.2
+train,Cart,20+,False,desktop,False,Paid Search,2,0,0.0
+train,Cart,20+,False,desktop,False,Referral,26,0,0.0
+train,Cart,20+,False,desktop,False,Social,34,0,0.0
+train,Cart,20+,False,desktop,True,Affiliates,4,1,22.97
+train,Cart,20+,False,desktop,True,Direct,196,28,13670.41
+train,Cart,20+,False,desktop,True,Display,18,3,209.87
+train,Cart,20+,False,desktop,True,Organic Search,658,57,8830.74
+train,Cart,20+,False,desktop,True,Paid Search,98,11,946.23
+train,Cart,20+,False,desktop,True,Referral,16,1,50.89
+train,Cart,20+,False,desktop,True,Social,19,1,33.98
+train,Cart,20+,False,mobile,False,Affiliates,3,0,0.0
+train,Cart,20+,False,mobile,False,Direct,33,0,0.0
+train,Cart,20+,False,mobile,False,Organic Search,95,1,25.97
+train,Cart,20+,False,mobile,False,Paid Search,2,0,0.0
+train,Cart,20+,False,mobile,False,Referral,9,0,0.0
+train,Cart,20+,False,mobile,False,Social,18,0,0.0
+train,Cart,20+,False,mobile,True,Affiliates,1,0,0.0
+train,Cart,20+,False,mobile,True,Direct,46,1,9.49
+train,Cart,20+,False,mobile,True,Display,1,0,0.0
+train,Cart,20+,False,mobile,True,Organic Search,164,11,822.71
+train,Cart,20+,False,mobile,True,Paid Search,35,1,59.22
+train,Cart,20+,False,mobile,True,Referral,8,0,0.0
+train,Cart,20+,False,mobile,True,Social,13,0,0.0
+train,Cart,20+,False,tablet,False,Affiliates,2,0,0.0
+train,Cart,20+,False,tablet,False,Direct,4,0,0.0
+train,Cart,20+,False,tablet,False,Organic Search,34,0,0.0
+train,Cart,20+,False,tablet,False,Social,1,0,0.0
+train,Cart,20+,False,tablet,True,Direct,4,1,120.96
+train,Cart,20+,False,tablet,True,Organic Search,29,0,0.0
+train,Cart,20+,False,tablet,True,Paid Search,10,0,0.0
+train,Cart,20+,False,tablet,True,Social,1,0,0.0
+train,Cart,20+,True,desktop,False,Affiliates,1,0,0.0
+train,Cart,20+,True,desktop,False,Direct,13,1,37.47
+train,Cart,20+,True,desktop,False,Organic Search,38,1,37.41
+train,Cart,20+,True,desktop,False,Social,2,0,0.0
+train,Cart,20+,True,desktop,True,Affiliates,1,0,0.0
+train,Cart,20+,True,desktop,True,Direct,26,8,3358.76
+train,Cart,20+,True,desktop,True,Display,3,1,59.17
+train,Cart,20+,True,desktop,True,Organic Search,65,8,841.55
+train,Cart,20+,True,desktop,True,Paid Search,6,0,0.0
+train,Cart,20+,True,desktop,True,Referral,2,0,0.0
+train,Cart,20+,True,desktop,True,Social,1,0,0.0
+train,Cart,20+,True,mobile,False,Direct,12,0,0.0
+train,Cart,20+,True,mobile,False,Organic Search,30,0,0.0
+train,Cart,20+,True,mobile,False,Referral,2,0,0.0
+train,Cart,20+,True,mobile,False,Social,4,0,0.0
+train,Cart,20+,True,mobile,True,Affiliates,1,0,0.0
+train,Cart,20+,True,mobile,True,Direct,16,2,850.58
+train,Cart,20+,True,mobile,True,Display,1,0,0.0
+train,Cart,20+,True,mobile,True,Organic Search,47,3,173.6
+train,Cart,20+,True,mobile,True,Paid Search,19,0,0.0
+train,Cart,20+,True,mobile,True,Referral,2,0,0.0
+train,Cart,20+,True,mobile,True,Social,8,0,0.0
+train,Cart,20+,True,tablet,False,Organic Search,9,0,0.0
+train,Cart,20+,True,tablet,False,Paid Search,1,0,0.0
+train,Cart,20+,True,tablet,False,Referral,1,0,0.0
+train,Cart,20+,True,tablet,True,Direct,1,0,0.0
+train,Cart,20+,True,tablet,True,Organic Search,9,2,327.83
+train,Cart,20+,True,tablet,True,Paid Search,1,0,0.0
+train,Cart,4-9,False,desktop,False,Affiliates,166,0,0.0
+train,Cart,4-9,False,desktop,False,Direct,331,0,0.0
+train,Cart,4-9,False,desktop,False,Organic Search,804,4,977.61
+train,Cart,4-9,False,desktop,False,Paid Search,1,0,0.0
+train,Cart,4-9,False,desktop,False,Referral,73,0,0.0
+train,Cart,4-9,False,desktop,False,Social,120,1,31.93
+train,Cart,4-9,False,desktop,True,Affiliates,14,0,0.0
+train,Cart,4-9,False,desktop,True,Direct,243,10,2378.51
+train,Cart,4-9,False,desktop,True,Display,13,0,0.0
+train,Cart,4-9,False,desktop,True,Organic Search,652,29,3272.37
+train,Cart,4-9,False,desktop,True,Paid Search,57,4,114.44
+train,Cart,4-9,False,desktop,True,Referral,31,2,119.96
+train,Cart,4-9,False,desktop,True,Social,51,0,0.0
+train,Cart,4-9,False,mobile,False,Affiliates,3,0,0.0
+train,Cart,4-9,False,mobile,False,Direct,129,0,0.0
+train,Cart,4-9,False,mobile,False,Organic Search,265,0,0.0
+train,Cart,4-9,False,mobile,False,Referral,17,0,0.0
+train,Cart,4-9,False,mobile,False,Social,35,0,0.0
+train,Cart,4-9,False,mobile,True,Affiliates,1,0,0.0
+train,Cart,4-9,False,mobile,True,Direct,62,2,38.98
+train,Cart,4-9,False,mobile,True,Display,4,0,0.0
+train,Cart,4-9,False,mobile,True,Organic Search,227,5,212.64
+train,Cart,4-9,False,mobile,True,Paid Search,32,2,51.88
+train,Cart,4-9,False,mobile,True,Referral,7,0,0.0
+train,Cart,4-9,False,mobile,True,Social,16,0,0.0
+train,Cart,4-9,False,tablet,False,Direct,7,0,0.0
+train,Cart,4-9,False,tablet,False,Organic Search,35,0,0.0
+train,Cart,4-9,False,tablet,False,Social,2,0,0.0
+train,Cart,4-9,False,tablet,True,Direct,5,0,0.0
+train,Cart,4-9,False,tablet,True,Organic Search,31,0,0.0
+train,Cart,4-9,False,tablet,True,Paid Search,4,0,0.0
+train,Cart,4-9,False,tablet,True,Referral,1,0,0.0
+train,Cart,4-9,False,tablet,True,Social,5,0,0.0
+train,Cart,4-9,True,desktop,False,Affiliates,1,0,0.0
+train,Cart,4-9,True,desktop,False,Direct,7,0,0.0
+train,Cart,4-9,True,desktop,False,Organic Search,23,0,0.0
+train,Cart,4-9,True,desktop,False,Referral,3,0,0.0
+train,Cart,4-9,True,desktop,False,Social,1,0,0.0
+train,Cart,4-9,True,desktop,True,Direct,11,1,56.06
+train,Cart,4-9,True,desktop,True,Display,2,1,106.0
+train,Cart,4-9,True,desktop,True,Organic Search,36,3,890.57
+train,Cart,4-9,True,desktop,True,Paid Search,1,0,0.0
+train,Cart,4-9,True,desktop,True,Referral,1,0,0.0
+train,Cart,4-9,True,desktop,True,Social,2,0,0.0
+train,Cart,4-9,True,mobile,False,Direct,20,0,0.0
+train,Cart,4-9,True,mobile,False,Organic Search,33,0,0.0
+train,Cart,4-9,True,mobile,False,Referral,1,0,0.0
+train,Cart,4-9,True,mobile,True,Affiliates,1,0,0.0
+train,Cart,4-9,True,mobile,True,Direct,22,0,0.0
+train,Cart,4-9,True,mobile,True,Display,1,0,0.0
+train,Cart,4-9,True,mobile,True,Organic Search,51,2,53.96
+train,Cart,4-9,True,mobile,True,Paid Search,10,0,0.0
+train,Cart,4-9,True,mobile,True,Social,1,0,0.0
+train,Cart,4-9,True,tablet,False,Organic Search,5,0,0.0
+train,Cart,4-9,True,tablet,True,Organic Search,1,0,0.0
+train,Cart,4-9,True,tablet,True,Paid Search,2,0,0.0
+train,Checkout,10-19,False,desktop,False,Affiliates,25,0,0.0
+train,Checkout,10-19,False,desktop,False,Direct,121,2,187.59
+train,Checkout,10-19,False,desktop,False,Organic Search,360,2,62.97
+train,Checkout,10-19,False,desktop,False,Referral,16,0,0.0
+train,Checkout,10-19,False,desktop,False,Social,28,1,700.4
+train,Checkout,10-19,False,desktop,True,Affiliates,3,1,12.99
+train,Checkout,10-19,False,desktop,True,Direct,85,10,3610.94
+train,Checkout,10-19,False,desktop,True,Display,4,2,464.43
+train,Checkout,10-19,False,desktop,True,Organic Search,164,16,820.39
+train,Checkout,10-19,False,desktop,True,Paid Search,17,3,171.17
+train,Checkout,10-19,False,desktop,True,Referral,4,0,0.0
+train,Checkout,10-19,False,desktop,True,Social,7,0,0.0
+train,Checkout,10-19,False,mobile,False,Affiliates,1,0,0.0
+train,Checkout,10-19,False,mobile,False,Direct,41,0,0.0
+train,Checkout,10-19,False,mobile,False,Organic Search,108,0,0.0
+train,Checkout,10-19,False,mobile,False,Referral,5,0,0.0
+train,Checkout,10-19,False,mobile,False,Social,3,0,0.0
+train,Checkout,10-19,False,mobile,True,Direct,23,2,37.96
+train,Checkout,10-19,False,mobile,True,Display,1,0,0.0
+train,Checkout,10-19,False,mobile,True,Organic Search,65,6,261.94
+train,Checkout,10-19,False,mobile,True,Paid Search,12,0,0.0
+train,Checkout,10-19,False,mobile,True,Referral,3,0,0.0
+train,Checkout,10-19,False,mobile,True,Social,1,0,0.0
+train,Checkout,10-19,False,tablet,False,Direct,5,0,0.0
+train,Checkout,10-19,False,tablet,False,Organic Search,16,0,0.0
+train,Checkout,10-19,False,tablet,True,Direct,4,0,0.0
+train,Checkout,10-19,False,tablet,True,Organic Search,7,2,117.48
+train,Checkout,10-19,False,tablet,True,Paid Search,2,0,0.0
+train,Checkout,10-19,True,desktop,False,Direct,9,0,0.0
+train,Checkout,10-19,True,desktop,False,Organic Search,13,0,0.0
+train,Checkout,10-19,True,desktop,False,Paid Search,1,0,0.0
+train,Checkout,10-19,True,desktop,False,Social,2,0,0.0
+train,Checkout,10-19,True,desktop,True,Direct,5,1,38.39
+train,Checkout,10-19,True,desktop,True,Display,1,0,0.0
+train,Checkout,10-19,True,desktop,True,Organic Search,15,0,0.0
+train,Checkout,10-19,True,desktop,True,Paid Search,1,0,0.0
+train,Checkout,10-19,True,desktop,True,Referral,1,0,0.0
+train,Checkout,10-19,True,mobile,False,Direct,17,0,0.0
+train,Checkout,10-19,True,mobile,False,Organic Search,15,1,14.99
+train,Checkout,10-19,True,mobile,False,Referral,1,0,0.0
+train,Checkout,10-19,True,mobile,True,Direct,5,1,262.78
+train,Checkout,10-19,True,mobile,True,Organic Search,23,1,18.99
+train,Checkout,10-19,True,mobile,True,Paid Search,1,0,0.0
+train,Checkout,10-19,True,tablet,True,Organic Search,1,0,0.0
+train,Checkout,2-3,False,desktop,False,Direct,2,0,0.0
+train,Checkout,20+,False,desktop,False,Affiliates,5,0,0.0
+train,Checkout,20+,False,desktop,False,Direct,64,2,973.58
+train,Checkout,20+,False,desktop,False,Organic Search,264,6,4497.69
+train,Checkout,20+,False,desktop,False,Paid Search,1,0,0.0
+train,Checkout,20+,False,desktop,False,Referral,11,0,0.0
+train,Checkout,20+,False,desktop,False,Social,23,0,0.0
+train,Checkout,20+,False,desktop,True,Affiliates,2,0,0.0
+train,Checkout,20+,False,desktop,True,Direct,93,19,2954.1
+train,Checkout,20+,False,desktop,True,Display,8,3,286.82
+train,Checkout,20+,False,desktop,True,Organic Search,201,25,1721.68
+train,Checkout,20+,False,desktop,True,Paid Search,18,4,268.19
+train,Checkout,20+,False,desktop,True,Referral,5,1,18.39
+train,Checkout,20+,False,desktop,True,Social,4,0,0.0
+train,Checkout,20+,False,mobile,False,Direct,11,0,0.0
+train,Checkout,20+,False,mobile,False,Organic Search,42,0,0.0
+train,Checkout,20+,False,mobile,False,Referral,3,0,0.0
+train,Checkout,20+,False,mobile,False,Social,1,0,0.0
+train,Checkout,20+,False,mobile,True,Direct,18,1,61.99
+train,Checkout,20+,False,mobile,True,Organic Search,62,6,240.92
+train,Checkout,20+,False,mobile,True,Paid Search,7,1,58.99
+train,Checkout,20+,False,mobile,True,Referral,2,0,0.0
+train,Checkout,20+,False,tablet,False,Direct,1,0,0.0
+train,Checkout,20+,False,tablet,False,Organic Search,9,0,0.0
+train,Checkout,20+,False,tablet,False,Referral,1,0,0.0
+train,Checkout,20+,False,tablet,False,Social,1,1,571.18
+train,Checkout,20+,False,tablet,True,Direct,2,0,0.0
+train,Checkout,20+,False,tablet,True,Organic Search,9,1,67.46
+train,Checkout,20+,True,desktop,False,Affiliates,1,0,0.0
+train,Checkout,20+,True,desktop,False,Direct,5,1,198.91
+train,Checkout,20+,True,desktop,False,Organic Search,23,1,25.98
+train,Checkout,20+,True,desktop,True,Affiliates,1,0,0.0
+train,Checkout,20+,True,desktop,True,Direct,17,3,863.07
+train,Checkout,20+,True,desktop,True,Display,1,0,0.0
+train,Checkout,20+,True,desktop,True,Organic Search,26,3,273.3
+train,Checkout,20+,True,desktop,True,Paid Search,2,1,520.45
+train,Checkout,20+,True,desktop,True,Social,2,0,0.0
+train,Checkout,20+,True,mobile,False,Direct,5,0,0.0
+train,Checkout,20+,True,mobile,False,Organic Search,23,0,0.0
+train,Checkout,20+,True,mobile,False,Referral,1,0,0.0
+train,Checkout,20+,True,mobile,True,Direct,7,0,0.0
+train,Checkout,20+,True,mobile,True,Organic Search,16,1,23.98
+train,Checkout,20+,True,mobile,True,Paid Search,7,0,0.0
+train,Checkout,20+,True,mobile,True,Social,1,0,0.0
+train,Checkout,20+,True,tablet,False,Organic Search,2,0,0.0
+train,Checkout,20+,True,tablet,True,Direct,1,0,0.0
+train,Checkout,20+,True,tablet,True,Organic Search,1,0,0.0
+train,Checkout,20+,True,tablet,True,Paid Search,1,0,0.0
+train,Checkout,4-9,False,desktop,False,Affiliates,5,0,0.0
+train,Checkout,4-9,False,desktop,False,Direct,71,0,0.0
+train,Checkout,4-9,False,desktop,False,Organic Search,82,1,95.09
+train,Checkout,4-9,False,desktop,False,Referral,2,0,0.0
+train,Checkout,4-9,False,desktop,False,Social,10,1,38.99
+train,Checkout,4-9,False,desktop,True,Affiliates,1,0,0.0
+train,Checkout,4-9,False,desktop,True,Direct,48,8,2183.41
+train,Checkout,4-9,False,desktop,True,Display,1,0,0.0
+train,Checkout,4-9,False,desktop,True,Organic Search,32,2,84.78
+train,Checkout,4-9,False,desktop,True,Paid Search,1,0,0.0
+train,Checkout,4-9,False,desktop,True,Referral,1,0,0.0
+train,Checkout,4-9,False,mobile,False,Direct,66,1,18.99
+train,Checkout,4-9,False,mobile,False,Organic Search,17,0,0.0
+train,Checkout,4-9,False,mobile,False,Social,1,0,0.0
+train,Checkout,4-9,False,mobile,True,Direct,25,1,13.99
+train,Checkout,4-9,False,mobile,True,Organic Search,16,0,0.0
+train,Checkout,4-9,False,tablet,False,Direct,4,0,0.0
+train,Checkout,4-9,False,tablet,False,Organic Search,2,0,0.0
+train,Checkout,4-9,False,tablet,True,Direct,1,0,0.0
+train,Checkout,4-9,False,tablet,True,Paid Search,1,0,0.0
+train,Checkout,4-9,True,desktop,False,Direct,1,0,0.0
+train,Checkout,4-9,True,desktop,True,Direct,2,0,0.0
+train,Checkout,4-9,True,desktop,True,Display,1,0,0.0
+train,Checkout,4-9,True,desktop,True,Organic Search,1,1,125.7
+train,Checkout,4-9,True,mobile,False,Direct,3,0,0.0
+train,Checkout,4-9,True,mobile,False,Organic Search,1,0,0.0
+train,Product,1,False,desktop,False,Direct,1,0,0.0
+train,Product,1,False,desktop,False,Organic Search,1,0,0.0
+train,Product,1,False,desktop,True,Direct,3,0,0.0
+train,Product,1,False,mobile,False,Direct,1,0,0.0
+train,Product,1,False,mobile,False,Organic Search,1,0,0.0
+train,Product,10-19,False,desktop,False,Affiliates,108,0,0.0
+train,Product,10-19,False,desktop,False,Direct,429,0,0.0
+train,Product,10-19,False,desktop,False,Display,1,0,0.0
+train,Product,10-19,False,desktop,False,Organic Search,1534,5,163.41
+train,Product,10-19,False,desktop,False,Paid Search,3,0,0.0
+train,Product,10-19,False,desktop,False,Referral,110,0,0.0
+train,Product,10-19,False,desktop,False,Social,172,0,0.0
+train,Product,10-19,False,desktop,True,Affiliates,27,0,0.0
+train,Product,10-19,False,desktop,True,Direct,655,14,2152.09
+train,Product,10-19,False,desktop,True,Display,62,1,194.94
+train,Product,10-19,False,desktop,True,Organic Search,2290,36,3512.15
+train,Product,10-19,False,desktop,True,Paid Search,299,5,968.14
+train,Product,10-19,False,desktop,True,Referral,121,3,664.38
+train,Product,10-19,False,desktop,True,Social,101,0,0.0
+train,Product,10-19,False,mobile,False,Affiliates,9,0,0.0
+train,Product,10-19,False,mobile,False,Direct,157,0,0.0
+train,Product,10-19,False,mobile,False,Organic Search,399,0,0.0
+train,Product,10-19,False,mobile,False,Paid Search,6,0,0.0
+train,Product,10-19,False,mobile,False,Referral,39,0,0.0
+train,Product,10-19,False,mobile,False,Social,69,0,0.0
+train,Product,10-19,False,mobile,True,Affiliates,1,0,0.0
+train,Product,10-19,False,mobile,True,Direct,189,1,22.98
+train,Product,10-19,False,mobile,True,Display,4,0,0.0
+train,Product,10-19,False,mobile,True,Organic Search,665,3,199.92
+train,Product,10-19,False,mobile,True,Paid Search,147,2,26.98
+train,Product,10-19,False,mobile,True,Referral,26,0,0.0
+train,Product,10-19,False,mobile,True,Social,32,0,0.0
+train,Product,10-19,False,tablet,False,Direct,11,0,0.0
+train,Product,10-19,False,tablet,False,Organic Search,109,0,0.0
+train,Product,10-19,False,tablet,False,Referral,2,0,0.0
+train,Product,10-19,False,tablet,False,Social,5,0,0.0
+train,Product,10-19,False,tablet,True,Direct,32,0,0.0
+train,Product,10-19,False,tablet,True,Organic Search,162,1,25.98
+train,Product,10-19,False,tablet,True,Paid Search,27,0,0.0
+train,Product,10-19,False,tablet,True,Social,10,0,0.0
+train,Product,10-19,True,desktop,False,Affiliates,1,0,0.0
+train,Product,10-19,True,desktop,False,Direct,33,0,0.0
+train,Product,10-19,True,desktop,False,Organic Search,101,0,0.0
+train,Product,10-19,True,desktop,False,Referral,7,0,0.0
+train,Product,10-19,True,desktop,False,Social,8,0,0.0
+train,Product,10-19,True,desktop,True,Direct,42,1,59.45
+train,Product,10-19,True,desktop,True,Display,9,0,0.0
+train,Product,10-19,True,desktop,True,Organic Search,150,2,341.97
+train,Product,10-19,True,desktop,True,Paid Search,23,2,230.89
+train,Product,10-19,True,desktop,True,Referral,9,0,0.0
+train,Product,10-19,True,desktop,True,Social,9,0,0.0
+train,Product,10-19,True,mobile,False,Affiliates,1,0,0.0
+train,Product,10-19,True,mobile,False,Direct,33,0,0.0
+train,Product,10-19,True,mobile,False,Organic Search,107,0,0.0
+train,Product,10-19,True,mobile,False,Referral,5,0,0.0
+train,Product,10-19,True,mobile,False,Social,9,0,0.0
+train,Product,10-19,True,mobile,True,Direct,46,0,0.0
+train,Product,10-19,True,mobile,True,Display,1,0,0.0
+train,Product,10-19,True,mobile,True,Organic Search,205,4,178.94
+train,Product,10-19,True,mobile,True,Paid Search,37,1,75.99
+train,Product,10-19,True,mobile,True,Referral,9,0,0.0
+train,Product,10-19,True,mobile,True,Social,10,0,0.0
+train,Product,10-19,True,tablet,False,Direct,5,0,0.0
+train,Product,10-19,True,tablet,False,Organic Search,17,0,0.0
+train,Product,10-19,True,tablet,False,Referral,1,0,0.0
+train,Product,10-19,True,tablet,False,Social,2,0,0.0
+train,Product,10-19,True,tablet,True,Direct,6,0,0.0
+train,Product,10-19,True,tablet,True,Organic Search,35,0,0.0
+train,Product,10-19,True,tablet,True,Paid Search,3,0,0.0
+train,Product,2-3,False,desktop,False,Affiliates,57,0,0.0
+train,Product,2-3,False,desktop,False,Direct,211,1,38.97
+train,Product,2-3,False,desktop,False,Organic Search,957,0,0.0
+train,Product,2-3,False,desktop,False,Paid Search,2,0,0.0
+train,Product,2-3,False,desktop,False,Referral,30,0,0.0
+train,Product,2-3,False,desktop,False,Social,92,0,0.0
+train,Product,2-3,False,desktop,True,Affiliates,5,0,0.0
+train,Product,2-3,False,desktop,True,Direct,260,0,0.0
+train,Product,2-3,False,desktop,True,Display,1,0,0.0
+train,Product,2-3,False,desktop,True,Organic Search,642,1,23.98
+train,Product,2-3,False,desktop,True,Paid Search,17,0,0.0
+train,Product,2-3,False,desktop,True,Referral,19,0,0.0
+train,Product,2-3,False,desktop,True,Social,76,1,2.99
+train,Product,2-3,False,mobile,False,Affiliates,4,0,0.0
+train,Product,2-3,False,mobile,False,Direct,160,0,0.0
+train,Product,2-3,False,mobile,False,Organic Search,473,0,0.0
+train,Product,2-3,False,mobile,False,Referral,8,0,0.0
+train,Product,2-3,False,mobile,False,Social,38,0,0.0
+train,Product,2-3,False,mobile,True,Affiliates,1,0,0.0
+train,Product,2-3,False,mobile,True,Direct,104,1,25.99
+train,Product,2-3,False,mobile,True,Organic Search,412,1,36.94
+train,Product,2-3,False,mobile,True,Paid Search,1,0,0.0
+train,Product,2-3,False,mobile,True,Referral,7,0,0.0
+train,Product,2-3,False,mobile,True,Social,24,0,0.0
+train,Product,2-3,False,tablet,False,Direct,10,0,0.0
+train,Product,2-3,False,tablet,False,Organic Search,55,0,0.0
+train,Product,2-3,False,tablet,False,Referral,2,0,0.0
+train,Product,2-3,False,tablet,False,Social,6,0,0.0
+train,Product,2-3,False,tablet,True,Direct,8,0,0.0
+train,Product,2-3,False,tablet,True,Organic Search,50,0,0.0
+train,Product,2-3,False,tablet,True,Paid Search,2,0,0.0
+train,Product,2-3,False,tablet,True,Social,5,0,0.0
+train,Product,2-3,True,desktop,False,Direct,15,0,0.0
+train,Product,2-3,True,desktop,False,Organic Search,6,0,0.0
+train,Product,2-3,True,desktop,False,Referral,1,0,0.0
+train,Product,2-3,True,desktop,True,Direct,5,1,367.0
+train,Product,2-3,True,desktop,True,Organic Search,17,0,0.0
+train,Product,2-3,True,mobile,False,Direct,16,0,0.0
+train,Product,2-3,True,mobile,False,Organic Search,22,0,0.0
+train,Product,2-3,True,mobile,False,Social,1,0,0.0
+train,Product,2-3,True,mobile,True,Direct,17,0,0.0
+train,Product,2-3,True,mobile,True,Organic Search,26,0,0.0
+train,Product,2-3,True,mobile,True,Social,1,0,0.0
+train,Product,2-3,True,tablet,False,Direct,2,0,0.0
+train,Product,2-3,True,tablet,False,Organic Search,1,0,0.0
+train,Product,2-3,True,tablet,True,Direct,1,0,0.0
+train,Product,20+,False,desktop,False,Affiliates,15,0,0.0
+train,Product,20+,False,desktop,False,Direct,154,0,0.0
+train,Product,20+,False,desktop,False,Organic Search,633,2,173.57
+train,Product,20+,False,desktop,False,Paid Search,1,0,0.0
+train,Product,20+,False,desktop,False,Referral,34,0,0.0
+train,Product,20+,False,desktop,False,Social,70,0,0.0
+train,Product,20+,False,desktop,True,Affiliates,4,0,0.0
+train,Product,20+,False,desktop,True,Direct,219,3,537.12
+train,Product,20+,False,desktop,True,Display,6,0,0.0
+train,Product,20+,False,desktop,True,Organic Search,831,25,2575.48
+train,Product,20+,False,desktop,True,Paid Search,97,1,102.93
+train,Product,20+,False,desktop,True,Referral,32,1,46.98
+train,Product,20+,False,desktop,True,Social,33,0,0.0
+train,Product,20+,False,mobile,False,Affiliates,4,0,0.0
+train,Product,20+,False,mobile,False,Direct,63,0,0.0
+train,Product,20+,False,mobile,False,Organic Search,106,0,0.0
+train,Product,20+,False,mobile,False,Referral,16,0,0.0
+train,Product,20+,False,mobile,False,Social,28,0,0.0
+train,Product,20+,False,mobile,True,Affiliates,1,0,0.0
+train,Product,20+,False,mobile,True,Direct,62,0,0.0
+train,Product,20+,False,mobile,True,Display,3,0,0.0
+train,Product,20+,False,mobile,True,Organic Search,182,2,61.25
+train,Product,20+,False,mobile,True,Paid Search,18,0,0.0
+train,Product,20+,False,mobile,True,Referral,12,0,0.0
+train,Product,20+,False,mobile,True,Social,13,0,0.0
+train,Product,20+,False,tablet,False,Direct,17,0,0.0
+train,Product,20+,False,tablet,False,Organic Search,43,0,0.0
+train,Product,20+,False,tablet,False,Referral,4,0,0.0
+train,Product,20+,False,tablet,False,Social,4,0,0.0
+train,Product,20+,False,tablet,True,Direct,15,0,0.0
+train,Product,20+,False,tablet,True,Organic Search,54,0,0.0
+train,Product,20+,False,tablet,True,Paid Search,9,1,32.34
+train,Product,20+,False,tablet,True,Referral,3,0,0.0
+train,Product,20+,False,tablet,True,Social,1,0,0.0
+train,Product,20+,True,desktop,False,Direct,10,0,0.0
+train,Product,20+,True,desktop,False,Organic Search,43,0,0.0
+train,Product,20+,True,desktop,False,Paid Search,1,0,0.0
+train,Product,20+,True,desktop,False,Referral,3,0,0.0
+train,Product,20+,True,desktop,False,Social,2,0,0.0
+train,Product,20+,True,desktop,True,Direct,28,2,52.52
+train,Product,20+,True,desktop,True,Display,1,0,0.0
+train,Product,20+,True,desktop,True,Organic Search,53,4,406.45
+train,Product,20+,True,desktop,True,Paid Search,10,0,0.0
+train,Product,20+,True,desktop,True,Referral,7,0,0.0
+train,Product,20+,True,desktop,True,Social,1,0,0.0
+train,Product,20+,True,mobile,False,Direct,15,0,0.0
+train,Product,20+,True,mobile,False,Organic Search,50,0,0.0
+train,Product,20+,True,mobile,False,Referral,3,0,0.0
+train,Product,20+,True,mobile,False,Social,5,0,0.0
+train,Product,20+,True,mobile,True,Direct,18,0,0.0
+train,Product,20+,True,mobile,True,Organic Search,59,1,98.97
+train,Product,20+,True,mobile,True,Paid Search,9,0,0.0
+train,Product,20+,True,mobile,True,Referral,1,0,0.0
+train,Product,20+,True,mobile,True,Social,3,0,0.0
+train,Product,20+,True,tablet,False,Direct,1,0,0.0
+train,Product,20+,True,tablet,False,Organic Search,9,0,0.0
+train,Product,20+,True,tablet,True,Direct,2,0,0.0
+train,Product,20+,True,tablet,True,Organic Search,7,0,0.0
+train,Product,20+,True,tablet,True,Paid Search,1,0,0.0
+train,Product,4-9,False,desktop,False,Affiliates,235,0,0.0
+train,Product,4-9,False,desktop,False,Direct,622,0,0.0
+train,Product,4-9,False,desktop,False,Display,1,0,0.0
+train,Product,4-9,False,desktop,False,Organic Search,2387,2,773.19
+train,Product,4-9,False,desktop,False,Paid Search,6,0,0.0
+train,Product,4-9,False,desktop,False,Referral,167,0,0.0
+train,Product,4-9,False,desktop,False,Social,367,0,0.0
+train,Product,4-9,False,desktop,True,Affiliates,58,0,0.0
+train,Product,4-9,False,desktop,True,Direct,982,23,4477.38
+train,Product,4-9,False,desktop,True,Display,71,4,777.21
+train,Product,4-9,False,desktop,True,Organic Search,3115,45,4979.66
+train,Product,4-9,False,desktop,True,Paid Search,315,6,214.16
+train,Product,4-9,False,desktop,True,Referral,132,1,90.97
+train,Product,4-9,False,desktop,True,Social,228,1,6.98
+train,Product,4-9,False,mobile,False,Affiliates,15,0,0.0
+train,Product,4-9,False,mobile,False,Direct,326,0,0.0
+train,Product,4-9,False,mobile,False,Organic Search,882,2,99.94
+train,Product,4-9,False,mobile,False,Paid Search,4,0,0.0
+train,Product,4-9,False,mobile,False,Referral,54,0,0.0
+train,Product,4-9,False,mobile,False,Social,171,0,0.0
+train,Product,4-9,False,mobile,True,Affiliates,5,0,0.0
+train,Product,4-9,False,mobile,True,Direct,303,2,39.97
+train,Product,4-9,False,mobile,True,Display,14,0,0.0
+train,Product,4-9,False,mobile,True,Organic Search,1259,4,198.12
+train,Product,4-9,False,mobile,True,Paid Search,171,1,60.99
+train,Product,4-9,False,mobile,True,Referral,35,0,0.0
+train,Product,4-9,False,mobile,True,Social,60,0,0.0
+train,Product,4-9,False,tablet,False,Affiliates,2,0,0.0
+train,Product,4-9,False,tablet,False,Direct,33,0,0.0
+train,Product,4-9,False,tablet,False,Organic Search,134,0,0.0
+train,Product,4-9,False,tablet,False,Referral,5,0,0.0
+train,Product,4-9,False,tablet,False,Social,20,0,0.0
+train,Product,4-9,False,tablet,True,Direct,44,0,0.0
+train,Product,4-9,False,tablet,True,Display,1,0,0.0
+train,Product,4-9,False,tablet,True,Organic Search,155,0,0.0
+train,Product,4-9,False,tablet,True,Paid Search,21,1,86.98
+train,Product,4-9,False,tablet,True,Referral,12,0,0.0
+train,Product,4-9,False,tablet,True,Social,20,0,0.0
+train,Product,4-9,True,desktop,False,Affiliates,5,0,0.0
+train,Product,4-9,True,desktop,False,Direct,36,0,0.0
+train,Product,4-9,True,desktop,False,Organic Search,126,0,0.0
+train,Product,4-9,True,desktop,False,Referral,8,0,0.0
+train,Product,4-9,True,desktop,False,Social,10,0,0.0
+train,Product,4-9,True,desktop,True,Affiliates,3,0,0.0
+train,Product,4-9,True,desktop,True,Direct,63,2,400.02
+train,Product,4-9,True,desktop,True,Display,10,0,0.0
+train,Product,4-9,True,desktop,True,Organic Search,208,2,40.47
+train,Product,4-9,True,desktop,True,Paid Search,21,0,0.0
+train,Product,4-9,True,desktop,True,Referral,7,0,0.0
+train,Product,4-9,True,desktop,True,Social,15,0,0.0
+train,Product,4-9,True,mobile,False,Affiliates,4,0,0.0
+train,Product,4-9,True,mobile,False,Direct,53,0,0.0
+train,Product,4-9,True,mobile,False,Organic Search,195,0,0.0
+train,Product,4-9,True,mobile,False,Referral,2,0,0.0
+train,Product,4-9,True,mobile,False,Social,13,0,0.0
+train,Product,4-9,True,mobile,True,Affiliates,1,0,0.0
+train,Product,4-9,True,mobile,True,Direct,83,2,46.48
+train,Product,4-9,True,mobile,True,Display,3,0,0.0
+train,Product,4-9,True,mobile,True,Organic Search,298,2,73.46
+train,Product,4-9,True,mobile,True,Paid Search,47,1,310.0
+train,Product,4-9,True,mobile,True,Referral,5,0,0.0
+train,Product,4-9,True,mobile,True,Social,10,0,0.0
+train,Product,4-9,True,tablet,False,Direct,1,0,0.0
+train,Product,4-9,True,tablet,False,Organic Search,27,0,0.0
+train,Product,4-9,True,tablet,True,Affiliates,1,0,0.0
+train,Product,4-9,True,tablet,True,Direct,8,0,0.0
+train,Product,4-9,True,tablet,True,Organic Search,28,0,0.0
+train,Product,4-9,True,tablet,True,Paid Search,2,0,0.0
+train,Product,4-9,True,tablet,True,Referral,1,0,0.0

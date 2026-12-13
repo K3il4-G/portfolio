@@ -1,0 +1,261 @@
+{
+  "exclude_codes": [
+    "AMAZONFEE",
+    "B",
+    "BANK CHARGES",
+    "C2",
+    "CRUK",
+    "D",
+    "DOT",
+    "M",
+    "PADS",
+    "POST",
+    "S",
+    "gift_0001_10",
+    "gift_0001_20",
+    "gift_0001_30",
+    "gift_0001_40",
+    "gift_0001_50",
+    "m"
+  ],
+  "dec_to_oct": {
+    "lines_in_files": 454196,
+    "clean_lines": 423365,
+    "products": 3764,
+    "gross_sales": 8180612.42,
+    "returns": 276818.36,
+    "net_revenue": 7903794.06,
+    "class_A": {
+      "products": 822,
+      "share_of_products": 0.2184,
+      "net_value": 6322383.8,
+      "share_of_revenue": 0.7999
+    },
+    "class_B": {
+      "products": 969,
+      "share_of_products": 0.2574,
+      "net_value": 1185666.65,
+      "share_of_revenue": 0.15
+    },
+    "class_C": {
+      "products": 1973,
+      "share_of_products": 0.5242,
+      "net_value": 395743.61,
+      "share_of_revenue": 0.0501
+    },
+    "scenario": [
+      {
+        "min_revenue": 0,
+        "products_below": 19,
+        "share_of_products": 0.005,
+        "revenue_at_risk": -360.95,
+        "share_of_revenue": -0.0
+      },
+      {
+        "min_revenue": 50,
+        "products_below": 633,
+        "share_of_products": 0.1682,
+        "revenue_at_risk": 12007.42,
+        "share_of_revenue": 0.0015
+      },
+      {
+        "min_revenue": 100,
+        "products_below": 877,
+        "share_of_products": 0.233,
+        "revenue_at_risk": 29592.15,
+        "share_of_revenue": 0.0037
+      },
+      {
+        "min_revenue": 250,
+        "products_below": 1314,
+        "share_of_products": 0.3491,
+        "revenue_at_risk": 103486.45,
+        "share_of_revenue": 0.0131
+      },
+      {
+        "min_revenue": 500,
+        "products_below": 1731,
+        "share_of_products": 0.4599,
+        "revenue_at_risk": 256378.13,
+        "share_of_revenue": 0.0324
+      },
+      {
+        "min_revenue": 1000,
+        "products_below": 2357,
+        "share_of_products": 0.6262,
+        "revenue_at_risk": 707076.73,
+        "share_of_revenue": 0.0895
+      },
+      {
+        "min_revenue": 2000,
+        "products_below": 2883,
+        "share_of_products": 0.7659,
+        "revenue_at_risk": 1457700.64,
+        "share_of_revenue": 0.1844
+      }
+    ],
+    "tblMonthly_rows": 32781,
+    "negative_or_zero_net": 23,
+    "top5": {
+      "22423": 145796.34,
+      "47566": 92614.34,
+      "85123A": 83069.03,
+      "85099B": 78523.96,
+      "22502": 51023.52
+    },
+    "monthly_net": {
+      "2010-12-01": 758090.5,
+      "2011-01-01": 578855.19,
+      "2011-02-01": 499464.35,
+      "2011-03-01": 679329.21,
+      "2011-04-01": 482061.93,
+      "2011-05-01": 731004.77,
+      "2011-06-01": 723845.14,
+      "2011-07-01": 676812.08,
+      "2011-08-01": 701289.93,
+      "2011-09-01": 1011339.74,
+      "2011-10-01": 1061701.22
+    },
+    "card_85123A": {
+      "rank": 3,
+      "class": "A",
+      "net_value": 83069.03,
+      "units": 29581,
+      "return_rate": 0.0736,
+      "monthly": {
+        "2010-12-01": 9877.82,
+        "2011-01-01": 15227.3,
+        "2011-02-01": 5132.06,
+        "2011-03-01": 5550.95,
+        "2011-04-01": 5078.59,
+        "2011-05-01": 11371.07,
+        "2011-06-01": 4651.28,
+        "2011-07-01": 8600.58,
+        "2011-08-01": 5702.43,
+        "2011-09-01": 7046.51,
+        "2011-10-01": 4830.44
+      }
+    }
+  },
+  "dec_to_nov": {
+    "lines_in_files": 538907,
+    "clean_lines": 506105,
+    "products": 3810,
+    "gross_sales": 9632728.4,
+    "returns": 301809.8,
+    "net_revenue": 9330918.6,
+    "class_A": {
+      "products": 828,
+      "share_of_products": 0.2173,
+      "net_value": 7462200.26,
+      "share_of_revenue": 0.7997
+    },
+    "class_B": {
+      "products": 964,
+      "share_of_products": 0.253,
+      "net_value": 1401879.36,
+      "share_of_revenue": 0.1502
+    },
+    "class_C": {
+      "products": 2018,
+      "share_of_products": 0.5297,
+      "net_value": 466838.98,
+      "share_of_revenue": 0.05
+    },
+    "scenario": [
+      {
+        "min_revenue": 0,
+        "products_below": 19,
+        "share_of_products": 0.005,
+        "revenue_at_risk": -314.54,
+        "share_of_revenue": -0.0
+      },
+      {
+        "min_revenue": 50,
+        "products_below": 598,
+        "share_of_products": 0.157,
+        "revenue_at_risk": 11405.85,
+        "share_of_revenue": 0.0012
+      },
+      {
+        "min_revenue": 100,
+        "products_below": 849,
+        "share_of_products": 0.2228,
+        "revenue_at_risk": 29281.63,
+        "share_of_revenue": 0.0031
+      },
+      {
+        "min_revenue": 250,
+        "products_below": 1255,
+        "share_of_products": 0.3294,
+        "revenue_at_risk": 95853.29,
+        "share_of_revenue": 0.0103
+      },
+      {
+        "min_revenue": 500,
+        "products_below": 1662,
+        "share_of_products": 0.4362,
+        "revenue_at_risk": 244153.09,
+        "share_of_revenue": 0.0262
+      },
+      {
+        "min_revenue": 1000,
+        "products_below": 2245,
+        "share_of_products": 0.5892,
+        "revenue_at_risk": 665301.72,
+        "share_of_revenue": 0.0713
+      },
+      {
+        "min_revenue": 2000,
+        "products_below": 2808,
+        "share_of_products": 0.737,
+        "revenue_at_risk": 1473801.07,
+        "share_of_revenue": 0.1579
+      }
+    ],
+    "tblMonthly_rows": 36257,
+    "negative_or_zero_net": 22,
+    "top5": {
+      "22423": 158569.32,
+      "85123A": 97408.35,
+      "47566": 97325.4,
+      "85099B": 89980.09,
+      "23084": 57058.18
+    },
+    "monthly_net": {
+      "2010-12-01": 758090.5,
+      "2011-01-01": 578855.19,
+      "2011-02-01": 499464.35,
+      "2011-03-01": 679329.21,
+      "2011-04-01": 482061.93,
+      "2011-05-01": 731004.77,
+      "2011-06-01": 723845.14,
+      "2011-07-01": 676812.08,
+      "2011-08-01": 701289.93,
+      "2011-09-01": 1011339.74,
+      "2011-10-01": 1061701.22,
+      "2011-11-01": 1427124.54
+    },
+    "card_85123A": {
+      "rank": 2,
+      "class": "A",
+      "net_value": 97408.35,
+      "units": 34517,
+      "return_rate": 0.0636,
+      "monthly": {
+        "2010-12-01": 9877.82,
+        "2011-01-01": 15227.3,
+        "2011-02-01": 5132.06,
+        "2011-03-01": 5550.95,
+        "2011-04-01": 5078.59,
+        "2011-05-01": 11371.07,
+        "2011-06-01": 4651.28,
+        "2011-07-01": 8600.58,
+        "2011-08-01": 5702.43,
+        "2011-09-01": 7046.51,
+        "2011-10-01": 4830.44,
+        "2011-11-01": 14339.32
+      }
+    }
+  }
+}

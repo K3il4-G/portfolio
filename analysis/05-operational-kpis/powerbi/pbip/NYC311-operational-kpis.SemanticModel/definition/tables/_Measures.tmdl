@@ -1,0 +1,154 @@
+table _Measures
+	lineageTag: 710701bf-04eb-49d1-9dae-9642691063fe
+
+	measure Requests = SUM ( fact_daily[requests] )
+		formatString: #,0
+		displayFolder: Volume and speed
+		lineageTag: aff26bd4-2e1a-4de1-b337-f8f6c19d87c2
+
+	measure 'Closed in 7 Days %' = DIVIDE ( SUM ( fact_daily[within_7d] ), [Requests] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Volume and speed
+		lineageTag: d136d1bd-1aaf-47b7-b966-cbfdab40f281
+
+	measure 'Closed in 3 Days %' = DIVIDE ( SUM ( fact_daily[within_3d] ), [Requests] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Volume and speed
+		lineageTag: d36ed84f-123b-492c-8368-31666252b173
+
+	measure 'Valid Close Time %' = DIVIDE ( SUM ( fact_daily[closed_valid] ), [Requests] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Volume and speed
+		lineageTag: 189ae4fd-26ea-4968-a690-fc8651e3d531
+
+	measure 'Requests Year Before' = CALCULATE ( [Requests], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: #,0
+		displayFolder: Volume and speed
+		lineageTag: 84ca7525-63b4-41c4-a48f-dfee87baa551
+
+	measure 'Requests vs Year Before %' = DIVIDE ( [Requests] - [Requests Year Before], [Requests Year Before] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Volume and speed
+		lineageTag: 71904ba6-1a11-4b42-a64b-817649414297
+
+	measure 'Closed in 7 Days % Year Before' = CALCULATE ( [Closed in 7 Days %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Volume and speed
+		lineageTag: 3d4cd7c3-1c88-416c-a8d1-9531bb84bd2f
+
+	measure 'Closed in 7 Days Change (pts)' = ( [Closed in 7 Days %] - [Closed in 7 Days % Year Before] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Volume and speed
+		lineageTag: e485dd9d-b88c-4901-9d82-d7a785fd9bd7
+
+	measure 'Change Color' =
+			VAR C = [Closed in 7 Days Change (pts)]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( C ), BLANK (), C < 0, "#c0392b", C > 0, "#1e7b4f", "#191919" )
+		displayFolder: Volume and speed
+		lineageTag: bb91afbe-b148-43d6-be65-d841d86a81be
+
+	measure 'Open Requests' =
+			VAR LastMonth = MAX ( backlog_monthly[month_start] )
+			RETURN CALCULATE ( SUM ( backlog_monthly[backlog] ), backlog_monthly[month_start] = LastMonth )
+		formatString: #,0
+		displayFolder: Backlog
+		lineageTag: 5139bf9e-2cb3-4b81-a285-efd76754ad4f
+
+	measure 'Open a Year or More' =
+			VAR LastMonth = MAX ( backlog_monthly[month_start] )
+			RETURN CALCULATE ( SUM ( backlog_monthly[open_1y_plus] ), backlog_monthly[month_start] = LastMonth )
+		formatString: #,0
+		displayFolder: Backlog
+		lineageTag: 4b3ff0b8-596b-4250-83b3-5fb3e99144f0
+
+	measure 'Weekly Requests' = SUM ( alerts_weekly[requests] )
+		formatString: #,0
+		displayFolder: Early warnings
+		lineageTag: 3e120f2c-44b2-4a81-856b-8dc8e9625c1d
+
+	measure Expected = SUM ( alerts_weekly[expected] )
+		formatString: #,0
+		displayFolder: Early warnings
+		lineageTag: d1901984-61bd-4a4d-83f7-04a2fa22100c
+
+	measure 'Normal Range Low' = SUM ( alerts_weekly[lower] )
+		formatString: #,0
+		displayFolder: Early warnings
+		lineageTag: 746f700a-e542-46f0-aec6-a4456e281074
+
+	measure 'Normal Range High' = SUM ( alerts_weekly[upper] )
+		formatString: #,0
+		displayFolder: Early warnings
+		lineageTag: 0560e75b-be22-41fa-9c01-d7399fa28095
+
+	measure 'Alert Weeks' = CALCULATE ( COUNTROWS ( alerts_weekly ), alerts_weekly[flag] = TRUE () )
+		formatString: #,0
+		displayFolder: Early warnings
+		lineageTag: 184423a5-d56c-4a2b-a7c2-578e69f6889b
+
+	measure 'Alert Marker' = IF ( [Alert Weeks] > 0, [Weekly Requests] )
+		formatString: #,0
+		displayFolder: Early warnings
+		lineageTag: b8264925-1826-4b36-9b18-9f1465f1ce76
+
+	measure Alerts = COUNTROWS ( alert_episodes )
+		formatString: #,0
+		displayFolder: Early warnings
+		lineageTag: 7c11d6a5-dfef-41fa-98be-14e87b7823bc
+
+	measure 'Heat Requests' = SUM ( heat_daily[heat_requests] )
+		formatString: #,0
+		displayFolder: Heat season
+		lineageTag: bdb0f791-bc45-4099-b796-fff9086b4915
+
+	measure 'Avg Temperature (°C)' = AVERAGE ( heat_daily[temp_mean_c] )
+		formatString: 0.0
+		displayFolder: Heat season
+		lineageTag: b743a127-b911-4efe-984e-ca33498a9cb9
+
+	measure 'Heat Closed in 3 Days %' = DIVIDE ( SUM ( heat_daily[within_3d] ), [Heat Requests] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Heat season
+		lineageTag: ba9a99a2-1467-4de1-882b-f39670dedc84
+
+	measure Forecast = SUM ( heat_forecast[p50] )
+		formatString: #,0
+		displayFolder: Heat season
+		lineageTag: e8cf5d7b-049e-4efd-b9bc-e480153ef4a1
+
+	measure 'Forecast Low' = SUM ( heat_forecast[p10] )
+		formatString: #,0
+		displayFolder: Heat season
+		lineageTag: 38b9fbcb-c112-47e0-9364-86518cf287b1
+
+	measure 'Forecast High' = SUM ( heat_forecast[p90] )
+		formatString: #,0
+		displayFolder: Heat season
+		lineageTag: eac74688-d21b-4eb4-93ae-b1fb622182b8
+
+	measure 'Capacity Line' = 8000
+		formatString: #,0
+		displayFolder: Heat season
+		lineageTag: 12960453-dfed-4758-937a-3f6a26b68f6c
+
+	measure 'Weeks Likely Above Capacity' = SUMX ( heat_forecast, heat_forecast[share_above_capacity] )
+		formatString: 0.0
+		displayFolder: Heat season
+		lineageTag: 193e1880-dc8e-4332-b1e5-a0635ee118c6
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 0aed13e0-849b-4425-bde9-0825c4f3421f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Value", "" )
+
+	annotation PBI_ResultType = Table

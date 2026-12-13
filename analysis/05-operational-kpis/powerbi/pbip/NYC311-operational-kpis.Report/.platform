@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NYC311-operational-kpis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b0b4f2dd-36a8-44ac-99d8-b93fada81dc9"
+  }
+}

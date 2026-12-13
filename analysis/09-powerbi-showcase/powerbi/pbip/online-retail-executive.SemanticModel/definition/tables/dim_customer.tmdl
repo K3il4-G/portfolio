@@ -1,0 +1,66 @@
+table dim_customer
+	lineageTag: 7ef0b9e6-1f60-492c-beb5-1392ec430853
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a863eac-7987-4170-a366-1a78b7f7e9c0
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_country
+		dataType: string
+		lineageTag: 9bade8ed-7e41-44e3-9a41-4a92a727d972
+		summarizeBy: none
+		sourceColumn: home_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_purchase
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: e2b3ff4c-b67d-44c8-9a1d-68e06fa29a43
+		summarizeBy: none
+		sourceColumn: first_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_purchase
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: c4b48480-e27f-412a-b300-4f5c2cc35bd2
+		summarizeBy: none
+		sourceColumn: last_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: b786c79d-5010-41ad-bf39-1766451ef783
+		summarizeBy: none
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_fiscal_year
+		dataType: string
+		lineageTag: 7de63b64-ee7d-43ce-a486-03399c33a612
+		summarizeBy: none
+		sourceColumn: first_fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", Int64.Type}, {"home_country", type text}, {"first_purchase", type date}, {"last_purchase", type date}, {"orders", Int64.Type}, {"first_fiscal_year", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

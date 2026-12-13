@@ -1,0 +1,83 @@
+table dim_product
+	lineageTag: fdf9b0dd-8c42-4d89-b792-680453084398
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 17a54549-6e1c-4014-8d75-c1ec63ce7edd
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 233ed9c4-7a73-4ca0-9011-69935b2855e6
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: a6059810-f8b0-40cf-aa65-bcd8d5f6436f
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 49d900e9-c869-4700-a280-7b8d7f90d100
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 08983578-25f9-4041-a7e6-f9250a394704
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_cost
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 0d419956-9a77-4d87-b27c-02f368b856fe
+		summarizeBy: sum
+		sourceColumn: standard_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column dealer_price
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 8e78f874-e8db-4a03-b962-d8ca5482f4e0
+		summarizeBy: sum
+		sourceColumn: dealer_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_price
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: a41e0de2-de1f-4749-bc92-fb7d2ab56706
+		summarizeBy: sum
+		sourceColumn: list_price
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_key", Int64.Type}, {"product", type text}, {"model", type text}, {"subcategory", type text}, {"category", type text}, {"standard_cost", Currency.Type}, {"dealer_price", Currency.Type}, {"list_price", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

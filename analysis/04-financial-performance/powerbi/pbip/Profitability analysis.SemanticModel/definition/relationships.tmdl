@@ -1,0 +1,16 @@
+relationship 45e583b5-b7e9-425a-ae5f-3ddb34cb37e4
+	fromColumn: fact_sales.product_key
+	toColumn: dim_product.product_key
+
+relationship 1b068df0-57e1-459e-a3bf-7134e3f0d542
+	fromColumn: fact_sales.reseller_key
+	toColumn: dim_reseller.reseller_key
+
+relationship 3c768d40-e11f-4ca4-9c44-22c02a26919b
+	fromColumn: fact_sales.month
+	toColumn: dim_month.month
+
+relationship fc830492-a395-4f22-b6ab-2dd3a6b0e0c6
+	fromColumn: forecast.month
+	toColumn: dim_month.month
+

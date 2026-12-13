@@ -1,0 +1,96 @@
+table fact_sales
+	lineageTag: 07893c38-8cd3-4738-9bec-7f2749dd85ef
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: ac93a2d8-9fb4-4668-810f-f3ad9f427a92
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column channel
+		dataType: string
+		lineageTag: 90b59fe7-6a9d-4588-9711-d2a09f560cf2
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cae11177-8eae-4f2e-a2e8-06c7df41e3c2
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column reseller_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c4d7a1a-6d4a-43a4-90c6-b2e184d53c26
+		summarizeBy: none
+		sourceColumn: reseller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 0176fe1f-1b48-41f6-a164-871e36b86d14
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: 7378c141-8139-407a-9883-bcf8948268d0
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 3f66f79f-5d4a-4147-8fbe-994e2f297f97
+		summarizeBy: sum
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_cost
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 55fc8e14-82c1-46c8-afb4-5092d588771b
+		summarizeBy: sum
+		sourceColumn: product_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: a14118d9-3d9a-4507-9bee-90d53223b963
+		summarizeBy: sum
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"month", type date}, {"channel", type text}, {"product_key", Int64.Type}, {"reseller_key", Int64.Type}, {"country", type text}, {"units", Int64.Type}, {"sales", Currency.Type}, {"product_cost", Currency.Type}, {"freight", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

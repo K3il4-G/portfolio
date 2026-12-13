@@ -1,0 +1,40 @@
+table dim_agency
+	lineageTag: 40facf44-175a-4391-84d1-b4fb3919cb53
+
+	column agency
+		dataType: string
+		lineageTag: f736531a-b402-4223-a057-5918cb9e86fa
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_name
+		dataType: string
+		lineageTag: 672e934f-398f-4f54-bb98-1bed0c359089
+		summarizeBy: none
+		sourceColumn: agency_name
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 63e77ab7-b5f9-41d1-912c-6c605492789b
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_agency = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_agency.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"agency", type text}, {"agency_name", type text}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

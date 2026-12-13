@@ -1,0 +1,224 @@
+table _Measures
+	lineageTag: 988d950e-ab87-4a52-9c12-ef6b01ea3368
+
+	measure 'Gross Sales' = SUM ( fact_sales[revenue] )
+		formatString: £#,0;-£#,0;£#,0
+		displayFolder: Sales
+		lineageTag: a280911f-4ae7-4f14-ae0a-fe26a29f964c
+
+	measure Returns = SUM ( fact_returns[return_value] )
+		formatString: £#,0;-£#,0;£#,0
+		displayFolder: Sales
+		lineageTag: 32343a1d-b48c-4def-836e-1c2bba60c227
+
+	measure 'Net Revenue' = [Gross Sales] - [Returns]
+		formatString: £#,0;-£#,0;£#,0
+		displayFolder: Sales
+		lineageTag: fc05ee99-dec6-450b-a0d5-719426e8b9a4
+
+	measure Orders = DISTINCTCOUNT ( fact_sales[invoice] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 5137a4d3-2b13-4e77-a4bc-396a11f64325
+
+	measure Units = SUM ( fact_sales[quantity] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 3e66a7e4-15f3-4e39-8d0a-78200d47a094
+
+	measure 'Avg Order Value' = DIVIDE ( [Gross Sales], [Orders] )
+		formatString: £#,0.00;-£#,0.00;£#,0.00
+		displayFolder: Sales
+		lineageTag: c8ef1230-a349-42ef-8b6a-2bdea96eee9c
+
+	measure 'Return Rate %' = DIVIDE ( [Returns], [Gross Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Sales
+		lineageTag: 9e89acf0-1ee4-41e9-a470-9d5550d96b8c
+
+	measure 'UK Share %' =
+			// Share of net revenue from the UK, whatever country filter is on the page
+			DIVIDE (
+			    CALCULATE ( [Net Revenue], dim_country[country] = "United Kingdom" ),
+			    CALCULATE ( [Net Revenue], REMOVEFILTERS ( dim_country ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Sales
+		lineageTag: 6f3bc4e9-44ea-4848-9119-075f4bb07683
+
+	measure 'Net Revenue PY' = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: £#,0;-£#,0;£#,0
+		displayFolder: Year before
+		lineageTag: 1d14f1f7-93af-4d7a-8534-25e35333ec8f
+
+	measure 'Net Revenue YoY %' = DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Year before
+		lineageTag: 93dc53c8-08f4-4bfc-b79f-e49bad0070c0
+
+	measure 'Orders YoY %' =
+			VAR PY = CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+			RETURN DIVIDE ( [Orders] - PY, PY )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Year before
+		lineageTag: 0f294007-db12-45f1-a8da-e7f24b9c6fe3
+
+	measure 'Avg Order Value YoY %' =
+			VAR PY = CALCULATE ( [Avg Order Value], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+			RETURN DIVIDE ( [Avg Order Value] - PY, PY )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Year before
+		lineageTag: 2f71eaf5-79c7-4006-b46d-4ceae5d82905
+
+	measure 'Customers YoY %' =
+			VAR PY = CALCULATE ( [Customers], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+			RETURN DIVIDE ( [Customers] - PY, PY )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Year before
+		lineageTag: f7b4e061-544c-40dd-850f-d21b90611e2b
+
+	measure 'Return Rate Change (pts)' =
+			VAR PY = CALCULATE ( [Return Rate %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+			RETURN IF ( NOT ISBLANK ( PY ), ( [Return Rate %] - PY ) * 100 )
+		formatString: 0.0
+		displayFolder: Year before
+		lineageTag: 2410c8dc-e537-485c-8b54-9f327ed5b974
+
+	measure Customers = DISTINCTCOUNTNOBLANK ( fact_sales[customer_id] )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 685fbe7c-a342-42ca-b1fe-a1d5f793c35b
+
+	measure 'Guest Sales' = CALCULATE ( [Gross Sales], ISBLANK ( fact_sales[customer_id] ) )
+		formatString: £#,0;-£#,0;£#,0
+		displayFolder: Customers
+		lineageTag: 46d140fb-572d-4bff-ad2b-300f4d294690
+
+	measure 'New Customers' =
+			VAR FirstDay = MIN ( dim_date[date] )
+			VAR LastDay = MAX ( dim_date[date] )
+			RETURN
+			    CALCULATE (
+			        [Customers],
+			        KEEPFILTERS ( dim_customer[first_purchase] >= FirstDay
+			            && dim_customer[first_purchase] <= LastDay )
+			    )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 695f6383-a69c-4036-a586-f7d94691e612
+
+	measure 'New Customer Sales' =
+			VAR FirstDay = MIN ( dim_date[date] )
+			VAR LastDay = MAX ( dim_date[date] )
+			RETURN
+			    CALCULATE (
+			        [Gross Sales],
+			        KEEPFILTERS ( dim_customer[first_purchase] >= FirstDay
+			            && dim_customer[first_purchase] <= LastDay )
+			    )
+		formatString: £#,0;-£#,0;£#,0
+		displayFolder: Customers
+		lineageTag: 30902ddd-f3cc-48b3-acbb-92bf5a81f84a
+
+	measure 'Returning Customer Sales' = [Gross Sales] - [Guest Sales] - [New Customer Sales]
+		formatString: £#,0;-£#,0;£#,0
+		displayFolder: Customers
+		lineageTag: a05d4300-9b8e-4145-8c25-eb63ce435134
+
+	measure 'Customers Kept %' =
+			VAR LastYear =
+			    CALCULATETABLE (
+			        VALUES ( fact_sales[customer_id] ),
+			        SAMEPERIODLASTYEAR ( dim_date[date] ),
+			        NOT ISBLANK ( fact_sales[customer_id] )
+			    )
+			VAR ThisYear =
+			    CALCULATETABLE (
+			        VALUES ( fact_sales[customer_id] ),
+			        NOT ISBLANK ( fact_sales[customer_id] )
+			    )
+			RETURN DIVIDE ( COUNTROWS ( INTERSECT ( LastYear, ThisYear ) ), COUNTROWS ( LastYear ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Customers
+		lineageTag: 25fa9b34-397f-42c6-b5bf-64ba7128c635
+
+	measure 'Net Revenue YoY % Label' = [Net Revenue YoY %]
+		formatString: "+0.0%"" vs last year"";-0.0%"" vs last year"";""no change vs last year"""
+		displayFolder: KPI labels
+		lineageTag: d403d89d-39ec-40be-b550-ce7573f0e401
+
+	measure 'Net Revenue YoY % Color' =
+			// up is good: green when it helps, red when it hurts
+			VAR V = [Net Revenue YoY %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V * 1 > 0, "#1e7b4f", V * 1 < 0, "#c0392b", "#7a8ca3" )
+		displayFolder: KPI labels
+		lineageTag: 330d36e5-fe6c-4cda-b08f-76b2ef765c6b
+
+	measure 'Orders YoY % Label' = [Orders YoY %]
+		formatString: "+0.0%"" vs last year"";-0.0%"" vs last year"";""no change vs last year"""
+		displayFolder: KPI labels
+		lineageTag: 6e3ccb7d-c321-414f-8e5d-13d43aed7656
+
+	measure 'Orders YoY % Color' =
+			// up is good: green when it helps, red when it hurts
+			VAR V = [Orders YoY %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V * 1 > 0, "#1e7b4f", V * 1 < 0, "#c0392b", "#7a8ca3" )
+		displayFolder: KPI labels
+		lineageTag: 63a389a2-3a25-46fd-963d-b102edd43f54
+
+	measure 'Avg Order Value YoY % Label' = [Avg Order Value YoY %]
+		formatString: "+0.0%"" vs last year"";-0.0%"" vs last year"";""no change vs last year"""
+		displayFolder: KPI labels
+		lineageTag: fdb8dc5f-9977-4e1b-9d8b-8b6f444f7a43
+
+	measure 'Avg Order Value YoY % Color' =
+			// up is good: green when it helps, red when it hurts
+			VAR V = [Avg Order Value YoY %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V * 1 > 0, "#1e7b4f", V * 1 < 0, "#c0392b", "#7a8ca3" )
+		displayFolder: KPI labels
+		lineageTag: 47a482a0-201a-4896-8232-4c753f0ef844
+
+	measure 'Customers YoY % Label' = [Customers YoY %]
+		formatString: "+0.0%"" vs last year"";-0.0%"" vs last year"";""no change vs last year"""
+		displayFolder: KPI labels
+		lineageTag: 2220c65f-586b-4fe0-8047-4778af2f21d2
+
+	measure 'Customers YoY % Color' =
+			// up is good: green when it helps, red when it hurts
+			VAR V = [Customers YoY %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V * 1 > 0, "#1e7b4f", V * 1 < 0, "#c0392b", "#7a8ca3" )
+		displayFolder: KPI labels
+		lineageTag: 55139857-7b29-4a77-8921-9e6e9367aa6a
+
+	measure 'Return Rate Change (pts) Label' = [Return Rate Change (pts)]
+		formatString: "+0.0"" pts vs last year"";-0.0"" pts vs last year"";""no change vs last year"""
+		displayFolder: KPI labels
+		lineageTag: 32b7b37f-cc06-492b-abb9-879c0bbd6b9e
+
+	measure 'Return Rate Change (pts) Color' =
+			// up is bad: green when it helps, red when it hurts
+			VAR V = [Return Rate Change (pts)]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( V ), "#7a8ca3", V * -1 > 0, "#1e7b4f", V * -1 < 0, "#c0392b", "#7a8ca3" )
+		displayFolder: KPI labels
+		lineageTag: db5d7ac2-6775-42d8-a1bf-0f226274e746
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 8ea31ed4-bb51-4c66-a080-fad6ebf2034f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Value", "" )
+
+	annotation PBI_ResultType = Table

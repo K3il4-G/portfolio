@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf4f0"/><stop offset="1" stop-color="#d6ebe3"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g font-family="Inter, Segoe UI, sans-serif" font-weight="600">
+    <!-- status pills -->
+    <rect x="50" y="40" width="170" height="44" rx="22" fill="#fff"/>
+    <circle cx="76" cy="62" r="9" fill="#2e8b57"/><text x="96" y="68" font-size="16" fill="#1b3a5c">On target</text>
+    <rect x="236" y="40" width="160" height="44" rx="22" fill="#fff"/>
+    <circle cx="262" cy="62" r="9" fill="#e0a526"/><text x="282" y="68" font-size="16" fill="#1b3a5c">At risk</text>
+    <rect x="412" y="40" width="210" height="44" rx="22" fill="#fff"/>
+    <circle cx="438" cy="62" r="9" fill="#2f7f86"/><text x="458" y="68" font-size="16" fill="#1b3a5c">Forecast →</text>
+  </g>
+  <!-- divider today -->
+  <line x1="470" y1="120" x2="470" y2="450" stroke="#1b3a5c" stroke-opacity=".3" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="478" y="138" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#5b6b7a">today</text>
+  <!-- confidence band -->
+  <path d="M470 270 L 560 230 L 650 250 L 750 200 L 750 300 L 650 340 L 560 320 L 470 290 Z" fill="#2f7f86" opacity=".2"/>
+  <!-- history -->
+  <polyline points="50,360 110,330 170,350 230,300 290,320 350,270 410,300 470,280" fill="none" stroke="#1b3a5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- forecast -->
+  <polyline points="470,280 560,275 650,295 750,250" fill="none" stroke="#2f7f86" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round"/>
+  <line x1="50" y1="450" x2="750" y2="450" stroke="#1b3a5c" stroke-opacity=".2" stroke-width="2"/>
+</svg>

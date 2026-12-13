@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predicting Hotel Cancellations with Statistics | Keila Payares</title>
+  <meta name="description" content="Hypothesis tests, logistic regression and machine learning on 119,390 hotel bookings: which bookings will cancel, how sure we can be, and where a hotel should focus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TITLE ============ -->
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">All projects</a>
+        <p class="eyebrow">Statistics · Hypothesis testing, regression and machine learning</p>
+        <h1>Which bookings will cancel, and how sure can we be?</h1>
+        <p class="page-hero__summary">
+          More than a third of the bookings at two hotels in Portugal were cancelled. This project tests what sets those bookings apart,
+          builds two models that give every booking a chance of cancelling, checks them on a year they never saw, and turns the
+          predictions into decisions: which guests to contact, and how many rooms a hotel can safely resell each night.
+        </p>
+        <ul class="tools"><li>Python</li><li>Hypothesis testing</li><li>Logistic regression</li><li>Gradient boosting</li><li>Uncertainty</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ AT A GLANCE ============ -->
+    <div class="container">
+      <div class="glance">
+        <div>
+          <h3>The problem</h3>
+          <p>A cancelled booking is an empty room unless the hotel sees it coming. Guessing too high means overbooked guests; too low means lost revenue.</p>
+        </div>
+        <div>
+          <h3>What I did</h3>
+          <p>Tested ten common beliefs about cancellations, explained them with a logistic regression, predicted them with gradient boosting, and measured how far each prediction can be trusted.</p>
+        </div>
+        <div>
+          <h3>The result</h3>
+          <p>Contacting the <strong>riskiest 20% of bookings</strong> reaches <strong>43% of cancellations</strong>, and each night the hotel can resell about <strong>38 rooms</strong> with a known risk.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BUSINESS STORY ============ -->
+    <section class="section">
+      <div class="container content">
+
+        <h2>The business problem</h2>
+        <p>
+          Every business that takes bookings or orders in advance, from hotels and airlines to clinics and subscription services, loses money to customers who change their mind.
+          Knowing <em>who</em> is likely to cancel lets the business act early: ask for a deposit, send a reminder, offer a change of date.
+          Knowing <em>how many</em> will cancel lets it resell the space. Both only work if the business also knows how far to trust the prediction.
+        </p>
+        <div class="callout">
+          <p><strong>The question:</strong> what makes a booking likely to cancel, can we predict it well enough to act on, and how sure can we be of each prediction?</p>
+        </div>
+
+        <h2>The data</h2>
+        <p>
+          The <strong>Hotel Booking Demand</strong> dataset, published by Nuno Antonio, Ana de Almeida and Luis Nunes in the journal <em>Data in Brief</em> (2019),
+          holds the real bookings of two hotels in Portugal, anonymized: a city hotel in Lisbon and a resort in the Algarve.
+        </p>
+        <ul class="fix-list">
+          <li><strong>Bookings:</strong> 119,390 with arrival dates from July 2015 to August 2017. <strong>44,224 (37.0%) were cancelled</strong>: 41.7% at the city hotel, 27.8% at the resort.</li>
+          <li><strong>What's known at booking:</strong> how far ahead it was made, the price, length of stay, guests, meal plan, the sales channel and travel agent, the deposit type, special requests and the guest's history.</li>
+          <li><strong>One row per room:</strong> 50,254 rows belong to bookings of several rooms, and <strong>91% of those groups cancel all together or not at all</strong>. Every test and range below counts a group as one unit, not as many independent rows.</li>
+        </ul>
+
+        <h2>Four fields that would have fooled the model</h2>
+        <p>
+          Before any test, each field has to pass one check: <strong>is it known when the booking is made?</strong> Four fields predict cancellations almost perfectly
+          for the wrong reason: they are filled in or changed later, at check-in, which a cancelled booking never reaches.
+        </p>
+        <div class="table-wrap" id="table-leaks"></div>
+        <p>
+          With these fields, the machine-learning model scores <strong>0.892</strong> instead of 0.838 (on the scale explained below): a model that looks better in testing and fails in use,
+          because on the day of booking those answers don't exist yet. They are left out of everything that follows.
+        </p>
+
+        <h2>Testing what sets cancelled bookings apart</h2>
+        <p>
+          Hotel staff have beliefs about who cancels. A hypothesis test checks each one: is the difference in cancellation rates bigger than chance alone would produce?
+          With 119,000 bookings almost any difference passes that bar, so the useful question is <strong>how big</strong> the difference is, with a 95% confidence interval around it.
+        </p>
+        <div class="chart-card">
+          <h3>Booking far ahead and past cancellations matter most; meal plan and weekends don't matter</h3>
+          <p class="chart-sub">Share of bookings cancelled in each group, July 2015 to August 2017. Whiskers show the 95% confidence interval</p>
+          <div id="chart-tests"></div>
+        </div>
+        <p>
+          Bookings made more than six months ahead cancelled <strong>57%</strong> of the time, against <strong>10%</strong> for bookings made within a week.
+          Guests who made no special request (a quiet room, a cot, a high floor) cancelled <strong>48%</strong> of the time, against <strong>22%</strong> for those who did:
+          a request is a sign of a guest who is already planning the stay. Repeat guests cancelled <strong>14%</strong> of the time, against 38% for first stays.
+        </p>
+        <p>
+          Two beliefs failed the test. Room-only and breakfast bookings cancel at the same rate (37.2% and 37.4%), and so do stays with and without a weekend.
+          Families cancel 2.3 points less than adults travelling alone or in couples: a real difference, but too small to act on.
+        </p>
+        <p>
+          Counting each group of rooms as one unit matters. It makes the confidence intervals <strong>up to 3.4 times wider</strong> than treating every room as independent,
+          which would have made the results look more certain than they are.
+        </p>
+
+        <h3>The 99% that isn't what it seems</h3>
+        <p>
+          One result looks absurd: <strong>99.4% of the 14,587 non-refundable bookings were cancelled</strong>, against 28% of bookings with no deposit.
+          A deposit should <em>reduce</em> cancellations. The details explain it: 97% of these bookings came from Portugal through group or tour-operator channels,
+          88% were at the city hotel, they were made a median of 183 days ahead, and almost none had a special request.
+          They look like blocks of rooms held by travel agents and released later, not individual guests losing their money.
+          A model will happily learn "non-refundable means cancelled", but the business lesson is about how agent blocks are contracted, not about deposits.
+        </p>
+
+        <h2>Explaining cancellations: logistic regression</h2>
+        <p>
+          The tests look at one factor at a time, but the factors overlap: group bookings are also made further ahead, for example.
+          A <strong>logistic regression</strong> estimates each factor's effect with the others held constant.
+          Each effect is an <em>odds ratio</em>: 2 means the odds of cancelling double, 0.5 means they halve, 1 means no effect.
+        </p>
+        <div class="chart-card">
+          <h3>Booking further ahead raises the odds of cancelling; special requests and past stays lower them</h3>
+          <p class="chart-sub">Odds ratio of each factor with all the others held constant, with the 95% confidence interval, all 119,390 bookings. Log scale</p>
+          <div id="chart-odds"></div>
+        </div>
+        <p>
+          Holding everything else equal, a booking made more than a year ahead has <strong>8 times the odds</strong> of cancelling as one made within a week,
+          and a booking through an online travel agent <strong>3 times</strong> the odds of a direct booking.
+          One special request cuts the odds by <strong>69%</strong>, and a guest who has stayed before has <strong>95% lower odds</strong>.
+          Price matters less than expected: every extra €10 a night raises the odds by 3%.
+          Children, a summer arrival and time on the waiting list have no clear effect once the rest is known.
+        </p>
+
+        <h2>Predicting cancellations: machine learning</h2>
+        <p>
+          A logistic regression is easy to explain but assumes every effect adds up in a straight line. <strong>Gradient boosting</strong>, a machine-learning method
+          that combines hundreds of small decision trees, can find combinations (this agent, this far ahead, this room type) on its own.
+          To test both fairly, each model learned only from bookings arriving in 2015 and 2016, and was scored on the <strong>40,687 bookings arriving in 2017</strong>, which it never saw.
+        </p>
+        <div class="chart-card">
+          <h3>Gradient boosting ranks bookings better than the regression</h3>
+          <p class="chart-sub">Score on 2017 bookings (AUC: the chance the model ranks a random cancelled booking above a random kept one), with the 95% confidence interval</p>
+          <div id="chart-models"></div>
+        </div>
+        <p>
+          Shown a cancelled and a kept booking at random, gradient boosting puts the cancelled one higher <strong>84% of the time</strong>, against 81% for the regression.
+          The gain is small but clear: its 95% confidence interval runs from 0.021 to 0.029, well above zero. The regression stays useful for explaining <em>why</em>; the boosting model is the one to rank bookings with.
+        </p>
+
+        <h3>Is a 70% really 70%?</h3>
+        <p>
+          Ranking isn't enough. To plan rooms, a predicted 30% chance has to mean that about 30 of every 100 such bookings cancel.
+          The first version didn't: cancellations rose in 2017, and a model trained once at the end of 2016 kept predicting the old level.
+          So, as a hotel would in practice, the model is <strong>retrained every month</strong> on every arrival already known, and then <strong>recalibrated</strong>
+          on its own errors of the previous two months, hotel by hotel.
+        </p>
+        <div class="chart-card">
+          <h3>Retrained and recalibrated, a predicted chance means what it says</h3>
+          <p class="chart-sub">2017 bookings split into ten equal groups by predicted chance of cancelling: average prediction against the share that actually cancelled</p>
+          <div id="chart-calibration"></div>
+        </div>
+        <p>
+          Trained once, the model said <strong>18%</strong> for a group of bookings that cancelled <strong>29%</strong> of the time.
+          Retrained and recalibrated, every group lands within 5 points of the actual share. It also ranks a little better (0.845).
+          What it can't do is foresee a sudden change: monthly cancellation rates still moved 5 to 7 points from the forecast in some months.
+        </p>
+
+        <h2>Where to focus: which guests to contact</h2>
+        <p>
+          Not every booking can be acted on. Bookings that already paid a deposit are out of reach, so the targeting uses the <strong>36,534 bookings without a deposit</strong>
+          arriving in 2017, of which 31.8% cancelled. Ranking them by the model's predicted chance:
+        </p>
+        <div class="chart-card">
+          <h3>The riskiest 20% of bookings hold 43% of the cancellations</h3>
+          <p class="chart-sub">Share of all cancellations reached by contacting the riskiest bookings first, 2017 bookings without a deposit</p>
+          <div id="chart-capture"></div>
+        </div>
+        <p>
+          Contacting the <strong>riskiest 10%</strong> reaches 24% of cancellations, and three in four of those guests do cancel.
+          The <strong>riskiest 20%</strong> reach <strong>43%</strong>, with two in three cancelling. Picking guests at random, 20% of the effort would reach 20%.
+          Each booking's predicted chance falls into a clear risk band:
+        </p>
+        <div class="table-wrap" id="table-bands"></div>
+        <p>
+          The bands hold up: bookings rated under 10% cancelled 4.7% of the time, and those rated 70% or more cancelled 87%.
+          Half of that top band are the non-refundable agent blocks; the other half are ordinary bookings, and they are where a phone call can still help.
+        </p>
+
+        <h2>How many rooms can be resold each night</h2>
+        <p>
+          Adding up every booking's chance gives the expected number of cancellations for an arrival night. But a plan needs a range, and the range has to include
+          everything that can go wrong: each guest's own decision, groups that cancel all together, and weeks when the whole level shifts.
+          I simulated each night 4,000 times with all three, and checked the result on every night of 2017 at the city hotel.
+        </p>
+        <div class="chart-card">
+          <h3>Nine nights in ten, cancellations landed inside the 90% range</h3>
+          <p class="chart-sub">Cancellations per arrival night at the city hotel in 2017: expected, the 90% range, and what happened. Choose a month; February shows the misses</p>
+          <div id="chart-nightly"></div>
+        </div>
+        <p>
+          On an average night, <strong>113 guests were due to arrive and 48 cancelled</strong>. The model expected 50, and the 90% range held <strong>89% of nights</strong>.
+          The lower edge of the range is the number of rooms the hotel can resell with a 95% chance that enough guests cancel: about <strong>38 rooms a night</strong>.
+        </p>
+        <p>
+          The check also shows where it failed. Cancellations came in below that floor on <strong>9% of nights</strong> instead of 5%, and 13 of those 21 misses were in February 2017,
+          when cancellations dropped suddenly. In the other seven months, the floor held on 96% of nights.
+          Treating every room as an independent guess would have looked more precise, and failed on <strong>26% of nights</strong>.
+        </p>
+
+        <h2>Key findings</h2>
+        <ul>
+          <li><strong>How far ahead a booking is made is the clearest warning sign.</strong> 57% of bookings made 6+ months ahead cancelled, against 10% of those made within a week.</li>
+          <li><strong>Commitment signals lower the risk.</strong> A special request cuts the odds of cancelling by about 70%, and a past stay by 95%.</li>
+          <li><strong>Some beliefs don't hold.</strong> Meal plan and weekend stays make no difference, and the 99% cancellation rate of "non-refundable" bookings comes from agent room blocks, not deposits.</li>
+          <li><strong>Machine learning ranks better, the regression explains better.</strong> Gradient boosting scores 0.84 on a year it never saw, against 0.81 for the regression.</li>
+          <li><strong>A model has to be kept honest.</strong> Trained once, it ran up to 11 points low; retrained monthly and recalibrated, its predictions mean what they say.</li>
+          <li><strong>The riskiest 20% of bookings hold 43% of cancellations</strong>, and about 38 rooms a night can be resold with a known risk.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Why it matters:</strong> a prediction is only useful with its uncertainty. The hotel doesn't just learn who is likely to cancel; it learns how much to rely on that, and what the risk of acting on it is.</p>
+        </div>
+
+        <h2>Recommended actions</h2>
+        <ol class="actions-list">
+          <li><strong>Contact the riskiest 20% of bookings without a deposit</strong> about 30 days before arrival: a reminder, a date change or a small deposit. They hold 43% of cancellations.</li>
+          <li><strong>Resell up to the lower edge of each night's range</strong>, about 38 rooms on an average city-hotel night, instead of a fixed rule of thumb. Raise it only when recent weeks run above forecast.</li>
+          <li><strong>Renegotiate how agents hold room blocks.</strong> Non-refundable blocks cancel 99% of the time; release dates and fees should match that.</li>
+          <li><strong>Encourage commitment early.</strong> Ask about special requests during booking and reward repeat guests: both are strongly linked to bookings that hold.</li>
+          <li><strong>Retrain monthly and watch the calibration.</strong> When the last weeks run more than about 5 points off the forecast, as in February 2017, widen the range until the model catches up.</li>
+        </ol>
+
+        <!-- ============ TECHNICAL DEEP DIVE ============ -->
+        <details class="deep-dive">
+          <summary>
+            <div>
+              <strong>See the full technical process</strong>
+              <span>Grouped standard errors, every test, the regression, model tuning and testing, calibration, the simulation of each night, and limitations</span>
+            </div>
+          </summary>
+          <div class="deep-dive__body">
+
+            <h3>1. Data preparation</h3>
+            <ul>
+              <li><strong>Source:</strong> the cleaned copy of the dataset published by the TidyTuesday project (2020-02-11), 119,390 rows and 32 columns. Missing children (4 rows) are set to 0; missing agent and company mean "none".</li>
+              <li><strong>Groups:</strong> rows with the same hotel, arrival date, lead time, agent, company, segment, deposit type, price, customer type and nights are one booking of several rooms: 79,743 groups in all.</li>
+              <li><strong>Left out as leaks:</strong> country, assigned room, booking changes, parking spaces, and of course the reservation status and its date.</li>
+              <li><strong>Time split:</strong> training on arrivals before 1 January 2017 (78,703 bookings, 36.2% cancelled), testing on arrivals from January to August 2017 (40,687, 38.7% cancelled).</li>
+            </ul>
+
+            <h3>2. Hypothesis tests</h3>
+            <p>
+              Each comparison is a two-proportion test with a <strong>cluster-robust standard error</strong>: residuals are summed within each group of rooms before squaring,
+              so a group of 40 identical rooms counts as one piece of evidence, not 40. P-values are corrected for testing ten hypotheses at once (Holm method).
+            </p>
+<pre><code>def cluster_rate(mask):
+    yy, gg = y[mask].to_numpy(), d.grp[mask].to_numpy()
+    n, p = len(yy), yy.mean()
+    s = pd.Series(yy - p).groupby(gg).sum().to_numpy()   # one sum per group
+    C = len(s)
+    se = np.sqrt((s ** 2).sum() * C / (C - 1)) / n       # cluster-robust
+    return n, p, se</code></pre>
+            <div class="table-wrap" id="table-tests"></div>
+            <p>
+              For the two numeric fields, a Mann-Whitney test on one row per group: cancelled bookings were made a median of <strong>79 days ahead against 36</strong> (difference 41 to 45 days, bootstrap 95% CI),
+              and paid a median of <strong>€110 a night against €95</strong>. A random cancelled booking was made further ahead than a random kept one 65% of the time.
+            </p>
+
+            <h3>3. Logistic regression</h3>
+            <p>
+              Fitted with statsmodels on all bookings, with lead time in six bands (the effect isn't a straight line), segments against direct bookings, customer types against
+              individual guests, and standard errors clustered by group. Clustering widened the intervals by 1.1 to 3.5 times. The two effects off the chart's scale:
+              non-refundable deposit (×241, 95% CI 127 to 459) and a past cancellation (×119, 91 to 157), which mostly reflects groups re-booking after cancelling.
+            </p>
+            <div class="table-wrap" id="table-odds"></div>
+
+            <h3>4. Gradient boosting and testing</h3>
+            <ul>
+              <li><strong>Model:</strong> scikit-learn's HistGradientBoostingClassifier with native categorical features (hotel, meal, segment, channel, room type, deposit, the 25 largest agents, customer type), learning rate 0.06, up to 500 trees with early stopping, at least 40 bookings per leaf.</li>
+              <li><strong>Confidence intervals:</strong> 300 bootstrap resamples of the 2017 bookings, drawing whole groups.</li>
+              <li><strong>In use:</strong> retrained at the start of each month from January 2016 on every arrival before it, then recalibrated per hotel with a logistic fit (slope and intercept) on its out-of-sample predictions of the two previous months.</li>
+            </ul>
+            <div class="table-wrap" id="table-metrics"></div>
+            <p>What the model relies on most (drop in AUC on 2017 bookings when the field is shuffled):</p>
+            <div class="table-wrap" id="table-importance"></div>
+            <p>Monthly cancellation rate in 2017 against each version of the model:</p>
+            <div class="table-wrap" id="table-monthly"></div>
+
+            <h3>5. Nightly range: the simulation</h3>
+            <p>
+              For each arrival night, 4,000 simulations. Each group of rooms cancels as one, with the model's chance for it. On top, the whole night's level is shifted
+              by a random amount on the log-odds scale, with a standard deviation of <strong>0.24</strong>: the size of the model's weekly errors at the city hotel from March to December 2016,
+              measured before the test period. Each layer of uncertainty brings the range closer to its promise:
+            </p>
+            <div class="table-wrap" id="table-cover"></div>
+
+            <h3>6. Limitations</h3>
+            <ul>
+              <li><strong>Two hotels, one country, 2015–2017.</strong> The method transfers; the numbers would need refitting for another business or after the pandemic.</li>
+              <li><strong>No booking date for cancellations.</strong> The data shows whether a booking was cancelled, not when, so the model can't say how close to arrival the room becomes free.</li>
+              <li><strong>Special requests may be added after booking.</strong> They are kept because guests usually make them when booking, but part of their effect could be the same kind of leak.</li>
+              <li><strong>Grouping is inferred.</strong> The data has no booking ID, so groups are found by matching fields; a few unrelated bookings may be merged.</li>
+              <li><strong>No costs.</strong> The value of contacting a guest or reselling a room depends on prices and walk-away costs the data doesn't have, so the cut-offs are a starting point.</li>
+            </ul>
+
+            <h3>7. Files</h3>
+            <ul>
+              <li>Python: <a href="../analysis/06-customer-behavior/analyze.py">analyze.py</a> (tests, regression, models, simulation), <a href="../analysis/06-customer-behavior/export_web_data.py">export_web_data.py</a></li>
+              <li>Results: <a href="../analysis/06-customer-behavior/results/tests.csv">tests.csv</a>, <a href="../analysis/06-customer-behavior/results/odds_ratios.csv">odds_ratios.csv</a>, <a href="../analysis/06-customer-behavior/results/model_metrics.csv">model_metrics.csv</a>, <a href="../analysis/06-customer-behavior/results/calibration.csv">calibration.csv</a>, <a href="../analysis/06-customer-behavior/results/capture.csv">capture.csv</a>, <a href="../analysis/06-customer-behavior/results/nightly.csv">nightly.csv</a></li>
+              <li>Data: Antonio, de Almeida &amp; Nunes (2019), <a href="https://doi.org/10.1016/j.dib.2018.11.126">Hotel booking demand datasets</a>, <em>Data in Brief</em> 22, 41–49.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="operational-kpis.html" class="btn btn--ghost">Operations project</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/chart-kit.js"></script>
+  <script src="../assets/data/stats.js"></script>
+  <script src="../js/stats.js"></script>
+</body>
+</html>

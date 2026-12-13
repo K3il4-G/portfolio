@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Users\Keila Payares\OneDrive\Documentos\Portfolio\analysis\09-powerbi-showcase\powerbi\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 8174a9f1-b25b-43b5-9b0a-5030d368db94
+
+	annotation PBI_ResultType = Text

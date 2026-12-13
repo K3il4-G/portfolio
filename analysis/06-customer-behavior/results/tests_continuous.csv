@@ -1,0 +1,3 @@
+measure,median_cancelled,median_kept,diff,lo,hi,p,prob_superiority
+Days booked ahead,79.0,36.0,43.0,41.0,45.0,0.0,0.6535629175481519
+Price per night (EUR),110.0,95.25,14.75,14.0,15.838374999999997,0.0,0.5871295359933307

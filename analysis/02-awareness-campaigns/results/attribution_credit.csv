@@ -1,0 +1,10 @@
+channel,lead_source,last_touch,linear,markov_clicks,markov_views
+Direct,245.0,78,134.2,155.0,86.1
+Display,78.0,16,64.3,90.6,312.7
+Email,0.0,841,472.0,312.2,207.1
+LinkedIn Ads,89.0,25,105.0,139.6,347.1
+Organic Search,470.0,145,258.4,244.0,138.4
+Organic Social,56.0,20,34.1,41.8,23.7
+Paid Search,257.0,82,142.6,159.2,90.4
+Referral,142.0,36,73.7,86.0,48.7
+Webinar,0.0,94,52.9,108.5,82.8

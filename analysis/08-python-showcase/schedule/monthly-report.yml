@@ -1,0 +1,34 @@
+﻿# Example GitHub Actions workflow: builds last month's report on the 3rd of every
+# month and commits it to the repository. To use it, copy this file to
+# .github/workflows/monthly-report.yml in the repository.
+name: Monthly food-inspection report
+
+on:
+  schedule:
+    - cron: "0 13 3 * *"      # 13:00 UTC on the 3rd of every month
+  workflow_dispatch:           # also runs from the Actions tab on demand
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: analysis/08-python-showcase
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas openpyxl
+      - run: python test_clean.py
+      - run: python report.py
+      - name: Commit the new report
+        run: |
+          git config user.name "report-bot"
+          git config user.email "report-bot@users.noreply.github.com"
+          git add reports/
+          git diff --cached --quiet || git commit -m "Monthly inspection report"
+          git push

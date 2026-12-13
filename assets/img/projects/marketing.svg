@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f2f3"/><stop offset="1" stop-color="#d4e6ea"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- journey path -->
+  <path d="M90 330 C 190 180, 260 180, 330 260 S 470 360, 540 240 S 650 120, 710 170" fill="none" stroke="#1b3a5c" stroke-width="4" stroke-dasharray="10 10" opacity=".45"/>
+  <g font-family="Inter, Segoe UI, sans-serif" font-weight="700" text-anchor="middle">
+    <circle cx="90" cy="330" r="34" fill="#fff" stroke="#2f7f86" stroke-width="4"/><text x="90" y="337" font-size="18" fill="#2f7f86">Ad</text>
+    <circle cx="245" cy="198" r="34" fill="#fff" stroke="#2f7f86" stroke-width="4"/><text x="245" y="205" font-size="16" fill="#2f7f86">Blog</text>
+    <circle cx="400" cy="318" r="34" fill="#fff" stroke="#2f7f86" stroke-width="4"/><text x="400" y="325" font-size="13" fill="#2f7f86">Webinar</text>
+    <circle cx="560" cy="212" r="34" fill="#fff" stroke="#2f7f86" stroke-width="4"/><text x="560" y="219" font-size="15" fill="#2f7f86">Email</text>
+    <circle cx="710" cy="170" r="44" fill="#1b3a5c"/><text x="710" y="180" font-size="30" fill="#fff">$</text>
+  </g>
+  <!-- credit bars -->
+  <g opacity=".9">
+    <rect x="60"  y="420" width="160" height="22" rx="6" fill="#2f7f86" opacity=".9"/>
+    <rect x="230" y="420" width="90"  height="22" rx="6" fill="#2f7f86" opacity=".6"/>
+    <rect x="330" y="420" width="130" height="22" rx="6" fill="#2f7f86" opacity=".75"/>
+    <rect x="470" y="420" width="190" height="22" rx="6" fill="#1b3a5c"/>
+  </g>
+  <text x="60" y="404" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#1b3a5c">Share of credit per touchpoint</text>
+</svg>

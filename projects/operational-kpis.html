@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operational KPIs &amp; Workload Forecasting | Keila Payares</title>
+  <meta name="description" content="KPIs, early warnings and a weather-driven workload forecast for New York City's 311 service requests: 12.5 million requests across eight agencies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TITLE ============ -->
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">All projects</a>
+        <p class="eyebrow">Operations · KPIs and workload forecasting</p>
+        <h1>Is the operation keeping up, and how much work is coming?</h1>
+        <p class="page-hero__summary">
+          New York City's 311 line logged 12.5 million service requests from 2017 to 2021: noise, broken street lights, no heat, fallen trees.
+          This project builds the KPIs that show whether eight city agencies are keeping up, an alert system that flags unusual weeks,
+          and a weather-driven forecast that tells the housing agency how many surge weeks to staff for next winter.
+        </p>
+        <ul class="tools"><li>SQL</li><li>BigQuery</li><li>Python</li><li>Power BI</li><li>KPI design</li><li>Control charts</li><li>Forecasting</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ AT A GLANCE ============ -->
+    <div class="container">
+      <div class="glance">
+        <div>
+          <h3>The problem</h3>
+          <p>A service operation needs to know every week whether it is keeping up: how much work came in, how fast it was closed, what is piling up, and what is coming next.</p>
+        </div>
+        <div>
+          <h3>What I did</h3>
+          <p>Built a KPI scorecard and backlog tracking in BigQuery SQL, an early-warning system tested on four years of weekly data, and a temperature-driven forecast tested on three past winters.</p>
+        </div>
+        <div>
+          <h3>The result</h3>
+          <p>Speed held steady at <strong>81% closed within a week</strong>. But Parks and Health have <strong>236,000 requests still open</strong>, and housing should plan for <strong>about 9 surge weeks</strong> this winter.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BUSINESS STORY ============ -->
+    <section class="section">
+      <div class="container content">
+
+        <h2>The business problem</h2>
+        <p>
+          Any team that handles a flow of requests (a help desk, a maintenance crew, a claims department) faces the same questions.
+          Are we closing work fast enough? Is anything piling up? Is this week normal? And how many people will we need when demand peaks?
+          Without clear KPIs, problems show up as complaints long after they started, and staff is planned on last year's numbers.
+        </p>
+        <div class="callout">
+          <p><strong>The question:</strong> which KPIs show whether the 311 operation is keeping up, how can unusual weeks be caught early, and how much heat-season work should the housing agency plan for?</p>
+        </div>
+
+        <h2>The data</h2>
+        <p>
+          <strong>NYC 311</strong> is New York City's non-emergency service line. Every request, by phone, app or website, is logged with its type, the agency
+          that handles it, and when it was opened and closed. The city publishes the log as open data; I queried Google's public copy in <strong>BigQuery</strong>.
+        </p>
+        <ul class="fix-list">
+          <li><strong>Requests:</strong> 12,544,872 from January 2017 to October 2021, the last full month in the public copy.</li>
+          <li><strong>Agencies:</strong> the eight largest, which handle 95% of requests: Police (noise, parking), Housing (heat, repairs), Transportation, Sanitation, Environmental Protection (water, sewers), Parks (trees), Buildings and Health.</li>
+          <li><strong>Weather:</strong> daily temperature in Central Park from NOAA, 2000 to 2022, also in BigQuery.</li>
+        </ul>
+
+        <h2>How each agency is doing</h2>
+        <p>
+          The data has no official service targets, so I use one common yardstick: the <strong>share of requests closed within 7 days</strong>.
+          Unlike an average or median time, it counts requests that were never closed as late, and every request in the data had at least
+          7 days to close.
+        </p>
+        <div class="chart-card">
+          <h3>Speed held steady overall, with Parks and Health the slowest</h3>
+          <p class="chart-sub">Share of requests closed within 7 days, last 12 months (Nov 2020 – Oct 2021) against the 12 months before</p>
+          <div id="chart-scorecard"></div>
+        </div>
+        <p>
+          Across all agencies, <strong>80.7% of requests were closed within a week</strong> in the last 12 months, the same as the year before (80.8%),
+          while volume grew 8% to 2.7 million. The average hides very different jobs: Police answers most noise and parking complaints within the hour,
+          while a damaged tree or a building inspection takes days or weeks. The full scorecard:
+        </p>
+        <div class="table-wrap" id="table-scorecard"></div>
+        <p>
+          The <em>valid close time</em> column matters as much as speed. At Parks and Health, <strong>43–45% of last year's requests have no valid closing time</strong>.
+          For those agencies, every speed KPI is incomplete.
+        </p>
+
+        <h2>Where work is piling up</h2>
+        <p>
+          The backlog, the requests still open at the end of each month, shows what the speed KPI can't: whether work is building up.
+        </p>
+        <div class="chart-card">
+          <h3>Open requests keep growing at Parks and Health</h3>
+          <p class="chart-sub">Requests still open at the end of each month, by agency, January 2018 to October 2021</p>
+          <div id="chart-backlog"></div>
+        </div>
+        <p>
+          At the end of October 2021, Parks had <strong>146,650 requests open</strong>, 98,958 of them for more than a year, and Health had <strong>89,214</strong> (55,966 for more than a year).
+          Buildings went the other way, from 19,425 open requests in October 2018 to 1,659.
+        </p>
+        <p>
+          The growth matches the missing closing times. Either these agencies have a real backlog, or crews finish the work without closing the request in the system.
+          Either way, the backlog KPI can't be trusted at these two agencies until the records are fixed. And to the resident, an open request looks like no answer.
+        </p>
+
+        <h2>Catching problems early</h2>
+        <p>
+          A weekly dashboard needs to say when a number is unusual, not just show it. For each agency, I set an <strong>expected volume</strong> for every week:
+          the same week in the last two years, adjusted to the agency's recent level. Around it, a <strong>normal range</strong>, from how far weeks usually stray.
+          A week outside the range raises an alert. It's the same idea as a factory control chart, applied to a service operation.
+        </p>
+        <div class="chart-card">
+          <h3>Storms, the lockdown and a data outage all stand out</h3>
+          <p class="chart-sub">Requests per week and the normal range, 2018 to October 2021. Choose an agency; Sanitation shows the most kinds of alert</p>
+          <div id="chart-alerts"></div>
+        </div>
+        <p>
+          Over three years and eight agencies, the system raised <strong>31 alerts, under one a month</strong>, few enough for a team to follow up every one.
+          Each alert comes with its <strong>main driver</strong>: the request type that changed most against the same weeks a year earlier.
+          The main events:
+        </p>
+        <div class="table-wrap" id="table-alerts"></div>
+        <p>
+          In total, 12 alerts match a real event, 5 are the July 2019 data outage, 3 are <em>echoes</em> (a normal week that looks low only because
+          the same week a year earlier had a storm or a cold snap), 1 is live at the end of the data, and 10 are smaller swings whose driver is listed but whose cause I didn't check.
+          The full list is in the technical section.
+        </p>
+        <p>
+          The outage left a lasting mark. When July 2019's requests came back, Sanitation's volume settled at about <strong>10,000 a month instead of 36,000</strong>,
+          and Buildings and Housing also stayed lower for months. A sudden 70% drop that never recovers is almost certainly a change in how requests were recorded,
+          not in demand. Anyone comparing those agencies' volumes across mid-2019 would draw the wrong conclusion.
+        </p>
+        <p>
+          The last alert is the one a team would act on today: in the last week of October 2021, Sanitation received <strong>13,860 missed-collection requests,
+          about 12 times its usual level</strong>.
+        </p>
+
+        <h2>Heat season: the weather sets the workload</h2>
+        <p>
+          The Housing agency's biggest request type is <strong>heat and hot water</strong>: 939,000 requests since 2017. By law, from October to May
+          landlords must heat apartments, and when they don't, tenants call 311 and the agency sends an inspector. The work follows the thermometer:
+        </p>
+        <div class="chart-card">
+          <h3>Below freezing, heat complaints multiply</h3>
+          <p class="chart-sub">Heat and hot-water requests per day against the day's mean temperature in Central Park, January 2017 to October 2021</p>
+          <div id="chart-heat"></div>
+        </div>
+        <p>
+          On a typical day at 20–25 °C, about 80 requests come in, all for hot water. Between 0 and 5 °C it's about 900, and on days below −5 °C, about 3,000.
+          The coldest days of January 2018 and 2019 brought over 5,000 in a single day.
+        </p>
+        <p>
+          Those peaks strain the team. In every winter, heat requests were closed more slowly in the busiest weeks:
+        </p>
+        <div class="chart-card">
+          <h3>In busy weeks, fewer heat requests are closed within 3 days</h3>
+          <p class="chart-sub">Share of heat requests closed within 3 days, in normal winter weeks and in weeks above 8,000 requests</p>
+          <div id="chart-capacity"></div>
+        </div>
+        <p>
+          Above roughly <strong>8,000 heat requests a week</strong>, the share closed within 3 days falls by 4 to 27 points. That's the practical capacity line for planning.
+          The busiest weeks are also the coldest, so part of the slowdown may come from the conditions themselves, not only the workload.
+        </p>
+
+        <h2>Planning the 2021–22 heat season</h2>
+        <p>
+          A season plan can't know the weather months ahead, but it can know the range. I built a model of daily heat requests from temperature,
+          weekday and month, and ran it through the weather of each of the last 21 winters to cover mild, normal and cold seasons.
+          Tested on three past winters, the 80% range held 78% of actual weeks.
+        </p>
+        <div class="chart-card">
+          <h3>About 186,000 heat requests, and around 9 weeks above capacity</h3>
+          <p class="chart-sub">Forecast weekly heat and hot-water requests, November 2021 to May 2022, with the range across 21 past winters' weather</p>
+          <div id="chart-forecast"></div>
+        </div>
+        <p>
+          From November to May, expect <strong>155,000 to 223,000 heat requests</strong> (186,000 in a typical winter, against 162,000 in the same weeks a year earlier),
+          and <strong>about 9 weeks above the 8,000 capacity line</strong>: 5 in a mild winter, 12 in a cold one. The past three winters had 9, 4 and 6.
+        </p>
+        <p>
+          The plan sets <em>how many</em> surge weeks to budget for. <em>Which</em> weeks depends on the weather. Given the actual weather, the same model found
+          14 of the 19 surge weeks in the test winters, against 6 for a "same week last year" plan. Week-ahead weather forecasts are good enough to use it that way.
+        </p>
+
+        <h2>Key findings</h2>
+        <ul>
+          <li><strong>Speed held steady overall.</strong> 80.7% of requests closed within a week in the last 12 months, against 80.8% the year before, while volume grew 8%.</li>
+          <li><strong>Two agencies can't measure their backlog.</strong> Parks and Health have 236,000 requests open, most for over a year, and 43–45% of their requests have no valid closing time.</li>
+          <li><strong>A few dozen alerts cover the big events.</strong> 31 alerts in three years (under one a month) flagged the major storms, the lockdown and the data outage, each with its main driver.</li>
+          <li><strong>Data problems look like demand changes.</strong> After the July 2019 outage, Sanitation's recorded volume fell about 70% and never recovered.</li>
+          <li><strong>Heat work follows the temperature.</strong> Requests rise from about 80 a day in summer to about 3,000 on days below −5 °C, and above 8,000 a week, fewer are closed within 3 days.</li>
+          <li><strong>The 2021–22 winter needs about 9 surge weeks</strong> (5 to 12), and a weather-driven weekly forecast finds most of them.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Why it matters:</strong> the headline KPI says the operation is steady. The backlog, the alerts and the forecast show where it isn't, and when the next crunch will come.</p>
+        </div>
+
+        <h2>Recommended actions</h2>
+        <ol class="actions-list">
+          <li><strong>Fix how Parks and Health close requests before setting targets.</strong> Close finished work in the system, and review the 155,000 requests open for more than a year: close, cancel or reassign.</li>
+          <li><strong>Review the alert list every week, with an owner per agency.</strong> About one alert a month is manageable. Start with the live one: Sanitation's missed collections jumped to 12 times normal in late October 2021.</li>
+          <li><strong>Treat data changes as incidents.</strong> Log outages and recording changes like the July 2019 one, and mark them on every KPI chart so nobody reads them as a change in demand.</li>
+          <li><strong>Budget heat-season surge capacity for about 9 weeks</strong> (up to 12 in a cold winter), and schedule it each week from the 7-day weather forecast run through the model.</li>
+          <li><strong>Set service targets by request type.</strong> The 7-day yardstick is fair for comparing trends, but a fireworks complaint and a tree removal need different deadlines.</li>
+        </ol>
+
+        <h2>Also built in Power BI</h2>
+        <p>
+          The same KPIs as a three-page Power BI dashboard (<a href="../analysis/05-operational-kpis/powerbi/NYC311-operational-kpis.pbix" download>download the .pbix</a>),
+          built on a star schema: daily requests by agency, with date and agency dimensions, plus the backlog, alert and forecast tables.
+          DAX measures cover the year-before comparisons, the month-end backlog, alert markers and the forecast. Its totals match the charts above.
+        </p>
+
+        <figure class="figure">
+          <a href="../assets/img/projects/ops/powerbi-page1.png"><img src="../assets/img/projects/ops/powerbi-page1.png" alt="Power BI page 1, 311 service scorecard: 2,727,945 requests (+8.0%), 80.7% closed within 7 days (−0.1 points), a table by agency, and the monthly share closed within 7 days for each agency." loading="lazy" width="1327" height="738"></a>
+          <figcaption>Page 1 · Scorecard: volume and speed by agency against the year before, with a date filter and agency tiles.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../assets/img/projects/ops/powerbi-page2.png"><img src="../assets/img/projects/ops/powerbi-page2.png" alt="Power BI page 2, Backlog and early warnings: open requests at month end by agency, weekly requests for a chosen agency against its normal range with alerts in red, and the table of 31 alerts with their main driver." loading="lazy" width="1327" height="738"></a>
+          <figcaption>Page 2 · Backlog and early warnings: open requests by agency, the alert chart for any agency, and all 31 alerts with their driver.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../assets/img/projects/ops/powerbi-page3.png"><img src="../assets/img/projects/ops/powerbi-page3.png" alt="Power BI page 3, Heat season: daily heat requests against temperature, and the weekly forecast for November 2021 to May 2022 with its range and the 8,000-a-week capacity line." loading="lazy" width="1327" height="738"></a>
+          <figcaption>Page 3 · Heat season: requests against temperature, and the weekly forecast with the capacity line. Click any page to see it full size.</figcaption>
+        </figure>
+
+        <!-- ============ TECHNICAL DEEP DIVE ============ -->
+        <details class="deep-dive">
+          <summary>
+            <div>
+              <strong>See the full technical process</strong>
+              <span>BigQuery SQL, KPI definitions, the early-warning method, the heat model and its testing, and limitations</span>
+            </div>
+          </summary>
+          <div class="deep-dive__body">
+
+            <h3>1. Data and SQL</h3>
+            <p>
+              All the heavy work runs in BigQuery, in the free sandbox. One table holds the 12.5 million requests, with data-quality rules applied once,
+              so every KPI uses the same ones. Each export then aggregates it.
+            </p>
+            <ul>
+              <li><strong><a href="../analysis/05-operational-kpis/sql/01_build_requests.sql">01_build_requests.sql</a></strong>: builds the table. A closing time is valid only if it exists, is not earlier than the request, and is not after the end of the data (some are dated in the year 3027). The table is clustered but not partitioned: the free sandbox deletes partitions older than 60 days.</li>
+              <li><strong><a href="../analysis/05-operational-kpis/sql/04_open_close_months.sql">04_open_close_months.sql</a></strong>: counts requests by month opened and month resolved, so the backlog at any month end is everything opened by then and not yet resolved.</li>
+              <li><strong><a href="../analysis/05-operational-kpis/sql/05_heat_daily.sql">05_heat_daily.sql</a></strong>: joins daily heat requests to NOAA's Central Park weather, converting °F to °C and removing NOAA's missing-value codes.</li>
+              <li><strong><a href="../analysis/05-operational-kpis/sql/07_weather_history.sql">07_weather_history.sql</a></strong>: Central Park is filed under several station IDs over the years; a window function keeps one row per day.</li>
+            </ul>
+<pre><code>SELECT DATE(CAST(year AS INT64), CAST(mo AS INT64), CAST(da AS INT64)) AS date,
+       ROUND((temp - 32) * 5 / 9, 2) AS temp_mean_c
+FROM `bigquery-public-data.noaa_gsod.gsod*`
+WHERE _TABLE_SUFFIX BETWEEN '2000' AND '2022' AND wban = '94728'
+QUALIFY ROW_NUMBER() OVER (PARTITION BY date
+                           ORDER BY IF(stn = '725053', 0, 1), stn) = 1</code></pre>
+            <p>A check confirms that the daily export adds back to the full table, request for request.</p>
+
+            <h3>2. KPI definitions</h3>
+            <ul>
+              <li><strong>Closed within 7 days</strong> = requests closed with a valid time within 168 hours ÷ <em>all</em> requests opened in the period. Requests never closed count as not on time. The data runs to 8 November 2021, so October's requests had at least 7 days.</li>
+              <li><strong>Median time to close</strong>: only requests with a valid close time, so it flatters agencies with many unclosed requests. That's why it isn't the headline KPI.</li>
+              <li><strong>Backlog</strong>: requests opened since January 2017 and not resolved by the month end. Requests opened before 2017 aren't in the table, so the early months understate it; the chart starts in 2018.</li>
+              <li><strong>Timestamps</strong> are New York local time: residential noise complaints peak at 11 pm, as expected.</li>
+            </ul>
+
+            <h3>3. Early-warning method</h3>
+            <ul>
+              <li><strong>Expected</strong> = average of the same week one and two years earlier × the agency's recent level (the median ratio of the last 13 weeks to the same weeks then). A lasting change becomes the new normal after about 7 weeks; a short outage can't drag it down.</li>
+              <li><strong>Normal range</strong>: the median ± 4.5 robust standard deviations of the agency's own past ratios (actual ÷ expected, on a log scale, two years), using the median absolute deviation so past alerts don't widen it.</li>
+              <li>A flagged week never becomes a baseline for the next year. Housing's heat requests are left out here because the weather drives them; the heat model covers them.</li>
+              <li><strong>Threshold</strong>: 3.5 gave 52 alerts and 5.0 gave 25; 4.5 gives 31, about one a month, and still catches every event listed above.</li>
+            </ul>
+            <p>All 31 alerts:</p>
+            <div class="table-wrap" id="table-alerts-all"></div>
+
+            <h3>4. Heat model and testing</h3>
+            <p>
+              The model predicts log(1 + daily heat requests) from the day's mean temperature (piecewise linear, with breaks at −5, 0, 5, 10, 15 and 20 °C),
+              the 3-day average temperature, weekday, month and holidays, fitted by least squares. Its level is reset each season to match the previous season's total,
+              because complaints per cold day have drifted down over the years. The July 2019 outage days are left out.
+            </p>
+            <p>Each winter was forecast using only earlier data. Weekly errors from October to May:</p>
+            <div class="table-wrap" id="table-backtest"></div>
+            <p>
+              The likely range combines two sources of uncertainty: the weather (21 past winters) and the model's own weekly errors from the other test winters.
+              The weather alone held only 52–71% of actual weeks in an 80% range; with both, 64–88%:
+            </p>
+            <div class="table-wrap" id="table-range"></div>
+            <p>
+              The 2019–20 winter was the miss: it was mild, and the plan expected 10 surge weeks where 4 happened. Three test winters are few, so the range is a guide.
+            </p>
+
+            <h3>5. Limitations</h3>
+            <ul>
+              <li><strong>Closing a request isn't always solving it.</strong> Agencies close requests when an inspector visits, when the landlord restores heat, or when nobody answers the door. The KPIs measure the process, not the outcome.</li>
+              <li><strong>The public copy ends in November 2021</strong> and has the July 2019 outage. The city's open data portal has the full, current log.</li>
+              <li><strong>No staffing data.</strong> The 8,000-a-week capacity line comes from the closing speed, not from staff numbers or hours.</li>
+              <li><strong>Cold and busy weeks coincide</strong>, so the slowdown in busy weeks can't be fully separated from the weather's own effect on inspections.</li>
+              <li><strong>One weather station.</strong> Central Park stands in for the whole city.</li>
+            </ul>
+
+            <h3>6. Files</h3>
+            <ul>
+              <li>SQL: <a href="../analysis/05-operational-kpis/sql/01_build_requests.sql">01_build_requests.sql</a>, <a href="../analysis/05-operational-kpis/sql/02_daily_agency.sql">02_daily_agency.sql</a>, <a href="../analysis/05-operational-kpis/sql/03_monthly_times.sql">03_monthly_times.sql</a>, <a href="../analysis/05-operational-kpis/sql/04_open_close_months.sql">04_open_close_months.sql</a>, <a href="../analysis/05-operational-kpis/sql/05_heat_daily.sql">05_heat_daily.sql</a>, <a href="../analysis/05-operational-kpis/sql/06_monthly_types.sql">06_monthly_types.sql</a>, <a href="../analysis/05-operational-kpis/sql/07_weather_history.sql">07_weather_history.sql</a>, <a href="../analysis/05-operational-kpis/sql/08_period_times.sql">08_period_times.sql</a>, <a href="../analysis/05-operational-kpis/sql/09_weekly_types.sql">09_weekly_types.sql</a></li>
+              <li>Python: <a href="../analysis/05-operational-kpis/build_data.py">build_data.py</a>, <a href="../analysis/05-operational-kpis/analyze.py">analyze.py</a>, <a href="../analysis/05-operational-kpis/export_web_data.py">export_web_data.py</a>, <a href="../analysis/05-operational-kpis/build_powerbi_kit.py">build_powerbi_kit.py</a></li>
+              <li>Power BI: <a href="../analysis/05-operational-kpis/powerbi/NYC311-operational-kpis.pbix" download>NYC311-operational-kpis.pbix</a>, <a href="../analysis/05-operational-kpis/powerbi/measures.dax">measures.dax</a>, <a href="../analysis/05-operational-kpis/powerbi/README.md">build guide</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="financial-performance.html" class="btn btn--ghost">Finance project</a>
+        <a href="predicting-cancellations.html" class="btn btn--ghost">Next: Statistics project</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/chart-kit.js"></script>
+  <script src="../assets/data/ops.js"></script>
+  <script src="../js/ops.js"></script>
+</body>
+</html>

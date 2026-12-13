@@ -1,0 +1,59 @@
+table heat_forecast
+	lineageTag: 4d5028ac-bb0d-4fff-8e97-225e9ccf786f
+
+	column week_ending
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 85b3d58d-4f33-40f1-b4f3-3b87a54f1433
+		summarizeBy: none
+		sourceColumn: week_ending
+
+		annotation SummarizationSetBy = Automatic
+
+	column p10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4ab7d390-cf6f-44a4-9500-b4715441185c
+		summarizeBy: sum
+		sourceColumn: p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 78ddb2e4-c0a4-437b-bb9c-66073f76ec3f
+		summarizeBy: sum
+		sourceColumn: p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column p90
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7bfacddc-7e76-4e22-b8a5-8dbbd0b4cfa3
+		summarizeBy: sum
+		sourceColumn: p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_above_capacity
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0c30bd90-1145-4a5c-93fa-af512c9838e9
+		summarizeBy: sum
+		sourceColumn: share_above_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition heat_forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "heat_forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"week_ending", type date}, {"p10", type number}, {"p50", type number}, {"p90", type number}, {"share_above_capacity", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,39 @@
+{
+  "name": "Keila Payares portfolio",
+  "dataColors": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#ec4647",
+    "#c2c2c2",
+    "#1e3a5f",
+    "#7a8ca3",
+    "#f2b134"
+  ],
+  "background": "#ffffff",
+  "foreground": "#191919",
+  "tableAccent": "#1e3a5f",
+  "good": "#1e7b4f",
+  "neutral": "#c2c2c2",
+  "bad": "#c0392b",
+  "maximum": "#257de0",
+  "center": "#f1f4f8",
+  "minimum": "#ec4647",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#1e3a5f"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#666666"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#1e3a5f"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+2026-12-12 22:07  OK  2026-11: 784 inspections, 21.0% failed, 29 awaiting a pass -> reports/2026-11.html, reports/2026-11.xlsx

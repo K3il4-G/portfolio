@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Performance &amp; Profitability | Keila Payares</title>
+  <meta name="description" content="Which clients, products and channels actually make money? A profitability analysis of a $107M bike company: margins, a price-volume-mix bridge, budget vs actual and a tested forecast.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TITLE ============ -->
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">All projects</a>
+        <p class="eyebrow">Finance · Profitability analysis</p>
+        <h1>Which parts of the business actually make money?</h1>
+        <p class="page-hero__summary">
+          A bike company sold $107M in three years, three quarters of it through bike shops and warehouses.
+          Once every product cost and delivery is counted, that big channel loses money.
+          This analysis finds where, explains why, compares the year with its budget, and projects the next six months.
+        </p>
+        <ul class="tools"><li>SQL</li><li>Excel</li><li>Power BI</li><li>Python</li><li>Variance analysis</li><li>Forecasting</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ AT A GLANCE ============ -->
+    <div class="container">
+      <div class="glance">
+        <div>
+          <h3>The problem</h3>
+          <p>Sales are growing fast, and the reports focus on revenue. But revenue doesn't say which clients, products and channels actually earn a profit.</p>
+        </div>
+        <div>
+          <h3>What I did</h3>
+          <p>Rebuilt the profit and loss by channel, product and client in SQL, explained the change in margin, compared the year with its budget, and tested five forecasting methods.</p>
+        </div>
+        <div>
+          <h3>The result</h3>
+          <p>The online store earned <strong>$10.6M</strong>. Resellers brought <strong>75% of sales</strong> but <strong>lost $1.5M</strong>, because most bike models were sold to them below cost.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BUSINESS STORY ============ -->
+    <section class="section">
+      <div class="container content">
+
+        <h2>The business problem</h2>
+        <p>
+          A growing company can look healthy on revenue alone. Profit is what pays the bills, and it often sits in very different places from revenue:
+          a big client can cost more to serve than it brings in, and a popular product can be sold below what it costs to make.
+          Finding those gaps is one of the most valuable things a finance analyst does.
+        </p>
+        <div class="callout">
+          <p><strong>The question:</strong> once all the costs are counted, which channels, products and clients make money? And how should the company price, budget and plan for the coming months?</p>
+        </div>
+
+        <h2>The data</h2>
+        <p>
+          <strong>AdventureWorks</strong> is Microsoft's sample company: a fictional bike maker with a realistic data warehouse, widely used to practice
+          business intelligence. It sells bikes, components, clothing and accessories in two ways: an <strong>online store</strong> for consumers,
+          at list price, and <strong>resellers</strong> (bike shops and warehouses), at dealer prices.
+        </p>
+        <ul class="fix-list">
+          <li><strong>Sales:</strong> 113,397 order lines from January 2011 to November 2013, the months where both channels have complete data: <strong>$107.4M</strong> in sales.</li>
+          <li><strong>Costs:</strong> the standard cost of every product sold, and the freight paid to deliver each order.</li>
+          <li><strong>Clients:</strong> 635 resellers in six countries.</li>
+          <li><strong>Accounting:</strong> the general ledger, with a budget for 2011.</li>
+        </ul>
+
+        <h2>Where the money is made</h2>
+        <p>
+          The two channels sell the same products, but at very different prices. The online store earns about 40 cents of gross profit on every
+          dollar of sales. Resellers buy at dealer prices, around 40% below list, and on bikes, their biggest category, the company
+          sells below cost.
+        </p>
+        <div class="chart-card">
+          <h3>Resellers bring most of the sales, but almost none of the profit</h3>
+          <p class="chart-sub">Gross margin (sales minus product cost, as a share of sales), January 2011 to November 2013</p>
+          <div id="chart-margin"></div>
+        </div>
+        <p>Adding the cost of delivering every order gives the full picture by channel:</p>
+        <div class="table-wrap" id="table-pl"></div>
+        <p>
+          Over almost three years, the online store earned $10.6M after freight. The reseller channel, with three times the sales, lost $1.5M.
+          Half of everything sold to resellers was sold below its standard cost.
+        </p>
+
+        <h2>Why: bikes are priced below cost</h2>
+        <p>
+          The reseller price list doesn't cover what most bikes cost to make. For 12 of the 15 bike models, the average price resellers paid was
+          below the standard cost, before freight is even counted. Only three mountain bike models made a profit.
+        </p>
+        <div class="chart-card">
+          <h3>12 of 15 bike models were sold to resellers below cost</h3>
+          <p class="chart-sub">Average price paid per bike vs standard cost per bike, January 2011 to November 2013, sorted by margin</p>
+          <div id="chart-models"></div>
+        </div>
+
+        <h2>What changed between 2012 and 2013</h2>
+        <p>
+          Reseller gross profit went from <strong>+$1.10M</strong> in January–November 2012 to <strong>−$0.49M</strong> in the same months of 2013.
+          A <em>price-volume-mix bridge</em> splits that change into its causes:
+        </p>
+        <div class="chart-card">
+          <h3>Costs rose faster than prices, and new touring bikes launched below cost</h3>
+          <p class="chart-sub">Reseller gross profit, January–November 2012 to January–November 2013</p>
+          <div id="chart-bridge"></div>
+        </div>
+        <ul>
+          <li><strong>Prices went up</strong> on most models, adding $1.30M.</li>
+          <li><strong>Costs went up more</strong>, taking away $1.67M: the price increases didn't fully pass on higher standard costs.</li>
+          <li><strong>New models cost $0.93M overall.</strong> The touring bike line, launched in December 2012, lost $1.03M on its own; new accessories and clothing made back a little. Touring bikes were priced 4–14% below their cost from the start, and quickly took 11% of reseller units:</li>
+        </ul>
+        <div class="table-wrap" id="table-mix"></div>
+        <p>Total units and the mix of continuing models barely moved. The loss is a pricing problem, not a demand problem.</p>
+
+        <h2>Which clients make money</h2>
+        <p>
+          Ranking the 635 resellers from most to least profitable and adding up their profit after freight gives a <em>whale curve</em>.
+          It rises while profitable clients are added, peaks, then sinks as the loss-makers are included.
+        </p>
+        <div class="chart-card">
+          <h3>238 resellers earn $1.9M; the other 397 lose $3.4M</h3>
+          <p class="chart-sub">Running total of profit after freight, resellers ranked from most to least profitable, January 2011 to November 2013</p>
+          <div id="chart-whale"></div>
+        </div>
+        <p>
+          The 397 loss-making resellers account for 64% of reseller sales, so they include some of the biggest accounts. What they buy explains it:
+          touring bikes make up 21% of their purchases, and none of the profitable resellers' purchases. The pattern holds for every type of reseller:
+        </p>
+        <div class="table-wrap" id="table-whale-type"></div>
+
+        <h2>The year against its budget</h2>
+        <p>
+          The general ledger is the accounting record, kept separately from the order data above. It has a budget for one year:
+          the 12 budget periods from December 2010 to November 2011. For USA Operations, all in US dollars:
+        </p>
+        <div class="chart-card">
+          <h3>Operating profit missed its budget by 23%, mostly because of lower sales</h3>
+          <p class="chart-sub">From budgeted to actual operating profit, USA Operations, December 2010 to November 2011</p>
+          <div id="chart-budget"></div>
+        </div>
+        <div class="table-wrap" id="table-budget"></div>
+        <p>
+          Sales came in 9.5% below budget. The cost of the products sold fell with them, so the margin rate held, and the shortfall in sales explains
+          $1.12M of the $1.29M gap. The rest is <strong>expenses that didn't adjust</strong>: they ran 2.5% over budget even though sales were lower,
+          led by salaries and benefits.
+        </p>
+        <div class="table-wrap" id="table-opex"></div>
+
+        <h2>The next six months</h2>
+        <p>
+          To project the coming months, I tested five forecasting methods, from "same month last year" to a trend-and-seasonality model.
+          Each made forecasts at six past dates, which I compared with what actually happened. The simplest one won: the
+          <strong>average of the last three months</strong>, which missed the 6-month total by 10% on average. The business changed too fast in 2013
+          (online sales doubled) for patterns from earlier years to help.
+        </p>
+        <div class="chart-card">
+          <h3>About $4.6M a month, or $27.7M over the next six months</h3>
+          <p class="chart-sub">Monthly sales, January 2011 to November 2013, and the forecast to May 2014 with its likely range</p>
+          <div id="chart-forecast"></div>
+        </div>
+        <p>The zigzag in 2011 is real: resellers ordered every other month at first, and monthly from mid-2011.</p>
+        <div class="table-wrap" id="table-forecast"></div>
+        <p>
+          At the recent gross margin of 15.3%, that's about <strong>$4.2M of gross profit</strong> over the six months. The range is wider
+          on the upside: in past tests, this method undershot most when sales jumped, as they did in early 2013.
+        </p>
+
+        <h2>Key findings</h2>
+        <ul>
+          <li><strong>The online store makes the profit.</strong> 25% of sales, a 41% gross margin and $10.6M after freight.</li>
+          <li><strong>The reseller channel loses money.</strong> 75% of sales, a 0.6% gross margin, and −$1.5M after freight over three years.</li>
+          <li><strong>Bike pricing is the cause.</strong> 12 of 15 bike models were sold to resellers below standard cost, and half of all reseller sales were below cost.</li>
+          <li><strong>2013 got worse because costs weren't passed on and a new line launched below cost.</strong> Higher costs (−$1.67M) outran higher prices (+$1.30M), and the new touring bikes lost $1.03M.</li>
+          <li><strong>Most resellers cost money.</strong> 397 of 635 lose money after freight, including some of the largest; the top 20% earn almost all the profit.</li>
+          <li><strong>When sales fell short of budget, expenses didn't adjust.</strong> Operating profit ended 23% below budget.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Why it matters:</strong> judged by revenue, the reseller channel is the company's engine. Judged by profit, it's a cost. The online store is funding it.</p>
+        </div>
+
+        <h2>Recommended actions</h2>
+        <ol class="actions-list">
+          <li><strong>Set a price floor for resellers.</strong> No dealer price below standard cost plus freight. Selling at least at cost on the lines sold below it would have saved $3.3M over the period, before any change in volume.</li>
+          <li><strong>Update dealer prices whenever standard costs change.</strong> In 2013, costs rose $0.37M more than prices. A quarterly price review tied to cost changes prevents the margin from slipping unnoticed.</li>
+          <li><strong>Reprice or pause touring bikes through resellers.</strong> The line launched 4–14% below cost and immediately became 11% of reseller volume.</li>
+          <li><strong>Review terms with the largest loss-making resellers first.</strong> Start with the accounts that lose the most: prices, minimum order sizes and who pays freight. The Excel workbook ranks all 635.</li>
+          <li><strong>Plan expenses with a rolling forecast, not only the annual budget.</strong> A monthly 6-month forecast, like the one above, would have flagged the 2011 shortfall early enough to adjust spending.</li>
+        </ol>
+
+        <h2>Also built in Excel and Power BI</h2>
+        <ul class="fix-list">
+          <li><strong>Excel workbook</strong> (<a href="../analysis/04-financial-performance/excel/AdventureWorks-profitability.xlsx">download</a>): five sheets where every calculation is a live formula. Margins, budget variances with SUMIFS, reseller rankings and running totals, break-even bike prices, and the run-rate forecast.</li>
+          <li><strong>Power BI report</strong> (<a href="../analysis/04-financial-performance/powerbi/AdventureWorks-profitability.pbix" download>download the .pbix</a>): three pages built on a star schema (monthly sales fact, with product, reseller and calendar dimensions). DAX measures cover margins, reseller ranking, the whale curve and budget variances. Its totals match the charts above and the Excel workbook.</li>
+        </ul>
+
+        <figure class="figure">
+          <a href="../assets/img/projects/finance/powerbi-page1.png"><img src="../assets/img/projects/finance/powerbi-page1.png" alt="Power BI page 1, Profitability: four cards (sales $107M, gross margin 10.9%, profit after freight $9M, margin after freight 8.4%), gross margin by category and channel, and monthly sales with the six-month forecast and its range." loading="lazy" width="1327" height="738"></a>
+          <figcaption>Page 1 · Profitability: margins by channel and category, and monthly sales with the forecast. A channel filter updates every visual.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../assets/img/projects/finance/powerbi-page2.png"><img src="../assets/img/projects/finance/powerbi-page2.png" alt="Power BI page 2, Resellers: 238 profitable and 397 losing resellers, a scatter of sales against profit after freight by reseller type, the whale curve, and a table of the biggest loss-makers." loading="lazy" width="1327" height="738"></a>
+          <figcaption>Page 2 · Resellers: every reseller's sales against its profit after freight, the whale curve, and the accounts losing the most.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../assets/img/projects/finance/powerbi-page3.png"><img src="../assets/img/projects/finance/powerbi-page3.png" alt="Power BI page 3, Budget vs actual: the general ledger by P&amp;L line with variances, and a waterfall of operating expense groups over or under budget, totalling $156k over." loading="lazy" width="1327" height="738"></a>
+          <figcaption>Page 3 · Budget vs actual: the ledger by P&amp;L line, and which expense groups went over budget. Click any page to see it full size.</figcaption>
+        </figure>
+
+        <!-- ============ TECHNICAL DEEP DIVE ============ -->
+        <details class="deep-dive">
+          <summary>
+            <div>
+              <strong>See the full technical process</strong>
+              <span>SQL, definitions, the price-volume-mix bridge, budget method, forecast testing and limitations</span>
+            </div>
+          </summary>
+          <div class="deep-dive__body">
+
+            <h3>1. Data and SQL</h3>
+            <p>
+              <a href="../analysis/04-financial-performance/get_data.py">get_data.py</a> downloads Microsoft's AdventureWorks data warehouse
+              (MIT license) and loads 20 tables into SQLite, reading column names and types from Microsoft's install script. All rows load; personal
+              details of the fictional customers and employees are dropped. The analysis then runs on SQL:
+            </p>
+            <ul>
+              <li><strong><a href="../analysis/04-financial-performance/sql/01_sales_lines.sql">01_sales_lines.sql</a></strong>: one view over both sales tables with product, category and territory. A check confirms it reproduces the source totals to the dollar ($107,356,470).</li>
+              <li><strong><a href="../analysis/04-financial-performance/sql/03_reseller_profit.sql">03_reseller_profit.sql</a></strong>: window functions rank resellers and build the running total for the whale curve.</li>
+              <li><strong><a href="../analysis/04-financial-performance/sql/04_budget_vs_actual.sql">04_budget_vs_actual.sql</a></strong>: a recursive query walks the chart of accounts, a tree of 99 accounts, from each posting account up to its P&amp;L line and expense group.</li>
+            </ul>
+<pre><code>WITH RECURSIVE tree AS (
+  SELECT AccountKey AS leaf, AccountKey AS node, ParentAccountKey AS parent
+  FROM DimAccount
+  UNION ALL
+  SELECT t.leaf, a.AccountKey, a.ParentAccountKey
+  FROM tree t JOIN DimAccount a ON a.AccountKey = t.parent
+)</code></pre>
+
+            <h3>2. Definitions</h3>
+            <ul>
+              <li><strong>Sales</strong>: the order line amount after discounts, before tax.</li>
+              <li><strong>Gross profit</strong> = sales − standard product cost. <strong>Profit after freight</strong> = gross profit − freight, the cost to deliver the order (2.5% of sales in this data).</li>
+              <li><strong>Period</strong>: January 2011 to November 2013. December 2010 has only three days of orders, and reseller orders stop after November 2013, so the 2012–2013 comparison uses January–November in both years.</li>
+            </ul>
+
+            <h3>3. Price-volume-mix bridge</h3>
+            <p>Reseller gross profit, January–November 2012 (year 0) to 2013 (year 1), by product model <em>i</em>, with <em>q</em> units, <em>p</em> price, <em>c</em> cost per unit, and <em>Q</em> total units:</p>
+            <ul>
+              <li><strong>Volume</strong> = (Q<sub>1</sub> − Q<sub>0</sub>) × average profit per unit in year 0</li>
+              <li><strong>Mix</strong> = Σ Q<sub>1</sub> × (share<sub>1,i</sub> − share<sub>0,i</sub>) × profit per unit<sub>0,i</sub></li>
+              <li><strong>Price</strong> = Σ q<sub>1,i</sub> × (p<sub>1,i</sub> − p<sub>0,i</sub>) · <strong>Cost</strong> = −Σ q<sub>1,i</sub> × (c<sub>1,i</sub> − c<sub>0,i</sub>)</li>
+              <li><strong>New / dropped models</strong>: the full profit of models sold in only one of the two years.</li>
+              <li>An assertion checks that the steps add up exactly to the change.</li>
+            </ul>
+
+            <h3>4. Budget vs actual</h3>
+            <p>
+              Budgets exist only for 12 posting dates (December 2010 to November 2011), so actuals are taken on exactly those dates.
+              USA Operations (five US divisions) is used because it is all in US dollars; the other units report in their own currencies.
+              Net sales = trade sales + intercompany sales − returns − discounts. The bridge splits the profit gap into
+              <em>lower sales</em> (sales variance × budgeted gross margin rate), <em>margin rate</em> (the rest of the gross margin variance)
+              and <em>operating expenses</em>.
+            </p>
+
+            <h3>5. Forecast testing</h3>
+            <p>
+              Each method forecast the next six months of total sales from six past dates (December 2012 to May 2013), using only data available then.
+              Ranked by the average error on the 6-month total, which is what a budget plan needs:
+            </p>
+            <div class="table-wrap" id="table-methods"></div>
+            <p>
+              The likely range applies the 10th and 90th percentile of the winning method's monthly errors in those tests (an 80% range);
+              for the 6-month total, the smallest and largest misses. Gross profit uses the last six months' gross margin (15.3%).
+              Six test dates are few, so the range is a guide, not a guarantee.
+            </p>
+
+            <h3>6. Limitations</h3>
+            <ul>
+              <li><strong>A sample company.</strong> AdventureWorks is fictional and some of its patterns are built in. The methods transfer; the numbers describe this company only.</li>
+              <li><strong>Standard cost, not actual cost.</strong> Profit uses each product's standard cost. The ledger shows small cost variances on top.</li>
+              <li><strong>Freight is the only cost to serve.</strong> Sales commissions, account management and overheads aren't allocated to channels or clients, so the true reseller loss is likely larger.</li>
+              <li><strong>Two records.</strong> The order data and the general ledger are separate systems in this sample and don't reconcile line by line, so the budget section stands on its own.</li>
+              <li><strong>A short history for forecasting:</strong> 35 months, with a step change in 2013.</li>
+            </ul>
+
+            <h3>7. Files</h3>
+            <ul>
+              <li>SQL: <a href="../analysis/04-financial-performance/sql/01_sales_lines.sql">01_sales_lines.sql</a>, <a href="../analysis/04-financial-performance/sql/02_profitability.sql">02_profitability.sql</a>, <a href="../analysis/04-financial-performance/sql/03_reseller_profit.sql">03_reseller_profit.sql</a>, <a href="../analysis/04-financial-performance/sql/04_budget_vs_actual.sql">04_budget_vs_actual.sql</a>, <a href="../analysis/04-financial-performance/sql/05_monthly.sql">05_monthly.sql</a>, <a href="../analysis/04-financial-performance/sql/06_reseller_models.sql">06_reseller_models.sql</a></li>
+              <li>Python: <a href="../analysis/04-financial-performance/get_data.py">get_data.py</a>, <a href="../analysis/04-financial-performance/build_data.py">build_data.py</a>, <a href="../analysis/04-financial-performance/analyze.py">analyze.py</a>, <a href="../analysis/04-financial-performance/build_excel.py">build_excel.py</a>, <a href="../analysis/04-financial-performance/build_powerbi_kit.py">build_powerbi_kit.py</a>, <a href="../analysis/04-financial-performance/export_web_data.py">export_web_data.py</a></li>
+              <li>Excel: <a href="../analysis/04-financial-performance/excel/AdventureWorks-profitability.xlsx">AdventureWorks-profitability.xlsx</a> · Power BI: <a href="../analysis/04-financial-performance/powerbi/AdventureWorks-profitability.pbix" download>AdventureWorks-profitability.pbix</a>, <a href="../analysis/04-financial-performance/powerbi/measures.dax">measures.dax</a>, <a href="../analysis/04-financial-performance/powerbi/README.md">build guide</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="operational-kpis.html" class="btn btn--ghost">Next: Operational KPIs</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/chart-kit.js"></script>
+  <script src="../assets/data/finance.js"></script>
+  <script src="../js/finance.js"></script>
+</body>
+</html>

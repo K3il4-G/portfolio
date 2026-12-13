@@ -1,0 +1,17 @@
+,value
+season_total_p10,154940.33796183162
+season_total_p50,185639.16350612353
+season_total_p90,223426.62728242463
+last_season_same_weeks,162247.0
+weeks_above_capacity_p10,5.0
+weeks_above_capacity_p50,9.0
+weeks_above_capacity_p90,12.0
+scenarios,21.0
+error_weeks,100.0
+level,0.9887454745767723
+weekly_error_season_plan,0.31964021656018593
+weekly_error_with_weather,0.18346912298900123
+weekly_error_last_year,0.49166047965086107
+peak_weeks_2018-19,9.0
+peak_weeks_2019-20,4.0
+peak_weeks_2020-21,6.0

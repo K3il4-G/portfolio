@@ -1,0 +1,48 @@
+table dim_product
+	lineageTag: bee0f245-3ae3-4a20-b3f5-a129abf88194
+
+	column stock_code
+		dataType: string
+		lineageTag: 17fb1e05-031f-43f3-a497-9cbe7d487267
+		summarizeBy: none
+		sourceColumn: stock_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 885dfd94-3d3f-411e-8905-06eaa7949c71
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_band
+		dataType: string
+		lineageTag: f7d5d5a1-f440-461c-b021-93e343feba30
+		summarizeBy: none
+		sourceColumn: price_band
+		sortByColumn: price_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_band_order
+		dataType: int64
+		formatString: 0
+		lineageTag: c15c347d-752d-40e9-9969-4c2be5fb58e1
+		summarizeBy: none
+		sourceColumn: price_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"stock_code", type text}, {"product", type text}, {"price_band", type text}, {"price_band_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

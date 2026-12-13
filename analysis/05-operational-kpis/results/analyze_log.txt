@@ -1,0 +1,148 @@
+﻿Scorecard, last 12 months:
+agency  requests  volume_change  on_time_7d  on_time_change_pts  median_hours  valid_close  backlog  backlog_prev
+  NYPD   1290364          0.053       0.996              -0.209         0.726        1.000     2619          3249
+   HPD    467214          0.192       0.601              -2.258       111.315        0.973    22107         29284
+   DOT    226718          0.033       0.629              -4.197        44.534        0.897    20427         17105
+  DSNY    187376          0.626       0.815               4.506        48.900        0.955    41917         18316
+   DEP    162813          0.135       0.875              -2.724        18.167        0.977    12387          9479
+   DPR    108136         -0.279       0.285              -3.586       168.116        0.570   146650        124528
+   DOB     81566         -0.077       0.512               2.255       153.086        1.000     1659         13851
+ DOHMH     74386          0.291       0.465              -3.993         0.479        0.555    89214         57456
+  All agencies: 2,727,945 requests (+8.0%), 80.7% closed within 7 days (prev 80.8%)
+
+Backlog Oct 2018 -> Oct 2021 (and open a year or more):
+        oct18   oct21  1y_plus
+agency                        
+DEP      8898   12387     7950
+DOB     19425    1659      162
+DOHMH   22602   89214    55966
+DOT     12344   20427     8849
+DPR     69112  146650    98958
+DSNY    13606   41917    15329
+HPD     26542   22107     4970
+NYPD     2783    2619     2078
+
+Early warnings: 82 flagged weeks in 31 episodes (out of 1,280 agency-weeks checked)
+agency      start        end  weeks direction  change                              driver  driver_year_before  driver_now                                                                                      what_happened
+   DPR 2018-11-18 2018-11-18      1     Above    2.39                        Damaged Tree                 451        4145                        Snowstorm of 15 Nov 2018: damaged-tree requests up from 451 to 4,145 a week
+   HPD 2018-12-30 2019-01-06      2     Below   -0.45                            PLUMBING                3586        1685                         Echo: the same weeks a year earlier were a severe cold snap (frozen pipes)
+   DEP 2019-01-13 2019-01-13      1     Below   -0.61                        Water System                3924        1123                    Echo: the same week a year earlier was a severe cold snap (water-system breaks)
+   DPR 2019-03-03 2019-03-10      2     Below   -0.70                        Damaged Tree                4822        1090                                 Echo: the same weeks a year earlier had the March 2018 nor'easters
+   DEP 2019-07-07 2019-07-28      4     Below   -0.97                        Water System                9654         266    Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks
+   DOB 2019-07-07 2019-08-18      7     Below   -0.75       General Construction/Plumbing                7874        2570    Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks
+   HPD 2019-07-07 2019-08-18      7     Below   -0.86                UNSANITARY CONDITION               13512        2399    Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks
+  DSNY 2019-07-07 2019-08-18      7     Below   -0.88 Request Large Bulky Item Collection               27933           0    Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks
+   DEP 2019-08-18 2019-08-18      1     Below   -0.63                        Water System                1582         440    Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks
+   DPR 2020-03-01 2020-03-08      2     Below   -0.73                        Damaged Tree                1090         479                                                                                                   
+   HPD 2020-03-15 2020-03-15      1     Above    1.26              No single request type                   0           0                                                                                                   
+  DSNY 2020-03-29 2020-05-10      7     Below   -0.71 Request Large Bulky Item Collection               28374           0                                                                                  COVID-19 lockdown
+   DOB 2020-03-29 2020-04-26      4     Below   -0.39       General Construction/Plumbing                5271        1932                                                                                  COVID-19 lockdown
+  NYPD 2020-03-29 2020-03-29      1     Below   -0.34                     Illegal Parking                3726        1581                                                                                  COVID-19 lockdown
+   DOT 2020-04-05 2020-04-26      4     Below   -0.44                    Street Condition                8018        2200                                                                                  COVID-19 lockdown
+ DOHMH 2020-04-05 2020-05-03      4     Below   -0.38                              Rodent                3293        1879                                                                                  COVID-19 lockdown
+   DEP 2020-04-12 2020-04-19      2     Below   -0.53                               Noise                2839        1100                                                                                  COVID-19 lockdown
+  NYPD 2020-05-31 2020-05-31      1     Above    0.46         Non-Emergency Police Matter                 240        6284                                                                                                   
+  DSNY 2020-06-07 2020-06-28      4     Above    1.56   Missed Collection (All Materials)                4029        4307                                                                                                   
+  NYPD 2020-06-21 2020-07-05      3     Above    1.16                   Illegal Fireworks                 660       42455 Summer 2020: illegal fireworks and street-noise complaints (fireworks up from 14 to 10,043 a week)
+   DOT 2020-07-05 2020-07-05      1     Above    0.80              Street Light Condition                 843        1244                                                                                                   
+   DEP 2020-08-02 2020-08-02      1     Above    1.58                        Water System                1061        3402                                                                                                   
+   DPR 2020-08-09 2020-08-09      1     Above   11.03                        Damaged Tree                 880       31572                        Tropical Storm Isaias, 4 Aug 2020: 31,572 damaged-tree requests in one week
+  DSNY 2021-02-07 2021-02-07      1     Above    1.48                                Snow                   4        3441                                 Snowstorm of 1-2 Feb 2021: snow requests up from 4 to 3,441 a week
+   DPR 2021-02-28 2021-02-28      1     Below   -0.83                    New Tree Request                 256          75                                                                                                   
+  DSNY 2021-03-07 2021-03-07      1     Above    2.22   Missed Collection (All Materials)                 810        5008                                                                                                   
+   HPD 2021-08-01 2021-08-08      2     Below   -0.60                UNSANITARY CONDITION                3373        1984                                                                                                   
+  DSNY 2021-08-29 2021-10-03      6     Above    2.12                               Storm                   0        3005                                Cleanup after Ida: a new 'Storm' request type, about 3,000 requests
+   DOB 2021-09-05 2021-09-05      1     Above    0.96                            Elevator                 316         545                                                                                                   
+   DEP 2021-09-05 2021-09-05      1     Above    1.94                               Sewer                 513        6695                Remnants of Hurricane Ida, 1 Sep 2021: sewer complaints up from 513 to 6,695 a week
+  DSNY 2021-10-31 2021-10-31      1     Above    2.65                   Missed Collection                   0       13860              Live alert: 13,860 missed-collection requests in the last week, about 12 times normal
+
+Heat requests per day by mean temperature (°C):
+ temp_band  median   mean  count
+(-20, -10]  4597.0 4898.0      5
+ (-10, -5]  2777.0 2920.0     23
+   (-5, 0]  1372.0 1514.0    103
+    (0, 5]   888.0  979.0    254
+   (5, 10]   670.0  781.0    278
+  (10, 15]   419.0  507.0    271
+  (15, 20]   130.0  159.0    254
+  (20, 25]    83.0   88.0    379
+  (25, 35]    82.0   86.0    163
+
+Share closed within 3 days, weeks below vs above 8,000 heat requests:
+         below  above  weeks_below  weeks_above  drop_pts
+season                                                   
+2016-17  0.713  0.564           13            3    14.836
+2017-18  0.656  0.471           21            7    18.534
+2018-19  0.791  0.700           23            9     9.094
+2019-20  0.814  0.773           26            4     4.138
+2020-21  0.786  0.511           23            6    27.463
+
+Heat forecast backtest (Oct-May seasons):
+ season              method  season_total_error  weekly_error  peak_weeks_caught  peak_weeks_actual
+2018-19     season_plan_p50              -0.105         0.272                  5                  9
+2018-19 with_actual_weather              -0.017         0.161                  7                  9
+2018-19  same_day_last_year               0.032         0.578                  3                  9
+2019-20     season_plan_p50               0.186         0.386                  1                  4
+2019-20 with_actual_weather               0.107         0.247                  4                  4
+2019-20  same_day_last_year               0.297         0.507                  2                  4
+2020-21     season_plan_p50              -0.033         0.300                  1                  6
+2020-21 with_actual_weather              -0.096         0.142                  3                  6
+2020-21  same_day_last_year              -0.084         0.390                  1                  6
+Average weekly error: {'same_day_last_year': 0.492, 'season_plan_p50': 0.32, 'with_actual_weather': 0.183}
+Peak weeks caught: {'same_day_last_year': {'peak_weeks_caught': 6, 'peak_weeks_actual': 19}, 'season_plan_p50': {'peak_weeks_caught': 7, 'peak_weeks_actual': 19}, 'with_actual_weather': {'peak_weeks_caught': 14, 'peak_weeks_actual': 19}}
+
+Range check (an 80% range should hold about 80% of weeks):
+ season  weeks  inside_weather_only_range  inside_full_range  peak_weeks_actual  peak_weeks_planned_p50  peak_weeks_planned_p10  peak_weeks_planned_p90
+2018-19     33                      0.667              0.879                  9                     9.0                     5.0                    13.0
+2019-20     33                      0.515              0.636                  4                    10.0                     5.0                    14.0
+2020-21     34                      0.706              0.824                  6                     6.0                     3.0                    10.0
+
+2021-22 heat season plan (Nov-May):
+season_total_p10             154940.338
+season_total_p50             185639.164
+season_total_p90             223426.627
+last_season_same_weeks       162247.000
+weeks_above_capacity_p10          5.000
+weeks_above_capacity_p50          9.000
+weeks_above_capacity_p90         12.000
+scenarios                        21.000
+error_weeks                     100.000
+level                             0.989
+weekly_error_season_plan          0.320
+weekly_error_with_weather         0.183
+weekly_error_last_year            0.492
+peak_weeks_2018-19                9.000
+peak_weeks_2019-20                4.000
+peak_weeks_2020-21                6.000
+                p10      p50      p90  share_above_capacity  weather_p10  weather_p90
+week_ending                                                                          
+2021-11-07   3155.0   5681.0   9067.0                   0.0       3335.0       8275.0
+2021-11-14   3855.0   6658.0  10605.0                   0.0       4673.0       9439.0
+2021-11-21   5055.0   7334.0  11384.0                   0.0       5711.0       9616.0
+2021-11-28   5335.0   7893.0  12975.0                   0.0       5861.0      11584.0
+2021-12-05   4500.0   6947.0  11084.0                   0.0       5368.0       9509.0
+2021-12-12   5040.0   8102.0  11961.0                   1.0       5587.0      10291.0
+2021-12-19   5046.0   8512.0  13762.0                   1.0       5735.0      11835.0
+2021-12-26   4696.0   7373.0  13255.0                   0.0       5481.0      11998.0
+2022-01-02   4936.0   7337.0  14501.0                   0.0       5640.0      11012.0
+2022-01-09   5311.0   8742.0  18304.0                   1.0       6156.0      13873.0
+2022-01-16   4817.0   7940.0  15560.0                   0.0       5527.0      12256.0
+2022-01-23   5839.0  10384.0  19733.0                   1.0       6251.0      16209.0
+2022-01-30   5241.0   9910.0  20758.0                   1.0       6117.0      19817.0
+2022-02-06   4521.0   7780.0  13936.0                   0.0       4802.0      13361.0
+2022-02-13   4808.0   7753.0  12929.0                   0.0       5240.0      10941.0
+2022-02-20   4667.0   7166.0  15356.0                   0.0       5354.0      13791.0
+2022-02-27   3912.0   6431.0  10293.0                   0.0       4276.0       8001.0
+2022-03-06   4402.0   6867.0  11563.0                   0.0       5272.0      10157.0
+2022-03-13   3456.0   5354.0   9202.0                   0.0       3965.0       8010.0
+2022-03-20   3202.0   5097.0   7967.0                   0.0       3609.0       6764.0
+2022-03-27   2956.0   4989.0   7289.0                   0.0       3312.0       6290.0
+2022-04-03   2920.0   4167.0   5902.0                   0.0       3409.0       4900.0
+2022-04-10   2252.0   3877.0   5950.0                   0.0       2433.0       5125.0
+2022-04-17   1652.0   2911.0   4635.0                   0.0       1784.0       3924.0
+2022-04-24   1430.0   2524.0   4208.0                   0.0       1543.0       3807.0
+2022-05-01   1388.0   2435.0   3964.0                   0.0       1727.0       3662.0
+2022-05-08    990.0   1769.0   2973.0                   0.0       1072.0       2412.0
+2022-05-15    937.0   1560.0   3007.0                   0.0       1024.0       2660.0
+2022-05-22    796.0   1335.0   2273.0                   0.0        876.0       2023.0
+2022-05-29    717.0   1053.0   1941.0                   0.0        842.0       1659.0

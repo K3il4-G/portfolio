@@ -1,0 +1,32 @@
+agency,start,end,weeks,requests,expected,direction,change,what_happened,driver,driver_year_before,driver_now,name
+DPR,2018-11-18,2018-11-18,1,5308.0,1567.1407972858353,Above,2.387060058160083,"Snowstorm of 15 Nov 2018: damaged-tree requests up from 451 to 4,145 a week",Damaged Tree,451,4145,Parks
+HPD,2018-12-30,2019-01-06,2,11778.0,21594.848973593846,Below,-0.45459215693510413,Echo: the same weeks a year earlier were a severe cold snap (frozen pipes),PLUMBING,3586,1685,Housing
+DEP,2019-01-13,2019-01-13,1,3199.0,8205.023883696782,Below,-0.610116917958478,Echo: the same week a year earlier was a severe cold snap (water-system breaks),Water System,3924,1123,Environmental Protection
+DPR,2019-03-03,2019-03-10,2,2715.0,9141.733529119107,Below,-0.7030103763851869,Echo: the same weeks a year earlier had the March 2018 nor'easters,Damaged Tree,4822,1090,Parks
+DEP,2019-07-07,2019-07-28,4,535.0,15435.749382204882,Below,-0.9653401991213478,"Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks",Water System,9654,266,Environmental Protection
+DOB,2019-07-07,2019-08-18,7,5535.0,21727.05931784232,Below,-0.7452485438075532,"Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks",General Construction/Plumbing,7874,2570,Buildings
+HPD,2019-07-07,2019-08-18,7,7605.0,52455.97146072835,Below,-0.8550212723504024,"Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks",UNSANITARY CONDITION,13512,2399,Housing
+DSNY,2019-07-07,2019-08-18,7,8802.0,71380.4536875836,Below,-0.8766889316993641,"Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks",Request Large Bulky Item Collection,27933,0,Sanitation
+DEP,2019-08-18,2019-08-18,1,1113.0,3021.1637668551543,Below,-0.631598918201457,"Data outage, July 2019: requests of four agencies almost disappear from the data for four weeks",Water System,1582,440,Environmental Protection
+DPR,2020-03-01,2020-03-08,2,2259.0,8279.616122043153,Below,-0.7271612636743177,,Damaged Tree,1090,479,Parks
+HPD,2020-03-15,2020-03-15,1,4955.0,2191.5361354702145,Above,1.260971160731903,,No single request type,0,0,Housing
+DSNY,2020-03-29,2020-05-10,7,5039.0,17391.13844464656,Below,-0.7102547359945183,COVID-19 lockdown,Request Large Bulky Item Collection,28374,0,Sanitation
+DOB,2020-03-29,2020-04-26,4,5096.0,8334.572882026756,Below,-0.38857094752997323,COVID-19 lockdown,General Construction/Plumbing,5271,1932,Buildings
+NYPD,2020-03-29,2020-03-29,1,10797.0,16332.58730552797,Below,-0.33892898914150493,COVID-19 lockdown,Illegal Parking,3726,1581,Police
+DOT,2020-04-05,2020-04-26,4,10320.0,18562.350335338542,Below,-0.4440359214450855,COVID-19 lockdown,Street Condition,8018,2200,Transportation
+DOHMH,2020-04-05,2020-05-03,4,3014.0,4879.199528170325,Below,-0.38227572317989733,COVID-19 lockdown,Rodent,3293,1879,Health
+DEP,2020-04-12,2020-04-19,2,2598.0,5525.027376425855,Below,-0.5297760856199325,COVID-19 lockdown,Noise,2839,1100,Environmental Protection
+NYPD,2020-05-31,2020-05-31,1,34150.0,23318.657260231896,Above,0.4644925571353584,,Non-Emergency Police Matter,240,6284,Police
+DSNY,2020-06-07,2020-06-28,4,9347.0,3648.383017163505,Above,1.5619568877576286,,Missed Collection (All Materials),4029,4307,Sanitation
+NYPD,2020-06-21,2020-07-05,3,161712.0,74734.46683149169,Above,1.1638208828681655,"Summer 2020: illegal fireworks and street-noise complaints (fireworks up from 14 to 10,043 a week)",Illegal Fireworks,660,42455,Police
+DOT,2020-07-05,2020-07-05,1,4196.0,2334.794871794872,Above,0.797160020646408,,Street Light Condition,843,1244,Transportation
+DEP,2020-08-02,2020-08-02,1,5312.0,2059.689176245211,Above,1.5790299144474376,,Water System,1061,3402,Environmental Protection
+DPR,2020-08-09,2020-08-09,1,36246.0,3013.451476793249,Above,11.028068239735195,"Tropical Storm Isaias, 4 Aug 2020: 31,572 damaged-tree requests in one week",Damaged Tree,880,31572,Parks
+DSNY,2021-02-07,2021-02-07,1,5493.0,2211.967789785972,Above,1.4833092169626476,"Snowstorm of 1-2 Feb 2021: snow requests up from 4 to 3,441 a week",Snow,4,3441,Sanitation
+DPR,2021-02-28,2021-02-28,1,661.0,3955.972070092353,Below,-0.8329108526834041,,New Tree Request,256,75,Parks
+DSNY,2021-03-07,2021-03-07,1,7067.0,2197.0042434178804,Above,2.2166528677276767,,Missed Collection (All Materials),810,5008,Sanitation
+HPD,2021-08-01,2021-08-08,2,6514.0,16107.074715329692,Below,-0.5955814376523387,,UNSANITARY CONDITION,3373,1984,Housing
+DSNY,2021-08-29,2021-10-03,6,28182.0,9032.362786862675,Above,2.120113824589724,"Cleanup after Ida: a new 'Storm' request type, about 3,000 requests",Storm,0,3005,Sanitation
+DOB,2021-09-05,2021-09-05,1,2318.0,1182.9906976744187,Above,0.9594405979327127,,Elevator,316,545,Buildings
+DEP,2021-09-05,2021-09-05,1,9320.0,3171.114665087071,Above,1.9390296423557727,"Remnants of Hurricane Ida, 1 Sep 2021: sewer complaints up from 513 to 6,695 a week",Sewer,513,6695,Environmental Protection
+DSNY,2021-10-31,2021-10-31,1,17099.0,4679.895822126591,Above,2.6537138111399337,"Live alert: 13,860 missed-collection requests in the last week, about 12 times normal",Missed Collection,0,13860,Sanitation

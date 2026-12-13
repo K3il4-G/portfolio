@@ -1,0 +1,7 @@
+step,rows_before,rows_after,removed,note
+Exact duplicate lines,1067371,1033036,34335,"Same invoice, product, quantity, time and price twice"
+Keep Dec 2009 - Nov 2011,1033036,1007789,25247,Drops the partial month of Dec 2011
+Non-product codes,1007789,1002063,5726,"Postage, fees, manual adjustments, tests, vouchers"
+Bad-debt adjustments,1002063,1002063,0,Invoices starting with A
+Zero price or negative quantity (not a cancellation),984496,978587,5909,Stock write-offs and notes like 'damaged' with no sale value
+Cancellation lines moved to returns,17567,0,17567,"17,567 return lines kept in fact_returns"

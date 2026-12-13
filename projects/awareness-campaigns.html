@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Measuring Awareness Campaigns, Part 2 | Keila Payares</title>
+  <meta name="description" content="How do you prove that ads people rarely click are working? Seven measurement methods tested against a simulated B2B company where the true effect is known.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TITLE ============ -->
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">All projects</a>
+        <p class="eyebrow">Marketing analytics · Multi-touch attribution</p>
+        <h1>Part 2: Are our awareness ads actually working?</h1>
+        <p class="page-hero__summary">
+          Awareness ads make a company known before anyone is ready to buy, so people rarely click them, and standard reports say they do almost nothing.
+          I built a simulated B2B company where the true effect of its ads is known, then tested seven ways of measuring it.
+          Only one of them found the truth reliably: a holdout test.
+        </p>
+        <ul class="tools"><li>Python</li><li>Simulation</li><li>Experiment design</li><li>Statistics</li><li>Markov chains</li></ul>
+        <ul class="parts-nav" aria-label="Project parts">
+          <li><a href="multitouch-attribution.html">Part 1 · Comparing attribution models</a></li>
+          <li><span class="is-current">Part 2 · Measuring awareness campaigns</span></li>
+          <li><a href="customer-journey.html">Part 3 · The customer journey</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AT A GLANCE ============ -->
+    <div class="container">
+      <div class="glance">
+        <div>
+          <h3>The problem</h3>
+          <p>A company spends $1M on LinkedIn and Display ads to get known by 40,000 target companies. Its reports say the ads brought in almost no sales. Should it cut them?</p>
+        </div>
+        <div>
+          <h3>What I did</h3>
+          <p>Simulated two years of that company's marketing with a known "right answer", measured it with seven methods, and repeated everything in 20 simulated worlds to rule out luck.</p>
+        </div>
+        <div>
+          <h3>The result</h3>
+          <p>Click-based reports showed <strong>less than a tenth</strong> of LinkedIn's real impact. Counting ad views overcorrected, giving Display <strong>3× the credit</strong> it earned. A holdout test found the truth.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BUSINESS STORY ============ -->
+    <section class="section">
+      <div class="container content">
+
+        <h2>The business problem</h2>
+        <p>
+          Business-to-business (B2B) companies sell to other companies. Their buyers take months to decide, and most of them
+          aren't shopping at any given moment. So companies run <strong>awareness campaigns</strong>: ads on LinkedIn or banner
+          ads across the web, shown to the companies they would like to sell to. The goal isn't an immediate click. It's to
+          be on the shortlist when a buyer starts looking.
+        </p>
+        <p>
+          That makes them hard to measure. When a buyer finally requests a demo, they usually arrive through a Google search
+          or by typing the website address, and the report gives the credit to that last step. In Part 1, the models split the
+          credit for sales that happened. Here the question is different, and harder:
+        </p>
+        <div class="callout">
+          <p><strong>The question:</strong> how many sales would <em>not</em> have happened without the ads? That number, the <em>incremental</em> effect, is the one a budget decision needs.</p>
+        </div>
+
+        <h2>Why I used simulated data</h2>
+        <p>
+          To know whether a measurement method works, you need to know the right answer, and real data never tells you how many
+          sales an ad truly caused. So I built a realistic simulation of a software company (the full rules are in the technical
+          section) and ran it twice: once as it happened, and once with the ads switched off, using the exact same random events.
+          The difference between the two is the <strong>true effect</strong>, something no real company ever gets to see.
+        </p>
+        <ul class="fix-list">
+          <li><strong>The company:</strong> sells software to businesses, with a list of 40,000 target companies (accounts) and two years of data, January 2024 to December 2025.</li>
+          <li><strong>Its awareness ads:</strong> LinkedIn Ads ($560k, expensive impressions seen by decision makers) and Display banners ($442k, cheap impressions), switched on and off in flights as budgets allow.</li>
+          <li><strong>Its experiment:</strong> for each channel, 15% of the accounts, chosen at random, were never shown the ads. This <strong>holdout group</strong> is the comparison point.</li>
+          <li><strong>The hidden truth:</strong> the ads don't create the need to buy; they make buyers more likely to visit when they start looking. LinkedIn's effect is strong, Display's is weak.</li>
+        </ul>
+        <p>Over the two years: <strong>2,348 leads</strong>, <strong>1,337 sales opportunities</strong> and <strong>$43.0M in pipeline</strong>. Truly caused by the ads: <strong>290</strong> opportunities from LinkedIn and <strong>108</strong> from Display.</p>
+
+        <h2>Seven ways to measure, one right answer</h2>
+        <p>
+          Five methods <strong>split the credit</strong> for the opportunities that happened (the attribution models from Part 1, plus
+          "lead source", the default in most sales systems). Two try to <strong>measure the lift</strong>: the holdout test compares
+          accounts that saw the ads with those that didn't, and a marketing mix model looks for the effect in weekly spend and results.
+        </p>
+        <div class="chart-card">
+          <span class="sim-note">Simulated data</span>
+          <h3>What each method says the ads delivered</h3>
+          <p class="chart-sub">Extra sales opportunities credited to each channel over two years. The black line is the true effect.</p>
+          <div id="chart-methods"></div>
+        </div>
+
+        <p>
+          The reports most companies use make awareness look nearly worthless. Last touch credits LinkedIn with 25 opportunities,
+          when it caused 290. That's because the last step before a sales opportunity is almost always an email from the nurture program:
+          email gets 63% of last-touch credit. Counting every ad view as a touchpoint goes too far the other way, especially for
+          Display: nearly every account sees banners, so they show up in almost every journey, whether or not they made a difference.
+        </p>
+
+        <h2>Is it luck? The same test in 20 worlds</h2>
+        <p>
+          Any single result could be a coincidence, so I re-ran the entire simulation 20 times with different random events and
+          measured each one again. Each dot is one world: the method's estimate divided by the true effect. A dot on the
+          "Truth" line means the method was exactly right.
+        </p>
+        <div class="chart-card">
+          <span class="sim-note">Simulated data</span>
+          <h3>Only the holdout test is centred on the truth</h3>
+          <p class="chart-sub">Each method's estimate ÷ the true effect, in 20 simulated worlds (log scale). Hollow dots are off the scale.</p>
+          <div id="chart-replications"></div>
+        </div>
+        <p>
+          The pattern holds. Click-based methods undercount LinkedIn in every world, view-through inflates Display in every world, and the
+          marketing mix model swings wildly. The holdout test lands around the truth, and its 95% range contained the true effect
+          in 39 of 40 tests. But look at Display: its holdout dots are spread widely. Its true effect is small, and a 15% holdout
+          is too small to see it clearly. The test detected it in only 3 of 20 worlds.
+        </p>
+
+        <h2>What it costs to win an opportunity</h2>
+        <p>Dividing spend by the opportunities each method credits gives the <strong>cost per opportunity</strong>, the number a budget meeting looks at:</p>
+        <div class="table-wrap" id="table-cost"></div>
+        <p>
+          The last-touch report says LinkedIn costs $22,400 per opportunity, more than ten times its real cost. With numbers like that, cutting it
+          would look like the obvious decision. The holdout gets close to LinkedIn's true cost. For Display, the range is too wide to judge:
+          in this world the test happened to land high, which is exactly the kind of noise the 20-world check reveals.
+        </p>
+
+        <h2>An early signal: website visits</h2>
+        <p>
+          Opportunities take months to appear, but buyers who remember the brand start visiting the website sooner. Comparing the
+          accounts shown LinkedIn ads with the holdout, the difference in visits became statistically clear after <strong>7 weeks</strong>;
+          the difference in opportunities needed <strong>14</strong>.
+        </p>
+        <div class="chart-card">
+          <span class="sim-note">Simulated data</span>
+          <h3>Accounts that see LinkedIn ads visit more, within weeks</h3>
+          <p class="chart-sub">Website visits per 1,000 accounts per week (4-week average), not counting ad clicks</p>
+          <div id="chart-signal"></div>
+        </div>
+
+        <h2>Key findings</h2>
+        <ul>
+          <li><strong>Click-based reports hide awareness.</strong> Last touch showed less than a tenth of LinkedIn's impact (25 of 290 opportunities). Lead source and linear showed about a third. In all 20 worlds, they undercounted.</li>
+          <li><strong>The data-driven model from Part 1 helps, but only partly.</strong> On clicks alone, it found less than half of LinkedIn's effect. It can only credit what it can see, and most of an awareness ad's work happens without a click.</li>
+          <li><strong>Counting ad views overcorrects, and rewards cheap impressions.</strong> View-through credited Display with 313 opportunities against a true 108, nearly as much as LinkedIn. It can't tell an ad that changed behavior from one that was simply everywhere.</li>
+          <li><strong>The holdout test finds the truth.</strong> Across 20 worlds, it was centred on the true effect, and its range contained it 39 times out of 40.</li>
+          <li><strong>A test can only see effects it's big enough for.</strong> A 15% holdout reliably detects lifts of 23% or more. LinkedIn's true lift (31%) passes; Display's (11%) doesn't.</li>
+          <li><strong>The marketing mix model wasn't reliable at this scale.</strong> Depending on one assumption that the data can't settle (how long an ad's effect lasts), its LinkedIn estimate ranged from −66 to 997.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Why it matters:</strong> a team that judges awareness by its usual reports would cut LinkedIn, its most effective channel. A team that switches to counting ad views would protect Display, its least effective one. Only an experiment shows which is which.</p>
+        </div>
+
+        <h2>Recommended actions</h2>
+        <ol class="actions-list">
+          <li><strong>Don't judge awareness campaigns by last touch or lead source.</strong> They put LinkedIn's cost at $22,400 per opportunity; the real figure was about $1,900.</li>
+          <li><strong>Don't fix it by counting ad views.</strong> View-through credit rewards the channels that show the most impressions, not the ones that change behavior.</li>
+          <li><strong>Keep a permanent holdout for each awareness channel.</strong> Leave 10–15% of the target list unexposed, and report the extra opportunities and pipeline the ads create, with their range, every quarter.</li>
+          <li><strong>Size the test before trusting it, and move budget to what's proven.</strong> LinkedIn's effect is proven and cheaper. Display's is too small to confirm on a 40,000-account list (that would take about 80,000 accounts split in half), so treat it as unproven: cap it, and shift budget to LinkedIn unless a larger test shows otherwise.</li>
+          <li><strong>Watch website visits from target accounts as the early signal.</strong> They show whether a campaign is working in about two months, half the time opportunities take.</li>
+        </ol>
+
+        <!-- ============ TECHNICAL DEEP DIVE ============ -->
+        <details class="deep-dive">
+          <summary>
+            <div>
+              <strong>See the full technical process</strong>
+              <span>Simulation design, ground truth, methods, statistics, validation and limitations</span>
+            </div>
+          </summary>
+          <div class="deep-dive__body">
+
+            <h3>1. Simulation design</h3>
+            <p>
+              An account-level, weekly simulation (<a href="../analysis/02-awareness-campaigns/simulate.py">simulate.py</a>), vectorized
+              with NumPy over 40,000 accounts × 104 weeks. Every week, for every account:
+            </p>
+            <ol>
+              <li><strong>Buying windows:</strong> an account enters the market with weekly probability 0.18–0.30% (by company size, with seasonality: slower summers, near-stop in late December) and leaves with probability 10%/week (~10-week windows). Ads have no effect here.</li>
+              <li><strong>Impressions:</strong> weekly spend ÷ CPM ($38 LinkedIn, $6 Display) is spread over targetable accounts by reach (larger companies have more viewers), drawn as Poisson counts.</li>
+              <li><strong>Adstock and saturation:</strong> awareness <em>A</em><sub>t</sub> = <em>A</em><sub>t−1</sub> × decay + impressions<sub>t</sub> (decay 0.75 LinkedIn, 0.60 Display), with effect 1 − e<sup>−A/k</sup> (k = 20 and 60 impressions), so repeated exposure builds up, fades and has diminishing returns.</li>
+              <li><strong>Visits:</strong> in-market accounts visit with probability 6% × (1 + 0.70·sat<sub>LinkedIn</sub> + 0.15·sat<sub>Display</sub>); other accounts with 0.8% × (1 + 0.30·sat<sub>LinkedIn</sub> + 0.10·sat<sub>Display</sub>). Awareness also shifts the arrival mix toward Direct and Organic Search.</li>
+              <li><strong>Ad clicks:</strong> binomial on impressions (CTR 0.12% LinkedIn, 0.015% Display), mostly from accounts that aren't buying.</li>
+              <li><strong>Funnel:</strong> a visit becomes a lead with probability 25–30% if in-market (1.2% if not); leads receive nurture emails (35%/week) and webinars (4%/week); sales converts in-market leads to opportunities at 25%/week (0.4% otherwise). Deal size is log-normal around $9k / $28k / $85k by company size.</li>
+            </ol>
+
+            <h3>2. Ground truth with common random numbers</h3>
+            <p>
+              Every random draw comes from its own stream, seeded by (seed, week, purpose). Re-running the world with one channel's spend set to
+              zero changes only what that channel touches; every other coin flip is identical. The true incremental effect is then simply
+              <code>opportunities(actual) − opportunities(channel off)</code>, with no sampling noise in the comparison.
+            </p>
+<pre><code>r = lambda purpose: np.random.default_rng([seed, t, purpose])
+enter = r(1).random(n) &lt; P_ENTER[size] * season(t)    # same in every run
+visit = active &amp; (r(5).random(n) &lt; p_visit)          # p_visit depends on ads</code></pre>
+
+            <h3>3. Attribution methods</h3>
+            <ul>
+              <li><strong>Journeys:</strong> each account's touches (visits by channel, ad clicks, emails, webinars) up to the week its opportunity was created, or to the end for accounts without one. Consecutive repeats are collapsed (Email &gt; Email → Email).</li>
+              <li><strong>Lead source:</strong> the channel of the visit that produced the lead. <strong>Last touch</strong> and <strong>linear</strong> as in Part 1.</li>
+              <li><strong>Data-driven:</strong> the order-4 Markov chain with removal effects, imported unchanged from <a href="../analysis/01-multitouch-attribution/attribution.py">Part 1's code</a>.</li>
+              <li><strong>View-through variant:</strong> an impression in the 4 weeks before a touch adds a "LinkedIn view" / "Display view" step before it; accounts that saw ads but never visited become non-converting journeys. A channel's credit = clicks + views.</li>
+              <li>An assertion checks that every method hands out exactly the 1,337 opportunities that happened.</li>
+            </ul>
+
+            <h3>4. Holdout test</h3>
+            <p>
+              Each channel's holdout was drawn independently (15% of accounts each), so the two experiments don't interfere: the other channel
+              is balanced across both groups. For opportunity rates <em>p</em><sub>e</sub> (shown ads) and <em>p</em><sub>h</sub> (holdout):
+            </p>
+            <ul>
+              <li>Extra opportunities = (<em>p</em><sub>e</sub> − <em>p</em><sub>h</sub>) × accounts shown ads</li>
+              <li>SE = √(<em>p</em><sub>e</sub>(1−<em>p</em><sub>e</sub>)/<em>n</em><sub>e</sub> + <em>p</em><sub>h</sub>(1−<em>p</em><sub>h</sub>)/<em>n</em><sub>h</sub>); 95% range = estimate ± 1.96 SE</li>
+              <li>Minimum detectable effect (95% confidence, 80% power) = (1.96 + 0.84) × SE</li>
+            </ul>
+            <div class="table-wrap" id="table-holdout"></div>
+
+            <h3>5. Marketing mix model</h3>
+            <p>
+              OLS of weekly opportunities on adstocked spend per channel, a linear trend and two yearly Fourier terms, with the adstock decay
+              of each channel chosen by grid search (lowest squared error). With 104 weekly points and buying cycles of several months, the fit
+              can't tell a long-lasting ad effect apart from trend and seasonality. The answer depends on the longest carry-over the analyst allows:
+            </p>
+            <div class="table-wrap" id="table-mmm"></div>
+            <p>A real MMM would add informative priors (Bayesian MMM) and more history; this simple version shows why those are needed.</p>
+
+            <h3>6. Validation across 20 worlds</h3>
+            <p>
+              <a href="../analysis/02-awareness-campaigns/replicate.py">replicate.py</a> regenerates accounts, spend plan, behavior and the
+              ground truth with seeds 1000–1019, and re-runs every method. A sound method is unbiased (median near 1×) and its 95% range
+              contains the truth about 95% of the time. LinkedIn and Display columns show the median estimate ÷ truth; the last two columns
+              are LinkedIn / Display.
+            </p>
+            <div class="table-wrap" id="table-replications"></div>
+
+            <h3>7. Limitations</h3>
+            <ul>
+              <li><strong>A simulation proves the method, not the numbers.</strong> The effect sizes are assumptions; what transfers is how each method behaves when the truth is known.</li>
+              <li><strong>The world is simpler than reality:</strong> one buying committee per account, no competitors, no sales outreach, no brand search split, and ads only act on visits.</li>
+              <li><strong>Holdouts have real-world costs:</strong> matched-audience match rates, account lists that leak between groups, and the revenue given up in the holdout.</li>
+              <li><strong>Pipeline, not revenue:</strong> results are opportunities and pipeline value. Win rates would scale revenue but not change the comparison.</li>
+              <li><strong>The MMM is deliberately simple</strong> (OLS, grid-searched decay), which is why it struggles; it represents a quick in-house model, not a mature Bayesian one.</li>
+            </ul>
+
+            <h3>8. Files</h3>
+            <ul>
+              <li>Python: <a href="../analysis/02-awareness-campaigns/simulate.py">simulate.py</a>, <a href="../analysis/02-awareness-campaigns/measure.py">measure.py</a>, <a href="../analysis/02-awareness-campaigns/replicate.py">replicate.py</a>, <a href="../analysis/02-awareness-campaigns/export_web_data.py">export_web_data.py</a></li>
+              <li>Data: <a href="../analysis/02-awareness-campaigns/data/accounts.csv">accounts.csv</a>, <a href="../analysis/02-awareness-campaigns/data/weekly.csv">weekly.csv</a>, <a href="../analysis/02-awareness-campaigns/data/touches.csv">touches.csv</a>, <a href="../analysis/02-awareness-campaigns/data/truth.csv">truth.csv</a> (all regenerated exactly by simulate.py)</li>
+              <li>Results: <a href="../analysis/02-awareness-campaigns/results/scorecard.csv">scorecard.csv</a>, <a href="../analysis/02-awareness-campaigns/results/attribution_credit.csv">attribution_credit.csv</a>, <a href="../analysis/02-awareness-campaigns/results/holdout_test.csv">holdout_test.csv</a>, <a href="../analysis/02-awareness-campaigns/results/replications.csv">replications.csv</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="multitouch-attribution.html" class="btn btn--ghost">Part 1: Comparing attribution models</a>
+        <a href="customer-journey.html" class="btn btn--ghost">Part 3: The customer journey</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/chart-kit.js"></script>
+  <script src="../assets/data/awareness-part2.js"></script>
+  <script src="../js/awareness-part2.js"></script>
+</body>
+</html>

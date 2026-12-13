@@ -1,0 +1,59 @@
+{
+  "glance": {
+    "bookings": 119390,
+    "cancelled": 44224,
+    "rate": 0.37041628277075134,
+    "city_rate": 0.41726963317786464,
+    "resort_rate": 0.27763354967548676,
+    "first": "2015-07-01",
+    "last": "2017-08-31",
+    "groups": 79743,
+    "multi_rows": 50254,
+    "nonref_n": 14587,
+    "nonref_rate": 0.9936244601357374,
+    "nodep_rate": 0.28377022390841067,
+    "no_show": 1207,
+    "all_or_nothing": 0.9111907231073819,
+    "parking_n": 7416,
+    "parking_cancel": 0,
+    "prt_rate": 0.5663511010495987,
+    "other_country_rate": 0.23663101604278075
+  },
+  "focus": {
+    "n_nodep_test": 36534,
+    "cancels_nodep_test": 11601,
+    "rate_nodep_test": 0.3175398259155855,
+    "top10_captured": 0.2354969399189725,
+    "top10_precision": 0.7478784560635094,
+    "top20_captured": 0.425911559348332,
+    "top20_precision": 0.6762009032434652,
+    "top30_captured": 0.5727954486682183,
+    "top30_precision": 0.6062956204379562
+  },
+  "cover": {
+    "nights": 243,
+    "sigma": 0.24111870375585367,
+    "in_range": 0.8847736625514403,
+    "in_range_groups": 0.8106995884773662,
+    "in_range_indep": 0.6296296296296297,
+    "below_safe": 0.08641975308641975,
+    "below_safe_groups": 0.1440329218106996,
+    "below_safe_indep": 0.25925925925925924,
+    "above": 0.02880658436213992,
+    "width": 25.05884773662551,
+    "width_indep": 13.306172839506168,
+    "mean_safe": 38.510082304526755,
+    "mean_expected": 49.82550488054437,
+    "mean_actual": 48.111111111111114,
+    "mean_arrivals": 113.20164609053498,
+    "mae": 6.212547940530241
+  },
+  "auc_gain": {
+    "lo": 0.020999790433552927,
+    "hi": 0.0293116841459656
+  },
+  "n_train": 78703,
+  "n_test": 40687,
+  "train_rate": 0.3618540589304093,
+  "test_rate": 0.38697864182662767
+}

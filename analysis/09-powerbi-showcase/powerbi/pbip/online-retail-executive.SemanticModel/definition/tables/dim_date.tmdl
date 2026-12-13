@@ -1,0 +1,87 @@
+table dim_date
+	lineageTag: 8ad2cb08-f06a-4c81-bf74-90c917541842
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: d mmm yyyy
+		lineageTag: 148a54d4-cf85-4bf3-86f5-cff4290a82e7
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 35ccc0f2-7b74-4175-a819-682d1ffee7b3
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: c71216f5-3527-4a03-a119-15e2e4cf0f9f
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: fiscal_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: string
+		lineageTag: 89d15614-b380-43c6-99f4-60115f7e8c10
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 888031c0-6e0f-421a-9a79-c8bf33461c60
+		summarizeBy: none
+		sourceColumn: fiscal_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_label
+		dataType: string
+		lineageTag: be35470a-a2f1-43b3-a74f-5b3f09368611
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday
+		dataType: string
+		lineageTag: f7777c14-eb08-447a-9146-e08d03594669
+		summarizeBy: none
+		sourceColumn: weekday
+		sortByColumn: weekday_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 960c7452-cce1-4260-baa2-8d00aa880130
+		summarizeBy: none
+		sourceColumn: weekday_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"month_start", type date}, {"month_name", type text}, {"fiscal_year", type text}, {"fiscal_month_number", Int64.Type}, {"month_label", type text}, {"weekday", type text}, {"weekday_number", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

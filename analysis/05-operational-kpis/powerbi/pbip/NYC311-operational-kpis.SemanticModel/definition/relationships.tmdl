@@ -1,0 +1,23 @@
+relationship ae52a1ec-74ec-4608-bf2e-d8cf88720209
+	fromColumn: fact_daily.date
+	toColumn: dim_date.date
+
+relationship 2d908041-0d1e-4c03-8cef-a124f0290c80
+	fromColumn: fact_daily.agency
+	toColumn: dim_agency.agency
+
+relationship 89026557-c15a-42f2-83de-54f9514a6a85
+	fromColumn: backlog_monthly.agency
+	toColumn: dim_agency.agency
+
+relationship 9754bbce-32c5-4865-87ef-408785ae3a16
+	fromColumn: alerts_weekly.agency
+	toColumn: dim_agency.agency
+
+relationship 74d8e8b2-94ba-460d-bc24-2acf547dab70
+	fromColumn: alert_episodes.agency
+	toColumn: dim_agency.agency
+
+relationship dd8a5371-5036-4ece-a7e6-3495b2a569ee
+	fromColumn: heat_daily.date
+	toColumn: dim_date.date

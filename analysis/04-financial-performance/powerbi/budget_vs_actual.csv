@@ -1,0 +1,30 @@
+pl_line,line_group,account,sign,actual,budget
+Net Sales,Discounts,Discounts,-,311657.0,348800.0
+Net Sales,Intercompany Sales,Intercompany Sales,+,672072.0,732600.0
+Net Sales,Returns and Adjustments,Returns and Adjustments,-,470856.0,523750.0
+Net Sales,Trade Sales,Trade Sales,+,16210053.0,17925600.0
+Operating Expenses,Commissions,Commissions,+,531184.0,525900.0
+Operating Expenses,Depreciation,Amortization of Goodwill,+,18602.0,18000.0
+Operating Expenses,Depreciation,Building Leasehold,+,106613.0,99720.0
+Operating Expenses,Depreciation,Equipment,+,6642.0,6660.0
+Operating Expenses,Depreciation,Furniture and Fixtures,+,23259.0,22650.0
+Operating Expenses,Depreciation,Other Assets,+,20195.0,19170.0
+Operating Expenses,Depreciation,Vehicles,+,65982.0,63930.0
+Operating Expenses,Labor Expenses,Employee Benefits,+,318606.0,296010.0
+Operating Expenses,Labor Expenses,Payroll Taxes,+,419003.0,394830.0
+Operating Expenses,Labor Expenses,Salaries,+,4238383.0,4178400.0
+Operating Expenses,Marketing,Conferences,+,8155.0,11760.0
+Operating Expenses,Marketing,Marketing Collateral,+,31683.0,29910.0
+Operating Expenses,Office Supplies,Office Supplies,+,43031.0,45330.0
+Operating Expenses,Other Expenses,Other Expenses,+,27589.0,27540.0
+Operating Expenses,Professional Services,Professional Services,+,29350.0,27060.0
+Operating Expenses,Rent,Rent,+,91841.0,86430.0
+Operating Expenses,Telephone and Utilities,Telephone,+,162191.0,153300.0
+Operating Expenses,Telephone and Utilities,Utilities,+,91747.0,86550.0
+Operating Expenses,Travel Expenses,Entertainment,+,22935.0,23130.0
+Operating Expenses,Travel Expenses,Meals,+,30575.0,29280.0
+Operating Expenses,Travel Expenses,Other Travel Related,+,6634.0,0.0
+Operating Expenses,Travel Expenses,Travel Lodging,+,60191.0,57060.0
+Operating Expenses,Travel Expenses,Travel Transportation,+,66230.0,62130.0
+Total Cost of Sales,Standard Cost of Sales,Standard Cost of Sales,+,5005416.0,5513200.0
+Total Cost of Sales,Variances,Variances,+,380010.0,423800.0

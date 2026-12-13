@@ -1,0 +1,3 @@
+channel,truth,lead_source,last_touch,linear,markov_clicks,markov_views,holdout,holdout_low,holdout_high,mmm,mmm_low,mmm_high
+LinkedIn Ads,290,89.0,25,105.0,139.6,347.1,236.4,81.5,391.3,997.4,630.6,1364.2
+Display,108,78.0,16,64.3,90.6,312.7,216.9,59.3,374.4,115.9,-69.6,301.4

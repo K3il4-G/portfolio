@@ -1,0 +1,87 @@
+table fact_returns
+	lineageTag: c9cfb991-9490-4a75-9ff9-35e336db4d7d
+
+	column credit_note
+		dataType: string
+		lineageTag: e5c71924-a400-48aa-b187-3201597382bb
+		summarizeBy: none
+		sourceColumn: credit_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: d mmm yyyy
+		isHidden
+		lineageTag: 259c4f1d-107c-494f-9d5e-ef6ab7cea2cd
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_code
+		dataType: string
+		isHidden
+		lineageTag: f81411a7-934e-47c3-bcf7-fe91c6980c95
+		summarizeBy: none
+		sourceColumn: stock_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1fa3a953-6852-40b2-b3f8-edbbc1140ba6
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		isHidden
+		lineageTag: 53da8778-9eb8-4031-85b7-a6f232dc7deb
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4cbc1ee7-1b2f-4498-b068-1b327d681b9f
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: decimal
+		formatString: £#,0.00;-£#,0.00;£#,0.00
+		lineageTag: 2c8e925d-31ef-4894-be65-8cee1384f4b5
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_value
+		dataType: decimal
+		formatString: £#,0.00;-£#,0.00;£#,0.00
+		lineageTag: a89516d1-9607-441a-ad11-6ba280b3cce0
+		summarizeBy: sum
+		sourceColumn: return_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_returns = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_returns.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"credit_note", type text}, {"date", type date}, {"stock_code", type text}, {"customer_id", Int64.Type}, {"country", type text}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}, {"return_value", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

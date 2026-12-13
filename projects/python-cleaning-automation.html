@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python: Cleaning &amp; Automation | Keila Payares</title>
+  <meta name="description" content="Cleaning 53,849 messy Chicago food inspection records with pandas, and a Python script that builds the monthly report on its own: HTML and Excel, with data checks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#tools" class="back-link">Tool showcase</a>
+        <p class="eyebrow">Tool showcase · Python</p>
+        <h1>Cleaning messy data, then automating the report</h1>
+        <p class="page-hero__summary">
+          Chicago publishes every restaurant, school and grocery inspection, typed in by hand over the years.
+          This exercise turns 53,849 of those records into clean, tidy tables with a tested pandas pipeline,
+          then reuses it in a script that writes the monthly report by itself: download, clean, check, analyze, publish.
+        </p>
+        <ul class="tools"><li>Python</li><li>pandas</li><li>Regular expressions</li><li>openpyxl</li><li>REST API</li><li>Scheduling</li></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content">
+
+        <h2>The data</h2>
+        <p>
+          The City of Chicago's <strong>Food Inspections</strong> dataset, from its open data portal: every inspection by the health department, with the business,
+          address, type of facility, risk level, result and the inspector's notes. This exercise uses the <strong>53,849 visits from January 2024 to December 11, 2026</strong>,
+          downloaded through the portal's API. It's a good test because it's real and messy:
+        </p>
+        <ul class="fix-list">
+          <li><strong>182 spellings of the facility type</strong>: "Restaurant", "TAVERN", "convenience store", "CONVENIENT STORE", "Daycare (2 - 6 Years)", "PUBLIC SHCOOL"…</li>
+          <li><strong>41 spellings of the city</strong>, mostly Chicago: "CCHICAGO", "312CHICAGO", "CHICAGOCHICAGO", "chicago.".</li>
+          <li><strong>13,619 business names</strong> for fewer businesses: "MCDONALD'S", "McDONALD'S", "MCDONALDS RESTAURANT # 14173".</li>
+          <li><strong>All of an inspection's violations in one text field</strong>, up to 40 per inspection, each with the inspector's comments.</li>
+          <li><strong>Visits that aren't inspections</strong>: no one at the door, out of business, not ready. Counting them would distort the fail rate.</li>
+        </ul>
+
+        <h2>Part 1: Cleaning</h2>
+        <p>
+          <a href="../analysis/08-python-showcase/clean.py">clean.py</a> applies 11 small rules, one function each, in a fixed order. Nothing is deleted: unusual rows are flagged,
+          and the original columns are kept next to the clean ones. Every rule writes a line to a cleaning log, so anyone can see what changed and how much:
+        </p>
+        <div class="table-wrap" id="table-cleaning-log"></div>
+        <p>
+          The result: <strong>182 facility types become 11 groups</strong> (plus Other and Unknown), the <strong>13,601 names left after trimming spaces become 12,449 businesses</strong>,
+          and the violation text becomes a second table with <strong>161,338 rows</strong>, one per violation, ready to count.
+          The last rule did nothing: none of the 198 visits without coordinates had another visit at the same address to borrow them from. The log says so too.
+        </p>
+
+        <h3>Two of the rules</h3>
+        <p>Matching names: remove what varies (punctuation, store numbers, "Inc", "Restaurant") and keep what identifies the business.</p>
+<pre><code>k = (up.str.replace(r"[’'`]", "", regex=True)                  # MCDONALD'S -> MCDONALDS
+       .str.replace(r"\(.*?\)", " ", regex=True)                 # (T3-H9)
+       .str.replace(r"#\s*\w+|\bNO\.?\s*\d+\b", " ", regex=True)  # # 14173, NO. 5
+       .str.replace(r"[^A-Z0-9&amp; ]", " ", regex=True)
+       .str.replace(r"\b(INC|LLC|CORP|CO|LTD|THE|RESTAURANT|REST)\b", " ", regex=True)
+       .str.replace(r"\b\d{3,}[A-Z]?\b", " ", regex=True)         # store numbers; keeps the 7 of 7-ELEVEN
+       .str.replace(r"\s+", " ", regex=True).str.strip())</code></pre>
+        <p>Splitting violations: one regular expression finds each numbered violation, its description and the inspector's comment.</p>
+<pre><code>VIOL = re.compile(r"(?:^|\|\s*)(\d{1,2})\.\s+(.*?)(?:\s+-\s+Comments:\s*(.*?))?"
+                  r"(?=\s*\|\s*\d{1,2}\.\s|$)", re.S)
+# "55. PHYSICAL FACILITIES ... - Comments: ... | 38. INSECTS, RODENTS ... - Comments: ..."
+#   -> (55, "PHYSICAL FACILITIES ...", "..."), (38, "INSECTS, RODENTS ...", "...")</code></pre>
+        <p>
+          <strong>Checks that stop the pipeline</strong> if something is off: no rows lost, inspection IDs unique, every violation linked to an inspection,
+          and the number of violations parsed equal to the number of separators in the text. A <a href="../analysis/08-python-showcase/test_clean.py">test file</a>
+          feeds the rules five deliberately messy rows and checks 21 results, from "CCHICAGO" to adult day care not being counted as a children's daycare.
+        </p>
+
+        <h3>What the clean data shows</h3>
+        <p>
+          With visits that weren't inspections set aside, <strong>21.4% of the 45,075 inspections failed</strong>. The clean groups make one comparison possible that
+          182 raw spellings wouldn't:
+        </p>
+        <div class="chart-card">
+          <h3>Bars and schools fail most often; caterers least</h3>
+          <p class="chart-sub">Share of completed inspections that failed, by type of business, January 2024 to December 2026 (groups with 200+ inspections)</p>
+          <div id="chart-groups"></div>
+        </div>
+
+        <h2>Part 2: Automating the monthly report</h2>
+        <p>
+          A health department team would want the same numbers every month. <a href="../analysis/08-python-showcase/report.py">report.py</a> does the whole job with one command,
+          <code>python report.py</code>, reusing the cleaning rules from Part 1:
+        </p>
+        <ol class="steps">
+          <li><strong>Download</strong> the month, the 12 before it and everything since, straight from the city's API (paged, 50,000 rows at a time).</li>
+          <li><strong>Clean</strong> it with <code>clean_frame()</code>, the same function and checks as Part 1.</li>
+          <li><strong>Check</strong> the month before writing anything: enough visits, completed inspections, facility types filled in. A failed check stops the run with a clear message instead of publishing a wrong report.</li>
+          <li><strong>Analyze</strong>: fail rate against the month before and a year earlier, the trend, results by type and reason, the most common violations, and a <strong>follow-up list</strong> of places that failed and haven't passed since.</li>
+          <li><strong>Publish</strong> a self-contained HTML page and an Excel file with one formatted sheet per table, filters and frozen headers, including the full follow-up list and the cleaning log.</li>
+        </ol>
+        <figure class="figure">
+          <a href="../analysis/08-python-showcase/reports/2026-11.html"><img src="../assets/img/projects/python/report-top.png" alt="Top of the automatically generated November 2026 report: 21.0% of 784 inspections failed, a warning that volume is 34% below the 12-month average, four KPI tiles, the 13-month fail-rate trend and fail rate by type of business." loading="lazy" width="1500" height="1755"></a>
+          <figcaption>
+            The November 2026 report, generated on December 12. Open the <a href="../analysis/08-python-showcase/reports/2026-11.html">full HTML report</a>
+            or download the <a href="../analysis/08-python-showcase/reports/2026-11.xlsx" download>Excel version</a>.
+          </figcaption>
+        </figure>
+        <p>
+          The report also reads its own numbers. November had 784 inspections, 34% below the 12-month average, so it added a <strong>"Check before sharing"</strong> note:
+          some inspections are probably not published yet, and the rates could still move. A script that only formats numbers would have published it without a word.
+        </p>
+
+        <h3>Running it every month</h3>
+        <p>Two ready-made ways to schedule it, both in the <code>schedule</code> folder:</p>
+        <ul>
+          <li><strong>Windows Task Scheduler</strong>: <a href="../analysis/08-python-showcase/schedule/run_monthly_report.ps1">run_monthly_report.ps1</a> runs the report on the 3rd of each month and adds a line to a run log, OK or FAILED:
+<pre><code>2026-12-12 22:07  OK  2026-11: 784 inspections, 21.0% failed, 29 awaiting a pass -> reports/2026-11.html, reports/2026-11.xlsx</code></pre></li>
+          <li><strong>GitHub Actions</strong>: <a href="../analysis/08-python-showcase/schedule/monthly-report.yml">monthly-report.yml</a> runs the tests, builds the report in the cloud and commits it to the repository, with no computer left on.</li>
+        </ul>
+
+        <h2>What this shows</h2>
+        <ul>
+          <li><strong>Cleaning that can be trusted:</strong> small rules, a log of every change, checks that stop on errors, and tests on the tricky cases.</li>
+          <li><strong>Turning text into data:</strong> regular expressions split free text into a table, and fuzzy matching fixes typos.</li>
+          <li><strong>Automation that thinks:</strong> the report checks its own input, warns when a month looks incomplete, and produces what each reader needs: a page to read and an Excel file to work from.</li>
+        </ul>
+        <p>
+          Files in <code>analysis/08-python-showcase</code>: <a href="../analysis/08-python-showcase/clean.py">clean.py</a>, <a href="../analysis/08-python-showcase/report.py">report.py</a>,
+          <a href="../analysis/08-python-showcase/test_clean.py">test_clean.py</a>, <a href="../analysis/08-python-showcase/get_data.py">get_data.py</a> and the
+          <code>schedule</code> folder. Data: <a href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">City of Chicago, Food Inspections</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="powerbi-executive-dashboard.html" class="btn btn--ghost">Power BI showcase</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/chart-kit.js"></script>
+  <script src="../assets/data/pyclean.js"></script>
+  <script src="../js/pyclean.js"></script>
+</body>
+</html>

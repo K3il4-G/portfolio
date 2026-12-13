@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel: Product Range Review | Keila Payares</title>
+  <meta name="description" content="An Excel product range review that updates itself: Power Query cleans the monthly sales exports, XLOOKUP and SUMIFS classify 3,810 products, with a pivot table, a product card and a what-if scenario.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#tools" class="back-link">Tool showcase</a>
+        <p class="eyebrow">Tool showcase · Excel</p>
+        <h1>A product range review that updates itself</h1>
+        <p class="page-hero__summary">
+          Which products carry the business, and which ones could go? This workbook reads an online shop's raw monthly sales exports,
+          cleans them with Power Query and ranks all 3,810 products by net revenue. Next month, someone drops one file in a folder,
+          clicks Refresh All, and every table, formula and chart updates.
+        </p>
+        <ul class="tools"><li>Excel</li><li>Power Query</li><li>XLOOKUP</li><li>Dynamic arrays</li><li>Pivot tables</li><li>What-if analysis</li></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content">
+
+        <figure class="figure">
+          <a href="../assets/img/projects/excel/dashboard.png"><img src="../assets/img/projects/excel/dashboard.png" alt="Excel dashboard, data through November 2011: net revenue £9,330,919, 3,810 products sold, 828 A products (22% of the range) bringing 80.0% of revenue, 2,018 C products (53% of the range) bringing 5.0%. A stacked column chart of net revenue by month and class with a class slicer, and a curve showing that 828 products make 80% of revenue." loading="lazy" width="1375" height="551"></a>
+          <figcaption>
+            The dashboard after the November refresh. Click to see it full size, or
+            <a href="../analysis/10-excel-showcase/excel/product-range-review.xlsx" download>download the workbook</a>.
+          </figcaption>
+        </figure>
+
+        <h2>The data</h2>
+        <p>
+          The same UK online gift shop as the <a href="powerbi-executive-dashboard.html">Power BI dashboard</a> (UCI Online Retail II), this time as a business would
+          receive it: <strong>one raw CSV export per month</strong>, December 2010 to November 2011, 538,907 lines.
+          The files aren't cleaned in advance. They contain duplicate lines, cancellations, postage and fee lines, zero prices,
+          and product codes in mixed case (85123A and 85123a).
+        </p>
+
+        <h2>Power Query: load and clean, every month</h2>
+        <p>
+          One query reads <strong>every export file in a folder</strong>, combines them and cleans them in six named steps.
+          The folder path and the list of codes that aren't products live on a <strong>Settings</strong> sheet, so a user can change them without opening Power Query.
+        </p>
+        <figure class="figure">
+          <a href="../assets/img/projects/excel/power-query.png"><img src="../assets/img/projects/excel/power-query.png" alt="Power Query editor with the qClean query open: the cleaned sales lines and the applied steps Folder, Files, Exports, Parsed, Combined, Typed, NoDuplicates, Exclude, Products, UpperCodes, WithType, Valid, WithMonth and WithValue." loading="lazy" width="1540" height="784"></a>
+          <figcaption>The <code>qClean</code> query. Each applied step is one cleaning rule, named so the next person can follow it.</figcaption>
+        </figure>
+<pre><code>// Codes that aren't products come from a table on the Settings sheet
+Exclude  = List.Buffer(Excel.CurrentWorkbook(){[Name = "tblExclude"]}[Content][code]),
+Products = Table.SelectRows(NoDuplicates, each
+               not List.Contains(Exclude, [StockCode]) and not Text.StartsWith([Invoice], "A")),
+// Cancellations are returns; they stay negative, so a plain sum is net of returns
+WithType = Table.AddColumn(UpperCodes, "type", each
+               if Text.StartsWith([Invoice], "C") then "Return" else "Sale", type text),</code></pre>
+        <p>
+          Two more queries build on it: <code>tblMonthly</code> (net revenue by month, product and type) and <code>tblProducts</code>
+          (one row per product, sorted by net revenue). The data types are read with a fixed "en-US" culture, so the workbook gives the same numbers
+          on a computer set to Spanish, where a decimal point would otherwise be misread.
+        </p>
+
+        <h2>Formulas: ABC classes with XLOOKUP</h2>
+        <p>
+          Formula columns next to the query tables add each product's share, running total and class, and Excel keeps them on every refresh.
+          The class uses XLOOKUP's "exact match or next larger" mode against a small table of limits on the Settings sheet.
+          Change 80% to 70%, and every class updates.
+        </p>
+<pre><code>cum_share = SUM(INDEX([net_value],1):[@net_value]) / SUM([net_value])
+class     = XLOOKUP([@cum_share], tblClassBands[up_to], tblClassBands[class], "C", 1)
+-- A: up to 80% of revenue · B: up to 95% · C: the rest</code></pre>
+        <p>
+          A <strong>pivot table</strong> on <code>tblMonthly</code> breaks net revenue down by month and class, with slicers for class and sale/return.
+          Its chart is the one on the dashboard.
+        </p>
+
+        <h3>Product card</h3>
+        <p>
+          Type a stock code and the card fills in: XLOOKUP for the product's details, and two <strong>dynamic array</strong> formulas for its monthly history.
+          They spill one row per month, so the November file added a row on its own.
+        </p>
+<pre><code>A15 = SORT(UNIQUE(tblMonthly[month]))
+B15 = SUMIFS(tblMonthly[net_value], tblMonthly[stock_code], $B$3, tblMonthly[month], A15#)
+Best month = XLOOKUP(MAX(B15#), B15#, A15#)</code></pre>
+        <figure class="figure">
+          <a href="../assets/img/projects/excel/product-card.png"><img src="../assets/img/projects/excel/product-card.png" alt="Product card for stock code 85123A, White Hanging Heart T-Light Holder: rank 2, class A, net revenue £97,408, 34,517 units, return rate 6.4%, 1.04% of total revenue, best month January 2011, with monthly net revenue from December 2010 to November 2011 as a table and a line chart." loading="lazy" width="1414" height="527"></a>
+          <figcaption>The product card for the shop's second-best seller.</figcaption>
+        </figure>
+
+        <h3>Scenario: trim the long tail</h3>
+        <p>
+          One input cell: <em>keep only products that earn at least £X a year</em>. Four formulas (COUNTIFS, SUMIFS) show what would go.
+          A <strong>What-If Analysis Data Table</strong> then runs the same formulas for seven minimums at once, without copying anything.
+        </p>
+        <figure class="figure">
+          <a href="../assets/img/projects/excel/scenario.png"><img src="../assets/img/projects/excel/scenario.png" alt="Scenario sheet: with a £250 minimum, 1,255 products (32.9% of the range) fall below the line and bring £95,853, 1.0% of revenue. A data table and a line chart for minimums from £0 to £2,000: at £1,000, 58.9% of the range and 7.1% of revenue; at £2,000, 73.7% and 15.8%." loading="lazy" width="1414" height="450"></a>
+          <figcaption>Dropping products costs very little revenue until the minimum passes about £500 a year.</figcaption>
+        </figure>
+
+        <h2>The refresh test</h2>
+        <p>
+          The workbook was built with 11 months of files. The November file was then saved in the folder and <strong>Refresh All</strong> was clicked once. Nothing else was touched:
+        </p>
+        <div class="table-wrap">
+          <table class="data-table data-table--wrap">
+            <thead><tr><th></th><th class="num">Dec – Oct</th><th class="num">After adding Nov</th></tr></thead>
+            <tbody>
+              <tr><td>Rows in tblMonthly</td><td class="num">32,781</td><td class="num">36,257</td></tr>
+              <tr><td>Net revenue</td><td class="num">£7,903,794</td><td class="num">£9,330,919</td></tr>
+              <tr><td>Products sold</td><td class="num">3,764</td><td class="num">3,810</td></tr>
+              <tr><td>A products</td><td class="num">822</td><td class="num">828</td></tr>
+              <tr><td>C products</td><td class="num">1,973</td><td class="num">2,018</td></tr>
+              <tr><td>Rank of 85123A</td><td class="num">3</td><td class="num">2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The 12-month total, £9,330,919, is the same as in the Power BI dashboard, which was built separately from the same raw data.
+          Every number was also checked against a Python calculation before and after the refresh.
+          <a href="../assets/img/projects/excel/dashboard-oct.png">See the dashboard before the refresh.</a>
+        </p>
+
+        <h2>What the review says</h2>
+        <ul class="fix-list">
+          <li><strong>Sales are concentrated.</strong> 828 products, 22% of the range, make 80% of net revenue.</li>
+          <li><strong>The long tail is long.</strong> 2,018 products, more than half the range, bring 5% of revenue.</li>
+          <li><strong>A third of the range brings 1%.</strong> The 1,255 products under £250 a year make 1.0% of revenue. They are the first to review: stock, storage and catalog space cost money for each item, whatever it sells.</li>
+          <li><strong>Cutting further gets expensive.</strong> At £1,000 a year the cut would be 59% of the range but 7% of revenue. Whether that's worth it depends on cost per product, which this data doesn't include. The scenario sheet is ready for that discussion.</li>
+        </ul>
+
+        <h2>What this shows</h2>
+        <ul>
+          <li><strong>Power Query for repeatable cleaning:</strong> a folder of raw files in, clean tables out, with each rule as a named step.</li>
+          <li><strong>Modern formulas:</strong> XLOOKUP with approximate match, SUMIFS and COUNTIFS on structured references, and dynamic arrays that grow with the data.</li>
+          <li><strong>A model, not a one-off:</strong> inputs and limits on a Settings sheet, a what-if table for decisions, and a monthly update that takes one click.</li>
+        </ul>
+        <p>
+          Files in <code>analysis/10-excel-showcase</code>: <a href="../analysis/10-excel-showcase/excel/product-range-review.xlsx" download>product-range-review.xlsx</a>,
+          the Power Query code (<a href="../analysis/10-excel-showcase/excel/queries/qClean.pq">qClean</a>, <a href="../analysis/10-excel-showcase/excel/queries/tblMonthly.pq">tblMonthly</a>,
+          <a href="../analysis/10-excel-showcase/excel/queries/tblProducts.pq">tblProducts</a>), the <a href="../analysis/10-excel-showcase/excel/README.md">build guide</a>
+          and <a href="../analysis/10-excel-showcase/make_exports.py">make_exports.py</a>, which recreates the monthly export files. To refresh the workbook on another computer,
+          run it and set the folder on the Settings sheet. Data: <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">UCI Machine Learning Repository, Online Retail II</a> (Daqing Chen, CC BY 4.0).
+        </p>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="sql-business-questions.html" class="btn btn--ghost">SQL showcase</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

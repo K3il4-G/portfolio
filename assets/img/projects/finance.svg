@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#dde7f1"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g font-family="Inter, Segoe UI, sans-serif">
+    <!-- KPI cards -->
+    <rect x="50" y="40" width="210" height="90" rx="12" fill="#fff"/>
+    <text x="70" y="72" font-size="14" fill="#5b6b7a" font-weight="600">Revenue</text>
+    <text x="70" y="110" font-size="30" fill="#1b3a5c" font-weight="800">$4.2M</text>
+    <rect x="295" y="40" width="210" height="90" rx="12" fill="#fff"/>
+    <text x="315" y="72" font-size="14" fill="#5b6b7a" font-weight="600">Gross margin</text>
+    <text x="315" y="110" font-size="30" fill="#2f7f86" font-weight="800">38%</text>
+    <rect x="540" y="40" width="210" height="90" rx="12" fill="#fff"/>
+    <text x="560" y="72" font-size="14" fill="#5b6b7a" font-weight="600">vs. budget</text>
+    <text x="560" y="110" font-size="30" fill="#2e8b57" font-weight="800">+6.1%</text>
+  </g>
+  <!-- bars: actual vs budget -->
+  <line x1="50" y1="450" x2="750" y2="450" stroke="#1b3a5c" stroke-opacity=".2" stroke-width="2"/>
+  <g fill="#1b3a5c">
+    <rect x="80"  y="300" width="40" height="150" rx="4"/>
+    <rect x="190" y="270" width="40" height="180" rx="4"/>
+    <rect x="300" y="285" width="40" height="165" rx="4"/>
+    <rect x="410" y="240" width="40" height="210" rx="4"/>
+    <rect x="520" y="220" width="40" height="230" rx="4"/>
+    <rect x="630" y="195" width="40" height="255" rx="4"/>
+  </g>
+  <g fill="#2f7f86" opacity=".45">
+    <rect x="124" y="290" width="40" height="160" rx="4"/>
+    <rect x="234" y="280" width="40" height="170" rx="4"/>
+    <rect x="344" y="265" width="40" height="185" rx="4"/>
+    <rect x="454" y="250" width="40" height="200" rx="4"/>
+    <rect x="564" y="235" width="40" height="215" rx="4"/>
+    <rect x="674" y="220" width="40" height="230" rx="4"/>
+  </g>
+  <!-- margin line -->
+  <polyline points="122,250 232,232 342,240 452,205 562,190 672,168" fill="none" stroke="#e0a526" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#e0a526"><circle cx="122" cy="250" r="7"/><circle cx="232" cy="232" r="7"/><circle cx="342" cy="240" r="7"/><circle cx="452" cy="205" r="7"/><circle cx="562" cy="190" r="7"/><circle cx="672" cy="168" r="7"/></g>
+</svg>

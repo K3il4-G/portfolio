@@ -1,0 +1,65 @@
+table budget_vs_actual
+	lineageTag: 89d064a3-70d0-45ad-b475-186dd71800fc
+
+	column pl_line
+		dataType: string
+		lineageTag: c1938ab7-4c52-4707-83f1-1a79c4f0a251
+		summarizeBy: none
+		sourceColumn: pl_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_group
+		dataType: string
+		lineageTag: 9fc04ce2-0214-4f42-ac67-bec47d59b1fa
+		summarizeBy: none
+		sourceColumn: line_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column account
+		dataType: string
+		lineageTag: 6c651304-5667-461a-8a45-e744812b8bd3
+		summarizeBy: none
+		sourceColumn: account
+
+		annotation SummarizationSetBy = Automatic
+
+	column sign
+		dataType: string
+		lineageTag: 4c287125-197c-4e3f-b082-f8fd11e5bd4b
+		summarizeBy: none
+		sourceColumn: sign
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: e12c9e04-c5ee-410b-8598-d5e2d35b352a
+		summarizeBy: sum
+		sourceColumn: actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: c70da637-7b18-4b1c-87fb-155aebb95fc7
+		summarizeBy: sum
+		sourceColumn: budget
+
+		annotation SummarizationSetBy = Automatic
+
+	partition budget_vs_actual = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "budget_vs_actual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"pl_line", type text}, {"line_group", type text}, {"account", type text}, {"sign", type text}, {"actual", Currency.Type}, {"budget", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,10 @@
+agency,agency_name,sort_order
+NYPD,Police,1
+HPD,Housing,2
+DOT,Transportation,3
+DSNY,Sanitation,4
+DEP,Environmental Protection,5
+DPR,Parks,6
+DOB,Buildings,7
+DOHMH,Health,8
+Other,Other agencies,9

@@ -1,0 +1,44 @@
+country,region,region_order
+Australia,Rest of world,3
+Austria,Europe,2
+Bahrain,Rest of world,3
+Belgium,Europe,2
+Bermuda,Rest of world,3
+Brazil,Rest of world,3
+Canada,Rest of world,3
+Channel Islands,Europe,2
+Cyprus,Europe,2
+Czech Republic,Europe,2
+Denmark,Europe,2
+Europe (unspecified),Europe,2
+Finland,Europe,2
+France,Europe,2
+Germany,Europe,2
+Greece,Europe,2
+Hong Kong,Rest of world,3
+Iceland,Europe,2
+Ireland,Europe,2
+Israel,Rest of world,3
+Italy,Europe,2
+Japan,Rest of world,3
+Lebanon,Rest of world,3
+Lithuania,Europe,2
+Malta,Europe,2
+Netherlands,Europe,2
+Nigeria,Rest of world,3
+Norway,Europe,2
+Poland,Europe,2
+Portugal,Europe,2
+Saudi Arabia,Rest of world,3
+Singapore,Rest of world,3
+South Africa,Rest of world,3
+South Korea,Rest of world,3
+Spain,Europe,2
+Sweden,Europe,2
+Switzerland,Europe,2
+Thailand,Rest of world,3
+United Arab Emirates,Rest of world,3
+United Kingdom,United Kingdom,1
+United States,Rest of world,3
+Unknown,Unknown,4
+West Indies,Rest of world,3

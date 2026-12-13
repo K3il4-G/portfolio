@@ -1,0 +1,273 @@
+month,device,channel,visits,viewed_product,added_to_cart,checkout,purchased,revenue
+2016-08,desktop,Affiliates,1570,301,125,9,1,59.75
+2016-08,desktop,Direct,13519,3883,1613,649,325,62662.11
+2016-08,desktop,Display,269,68,25,11,4,599.05
+2016-08,desktop,Organic Search,13238,3299,1087,292,147,28871.77
+2016-08,desktop,Paid Search,586,208,70,25,18,2793.57
+2016-08,desktop,Referral,1683,244,79,11,4,230.54
+2016-08,desktop,Social,22221,316,90,10,2,110.44
+2016-08,mobile,Affiliates,67,14,6,0,0,0.0
+2016-08,mobile,Direct,4816,784,252,62,33,1417.33
+2016-08,mobile,Display,39,6,2,1,0,0.0
+2016-08,mobile,Organic Search,5064,1002,267,39,16,743.25
+2016-08,mobile,Paid Search,413,124,29,7,5,208.11
+2016-08,mobile,Referral,302,67,18,2,0,0.0
+2016-08,mobile,Social,1344,94,24,0,0,0.0
+2016-08,tablet,Affiliates,14,2,1,0,0,0.0
+2016-08,tablet,Direct,635,120,61,30,14,2164.46
+2016-08,tablet,Display,11,0,0,0,0,0.0
+2016-08,tablet,Organic Search,822,180,47,9,7,958.43
+2016-08,tablet,Paid Search,96,19,3,0,0,0.0
+2016-08,tablet,Referral,59,6,0,0,0,0.0
+2016-08,tablet,Social,262,15,6,1,0,0.0
+2016-09,desktop,Affiliates,1078,174,63,3,0,0.0
+2016-09,desktop,Direct,11732,2968,1176,458,237,55188.7
+2016-09,desktop,Display,258,67,23,9,6,2305.72
+2016-09,desktop,Organic Search,14024,3330,1007,201,114,10505.31
+2016-09,desktop,Paid Search,765,274,82,29,22,2660.19
+2016-09,desktop,Referral,1689,222,70,11,7,510.48
+2016-09,desktop,Social,21425,296,82,8,3,264.37
+2016-09,mobile,Affiliates,35,7,2,0,0,0.0
+2016-09,mobile,Direct,4435,674,211,66,28,1179.33
+2016-09,mobile,Display,52,9,5,0,0,0.0
+2016-09,mobile,Organic Search,5273,1081,274,43,20,754.3
+2016-09,mobile,Paid Search,413,115,37,7,3,177.75
+2016-09,mobile,Referral,337,51,18,3,1,49.79
+2016-09,mobile,Social,1409,81,23,1,0,0.0
+2016-09,tablet,Affiliates,12,1,1,0,0,0.0
+2016-09,tablet,Direct,637,111,37,12,4,131.92
+2016-09,tablet,Display,7,1,0,0,0,0.0
+2016-09,tablet,Organic Search,926,225,59,6,5,275.32
+2016-09,tablet,Paid Search,79,22,7,2,1,111.55
+2016-09,tablet,Referral,49,4,1,0,0,0.0
+2016-09,tablet,Social,266,15,0,0,0,0.0
+2016-10,desktop,Affiliates,875,121,43,8,0,0.0
+2016-10,desktop,Direct,11818,2357,1031,490,250,58665.71
+2016-10,desktop,Display,296,72,24,9,5,483.04
+2016-10,desktop,Organic Search,18876,3183,1034,359,135,13939.83
+2016-10,desktop,Paid Search,882,229,79,33,21,1692.22
+2016-10,desktop,Referral,1764,170,71,25,7,782.9
+2016-10,desktop,Social,38488,243,87,11,2,71.91
+2016-10,mobile,Affiliates,71,9,1,0,0,0.0
+2016-10,mobile,Direct,5013,614,188,76,36,5376.0
+2016-10,mobile,Display,88,17,4,0,0,0.0
+2016-10,mobile,Organic Search,7464,1100,309,107,29,966.47
+2016-10,mobile,Paid Search,540,95,30,12,5,190.91
+2016-10,mobile,Referral,365,46,14,4,0,0.0
+2016-10,mobile,Social,1507,71,23,1,0,0.0
+2016-10,tablet,Affiliates,7,0,0,0,0,0.0
+2016-10,tablet,Direct,664,64,20,7,4,179.94
+2016-10,tablet,Display,9,1,0,0,0,0.0
+2016-10,tablet,Organic Search,1295,165,52,16,7,455.57
+2016-10,tablet,Paid Search,127,17,5,2,1,80.49
+2016-10,tablet,Referral,40,7,1,0,0,0.0
+2016-10,tablet,Social,252,5,1,0,0,0.0
+2016-11,desktop,Affiliates,947,82,30,9,0,0.0
+2016-11,desktop,Direct,14707,2369,1071,507,259,57998.78
+2016-11,desktop,Display,356,89,22,9,7,624.82
+2016-11,desktop,Organic Search,17214,2833,941,329,123,7320.02
+2016-11,desktop,Paid Search,1080,250,88,33,22,2408.11
+2016-11,desktop,Referral,1975,192,68,17,5,2549.44
+2016-11,desktop,Social,52696,209,57,17,3,327.95
+2016-11,mobile,Affiliates,81,8,2,0,0,0.0
+2016-11,mobile,Direct,5788,742,313,83,39,4842.48
+2016-11,mobile,Display,106,29,5,2,1,24.99
+2016-11,mobile,Organic Search,7303,1080,307,85,22,1006.75
+2016-11,mobile,Paid Search,743,122,44,14,7,205.44
+2016-11,mobile,Referral,374,44,13,6,1,75.99
+2016-11,mobile,Social,1465,65,16,0,0,0.0
+2016-11,tablet,Affiliates,15,0,0,0,0,0.0
+2016-11,tablet,Direct,710,93,41,12,9,464.59
+2016-11,tablet,Display,8,1,0,0,0,0.0
+2016-11,tablet,Organic Search,1369,213,74,17,9,348.26
+2016-11,tablet,Paid Search,170,14,4,1,1,25.98
+2016-11,tablet,Referral,45,4,1,1,0,0.0
+2016-11,tablet,Social,247,9,2,1,1,25.99
+2016-12,desktop,Affiliates,656,77,31,8,0,0.0
+2016-12,desktop,Direct,13749,2422,1159,587,324,53457.86
+2016-12,desktop,Display,408,84,28,11,8,1183.6
+2016-12,desktop,Organic Search,15967,2833,1051,370,166,11017.5
+2016-12,desktop,Paid Search,1486,321,137,61,44,4286.13
+2016-12,desktop,Referral,1583,155,56,26,14,811.3
+2016-12,desktop,Social,13644,200,54,14,5,283.87
+2016-12,mobile,Affiliates,88,9,1,1,0,0.0
+2016-12,mobile,Direct,8091,914,400,186,61,4562.74
+2016-12,mobile,Display,147,40,13,1,0,0.0
+2016-12,mobile,Organic Search,8057,1275,397,127,35,1780.36
+2016-12,mobile,Paid Search,1220,192,69,22,8,539.32
+2016-12,mobile,Referral,361,41,12,4,1,19.99
+2016-12,mobile,Social,1557,117,22,0,0,0.0
+2016-12,tablet,Affiliates,3,0,0,0,0,0.0
+2016-12,tablet,Direct,1078,135,59,22,14,765.13
+2016-12,tablet,Display,11,1,0,0,0,0.0
+2016-12,tablet,Organic Search,1412,205,74,27,13,892.63
+2016-12,tablet,Paid Search,271,35,19,7,4,276.94
+2016-12,tablet,Referral,42,5,1,1,0,0.0
+2016-12,tablet,Social,268,17,2,0,0,0.0
+2017-01,desktop,Affiliates,893,89,37,5,0,0.0
+2017-01,desktop,Direct,11773,2125,957,432,185,42284.38
+2017-01,desktop,Display,263,73,27,16,8,1266.98
+2017-01,desktop,Organic Search,14670,2514,853,284,81,6952.79
+2017-01,desktop,Paid Search,914,213,80,30,18,2208.51
+2017-01,desktop,Referral,1445,128,46,9,3,122.95
+2017-01,desktop,Social,7883,245,75,17,3,109.95
+2017-01,mobile,Affiliates,94,10,2,0,0,0.0
+2017-01,mobile,Direct,7543,815,289,124,24,5283.07
+2017-01,mobile,Display,123,33,9,3,2,235.39
+2017-01,mobile,Organic Search,7590,1205,337,106,41,1703.25
+2017-01,mobile,Paid Search,993,141,47,13,6,238.39
+2017-01,mobile,Referral,315,45,11,4,0,0.0
+2017-01,mobile,Social,1600,94,16,1,1,103.93
+2017-01,tablet,Affiliates,10,1,0,0,0,0.0
+2017-01,tablet,Direct,958,115,40,16,5,179.43
+2017-01,tablet,Display,17,1,1,0,0,0.0
+2017-01,tablet,Organic Search,1256,182,48,14,3,317.8
+2017-01,tablet,Paid Search,171,21,7,2,1,23.99
+2017-01,tablet,Referral,38,4,0,0,0,0.0
+2017-01,tablet,Social,287,19,1,0,0,0.0
+2017-02,desktop,Affiliates,887,88,47,8,0,0.0
+2017-02,desktop,Direct,10971,2118,1065,439,239,62990.0
+2017-02,desktop,Display,213,51,12,7,5,1267.69
+2017-02,desktop,Organic Search,15876,2504,837,280,84,6710.75
+2017-02,desktop,Paid Search,850,140,49,21,14,2019.94
+2017-02,desktop,Referral,1932,170,64,20,6,273.07
+2017-02,desktop,Social,7814,280,105,33,8,321.99
+2017-02,mobile,Affiliates,86,5,1,0,0,0.0
+2017-02,mobile,Direct,5756,628,250,88,36,3083.58
+2017-02,mobile,Display,86,7,0,0,0,0.0
+2017-02,mobile,Organic Search,7737,1074,330,95,23,1052.73
+2017-02,mobile,Paid Search,657,63,21,4,3,136.44
+2017-02,mobile,Referral,312,34,7,0,0,0.0
+2017-02,mobile,Social,1799,151,47,6,1,12.98
+2017-02,tablet,Affiliates,13,1,0,0,0,0.0
+2017-02,tablet,Direct,670,57,11,4,2,74.95
+2017-02,tablet,Display,8,1,1,1,0,0.0
+2017-02,tablet,Organic Search,1249,154,36,13,4,158.92
+2017-02,tablet,Paid Search,126,13,4,0,0,0.0
+2017-02,tablet,Referral,45,8,2,2,1,106.99
+2017-02,tablet,Social,288,13,5,0,0,0.0
+2017-03,desktop,Affiliates,1062,92,38,6,0,0.0
+2017-03,desktop,Direct,12171,2232,1110,505,272,81392.97
+2017-03,desktop,Display,159,44,15,5,3,269.74
+2017-03,desktop,Organic Search,18823,2737,963,337,136,11201.77
+2017-03,desktop,Paid Search,453,126,51,22,12,2093.45
+2017-03,desktop,Referral,2091,131,43,9,2,1489.48
+2017-03,desktop,Social,9180,281,100,23,1,25.99
+2017-03,mobile,Affiliates,113,15,5,1,1,9.97
+2017-03,mobile,Direct,6345,671,243,81,38,2300.97
+2017-03,mobile,Display,82,15,1,0,0,0.0
+2017-03,mobile,Organic Search,8454,1101,350,84,20,1169.04
+2017-03,mobile,Paid Search,349,87,21,10,2,86.07
+2017-03,mobile,Referral,358,49,18,3,1,257.0
+2017-03,mobile,Social,2573,153,37,3,0,0.0
+2017-03,tablet,Affiliates,17,0,0,0,0,0.0
+2017-03,tablet,Direct,825,70,30,8,2,119.96
+2017-03,tablet,Display,3,0,0,0,0,0.0
+2017-03,tablet,Organic Search,1253,150,50,9,3,66.96
+2017-03,tablet,Paid Search,54,10,4,2,0,0.0
+2017-03,tablet,Referral,54,7,2,0,0,0.0
+2017-03,tablet,Social,380,12,3,0,0,0.0
+2017-04,desktop,Affiliates,951,75,42,6,0,0.0
+2017-04,desktop,Direct,11934,2301,1124,504,258,134235.91
+2017-04,desktop,Display,65,21,6,3,1,28.99
+2017-04,desktop,Organic Search,16732,2700,973,331,119,8571.19
+2017-04,desktop,Paid Search,483,162,62,24,13,1894.75
+2017-04,desktop,Referral,2253,165,51,20,7,539.94
+2017-04,desktop,Social,7399,261,109,32,5,192.48
+2017-04,mobile,Affiliates,118,7,5,1,0,0.0
+2017-04,mobile,Direct,7492,892,338,120,33,1170.18
+2017-04,mobile,Display,26,4,4,0,0,0.0
+2017-04,mobile,Organic Search,8343,1189,385,114,31,1152.15
+2017-04,mobile,Paid Search,368,96,35,8,5,432.05
+2017-04,mobile,Referral,364,52,12,0,0,0.0
+2017-04,mobile,Social,2862,142,53,4,0,0.0
+2017-04,tablet,Affiliates,20,2,0,0,0,0.0
+2017-04,tablet,Direct,789,109,49,17,9,276.98
+2017-04,tablet,Display,5,2,0,0,0,0.0
+2017-04,tablet,Organic Search,1240,167,62,17,6,273.78
+2017-04,tablet,Paid Search,50,8,4,0,0,0.0
+2017-04,tablet,Referral,63,8,3,0,0,0.0
+2017-04,tablet,Social,369,15,10,0,0,0.0
+2017-05,desktop,Affiliates,939,95,35,9,0,0.0
+2017-05,desktop,Direct,14082,2899,1437,698,395,48958.52
+2017-05,desktop,Display,140,42,13,4,3,2864.4
+2017-05,desktop,Organic Search,17437,2547,921,341,123,10625.69
+2017-05,desktop,Paid Search,824,227,74,27,14,1222.16
+2017-05,desktop,Referral,2291,166,47,13,6,321.08
+2017-05,desktop,Social,1843,166,81,30,17,911.47
+2017-05,mobile,Affiliates,117,9,3,0,0,0.0
+2017-05,mobile,Direct,7855,983,390,170,41,2795.86
+2017-05,mobile,Display,106,18,5,1,0,0.0
+2017-05,mobile,Organic Search,8358,1201,397,116,23,728.38
+2017-05,mobile,Paid Search,578,141,37,12,8,394.84
+2017-05,mobile,Referral,273,27,12,3,1,38.28
+2017-05,mobile,Social,1231,109,46,7,0,0.0
+2017-05,tablet,Affiliates,25,1,0,0,0,0.0
+2017-05,tablet,Direct,887,114,55,27,7,271.79
+2017-05,tablet,Display,13,3,1,0,0,0.0
+2017-05,tablet,Organic Search,1214,151,45,6,1,92.99
+2017-05,tablet,Paid Search,137,26,13,2,2,521.46
+2017-05,tablet,Referral,40,3,1,0,0,0.0
+2017-05,tablet,Social,115,9,7,2,0,0.0
+2017-06,desktop,Affiliates,966,64,33,5,0,0.0
+2017-06,desktop,Direct,10523,1917,910,410,219,53809.08
+2017-06,desktop,Display,123,38,10,0,0,0.0
+2017-06,desktop,Organic Search,18273,2350,804,295,110,10109.69
+2017-06,desktop,Paid Search,1190,252,108,50,33,2464.26
+2017-06,desktop,Referral,2141,114,43,15,5,2718.7
+2017-06,desktop,Social,1709,138,47,15,2,51.07
+2017-06,mobile,Affiliates,106,6,5,1,0,0.0
+2017-06,mobile,Direct,5966,710,263,86,35,2044.77
+2017-06,mobile,Display,82,17,7,4,1,161.96
+2017-06,mobile,Organic Search,10491,1295,369,95,22,724.29
+2017-06,mobile,Paid Search,1234,211,67,26,8,342.05
+2017-06,mobile,Referral,264,25,10,4,0,0.0
+2017-06,mobile,Social,777,100,34,4,0,0.0
+2017-06,tablet,Affiliates,16,0,0,0,0,0.0
+2017-06,tablet,Direct,730,103,40,15,7,392.61
+2017-06,tablet,Display,7,0,0,0,0,0.0
+2017-06,tablet,Organic Search,1426,165,58,13,5,190.14
+2017-06,tablet,Paid Search,297,27,10,4,2,543.97
+2017-06,tablet,Referral,41,7,3,2,1,64.85
+2017-06,tablet,Social,96,10,4,0,0,0.0
+2017-07,desktop,Affiliates,1207,113,43,9,1,242.85
+2017-07,desktop,Direct,11479,2202,1100,466,236,77680.25
+2017-07,desktop,Display,370,98,40,16,11,829.0
+2017-07,desktop,Organic Search,17929,2744,970,347,115,8658.34
+2017-07,desktop,Paid Search,788,204,93,35,24,1757.95
+2017-07,desktop,Referral,2166,159,66,18,3,141.5
+2017-07,desktop,Social,4920,375,93,22,1,8.49
+2017-07,mobile,Affiliates,218,22,7,5,1,14.0
+2017-07,mobile,Direct,7922,915,354,124,41,4921.83
+2017-07,mobile,Display,123,34,12,3,1,13.99
+2017-07,mobile,Organic Search,11695,1535,461,130,37,1240.8
+2017-07,mobile,Paid Search,741,141,55,19,9,449.74
+2017-07,mobile,Referral,264,33,17,3,0,0.0
+2017-07,mobile,Social,2113,269,99,12,0,0.0
+2017-07,tablet,Affiliates,29,6,2,0,0,0.0
+2017-07,tablet,Direct,969,115,45,15,7,243.07
+2017-07,tablet,Display,9,3,1,0,0,0.0
+2017-07,tablet,Organic Search,1662,198,59,14,3,242.19
+2017-07,tablet,Paid Search,146,22,11,2,1,19.9
+2017-07,tablet,Referral,21,2,2,0,0,0.0
+2017-07,tablet,Social,271,36,10,2,0,0.0
+2017-08,desktop,Affiliates,36,4,1,1,0,0.0
+2017-08,desktop,Direct,401,93,46,26,11,3203.32
+2017-08,desktop,Display,14,4,3,3,1,40.29
+2017-08,desktop,Organic Search,665,107,26,9,1,48.85
+2017-08,desktop,Paid Search,35,8,2,2,1,83.48
+2017-08,desktop,Referral,73,5,2,1,1,17.96
+2017-08,desktop,Social,163,12,0,0,0,0.0
+2017-08,mobile,Affiliates,7,1,1,0,0,0.0
+2017-08,mobile,Direct,243,28,10,4,1,5.99
+2017-08,mobile,Display,9,3,2,0,0,0.0
+2017-08,mobile,Organic Search,408,44,10,2,1,19.29
+2017-08,mobile,Paid Search,20,5,1,1,0,0.0
+2017-08,mobile,Referral,5,1,0,0,0,0.0
+2017-08,mobile,Social,32,6,0,0,0,0.0
+2017-08,tablet,Affiliates,1,0,0,0,0,0.0
+2017-08,tablet,Direct,35,4,2,1,0,0.0
+2017-08,tablet,Organic Search,46,5,1,0,0,0.0
+2017-08,tablet,Paid Search,1,0,0,0,0,0.0
+2017-08,tablet,Referral,1,0,0,0,0,0.0
+2017-08,tablet,Social,5,1,1,0,0,0.0

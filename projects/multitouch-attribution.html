@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Touch Attribution, Part 1 | Keila Payares</title>
+  <meta name="description" content="Comparing six marketing attribution models on a year of real Google Analytics data: which channels really drive sales, and what the default report gets wrong.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TITLE ============ -->
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">All projects</a>
+        <p class="eyebrow">Marketing analytics · Multi-touch attribution</p>
+        <h1>Part 1: Which marketing channels really drive sales?</h1>
+        <p class="page-hero__summary">
+          Most marketing reports give all the credit for a sale to the customer's last click.
+          Using a year of real data from Google's online store, I compared six ways of giving credit.
+          The default report undervalues the channels that bring new customers in, by almost a quarter in the case of Organic Search.
+        </p>
+        <ul class="tools"><li>SQL · BigQuery</li><li>Python</li><li>Markov chains</li></ul>
+        <ul class="parts-nav" aria-label="Project parts">
+          <li><span class="is-current">Part 1 · Comparing attribution models</span></li>
+          <li><a href="awareness-campaigns.html">Part 2 · Measuring awareness campaigns</a></li>
+          <li><a href="customer-journey.html">Part 3 · The customer journey</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AT A GLANCE ============ -->
+    <div class="container">
+      <div class="glance">
+        <div>
+          <h3>The problem</h3>
+          <p>Marketing budgets follow the channels that get credit for sales. The standard report only credits the last click, so channels that start the journey look weak.</p>
+        </div>
+        <div>
+          <h3>What I did</h3>
+          <p>Rebuilt 675,810 customer journeys with SQL, fixed two tracking problems, and compared six attribution models in Python.</p>
+        </div>
+        <div>
+          <h3>The result</h3>
+          <p>Organic Search drives <strong>24% more</strong> sales than the default report shows, and Paid Search <strong>23% more</strong>. Direct deserves 20% less credit than it gets.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BUSINESS STORY ============ -->
+    <section class="section">
+      <div class="container content">
+
+        <h2>The business problem</h2>
+        <p>
+          Customers rarely buy on their first contact with a brand. Someone might find a store through a Google search,
+          come back a week later through an ad, and finally buy after typing the address directly. Each of those visits
+          is a <em>touchpoint</em>.
+        </p>
+        <p>
+          When a marketing team decides where to spend next quarter's budget, it looks at which channels "brought in" the sales.
+          But if only one touchpoint gets the credit, the answer depends entirely on which one you choose, and most analytics
+          tools choose the last one by default.
+        </p>
+        <div class="callout">
+          <p><strong>The question:</strong> how much does that choice change the picture, and which channels are being over- or undervalued?</p>
+        </div>
+
+        <h2>Six ways to give credit</h2>
+        <p>
+          An <strong>attribution model</strong> is a rule for splitting the credit for one sale among the touchpoints that led to it.
+          Take one customer: they find the store through a Google search, come back two weeks later through a search ad,
+          and buy six days after that by typing the address. This is how each model splits the credit for that sale:
+        </p>
+        <div class="chart-card">
+          <h3>One purchase, five different answers</h3>
+          <p class="chart-sub">Share of the credit each touchpoint receives under each model</p>
+          <div id="chart-example"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Model</th><th>How it works</th><th>Best for</th><th>Watch out for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>First-touch</td><td>All credit to the first visit</td><td>Seeing which channels bring in new customers</td><td>Ignores everything that convinced them to buy</td></tr>
+              <tr><td>Last-touch</td><td>All credit to the final visit</td><td>Short, simple purchases; finding the channels that close sales</td><td>Undervalues discovery and awareness. It's the default in most tools.</td></tr>
+              <tr><td>Linear</td><td>Equal credit to every visit</td><td>A neutral starting point when there's no strong reason to favor any step</td><td>Treats a quick glance the same as a decisive visit</td></tr>
+              <tr><td>Time-decay</td><td>More credit to visits closer to the purchase (halves every 7 days)</td><td>Short sales cycles and promotions</td><td>Undervalues the channel that started the journey</td></tr>
+              <tr><td>Position-based</td><td>40% to the first visit, 40% to the last, 20% shared by the middle</td><td>Valuing both discovery and closing</td><td>The 40/20/40 split is a convention, not learned from data</td></tr>
+              <tr><td>Data-driven</td><td>Learns from every journey, including those with no purchase, how much each channel raises the chance of a sale</td><td>Budget decisions, when there's enough data</td><td>Needs a lot of data and careful setup (see the technical section)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>The data, and two problems I had to fix first</h2>
+        <p>
+          I used the <strong>Google Analytics sample dataset</strong>: one year (August 2016 to August 2017) of real, anonymized
+          visits to the Google Merchandise Store, Google's online shop for branded products. It's publicly available in Google BigQuery.
+          Before building any model, I found two problems that would have distorted the results:
+        </p>
+        <ul class="fix-list">
+          <li>
+            <strong>Employee purchases.</strong> One traffic source behaved nothing like normal customers: 51% of its visits came from
+            the San Francisco Bay Area, 99% from desktop computers, and it bought ten times more often than everyone else.
+            It accounted for 44% of all purchases. Everything points to Google's internal employee store, so I removed those visitors:
+            marketing didn't bring them in.
+          </li>
+          <li>
+            <strong>Hidden return visits.</strong> When a returning visitor types the address directly, Google Analytics labels the
+            visit with the channel they used last time. That affected 130,981 visits. Once they were labeled correctly as Direct,
+            27% of buyers turned out to have used more than one channel, not the 7% the raw data suggested.
+          </li>
+        </ul>
+        <p>After cleaning: <strong>675,810 visitors</strong>, <strong>5,378 buyers</strong> and <strong>$683k in revenue</strong>.</p>
+
+        <h2>What customer journeys look like</h2>
+        <p>
+          42% of buyers visited the store more than once before buying, and 27% arrived through more than one channel.
+          These are the customers for whom the choice of model matters.
+        </p>
+        <div class="chart-card">
+          <h3>Most buyers don't buy on their first visit</h3>
+          <p class="chart-sub">Buyers by number of visits in the 30 days up to their first purchase</p>
+          <div id="chart-journey"></div>
+        </div>
+
+        <h2>How much credit each channel gets</h2>
+        <p>
+          Pick a model to see how many of the 5,378 purchases it credits to each channel.
+          The black marks show the default last-touch report for comparison.
+        </p>
+        <div class="chart-card">
+          <h3>Purchases credited to each channel</h3>
+          <p class="chart-sub">Same customers, same purchases: only the model changes</p>
+          <div id="chart-models"></div>
+        </div>
+
+        <p>
+          Compared with the default report, the data-driven model moves about 600 purchases away from Direct
+          and toward the channels that bring customers in:
+        </p>
+        <div class="chart-card">
+          <h3>What the default report gets wrong</h3>
+          <p class="chart-sub">Purchases credited by the data-driven model minus those credited by last-touch</p>
+          <div id="chart-shift"></div>
+        </div>
+
+        <h2>Key findings</h2>
+        <ul>
+          <li><strong>The default report makes Direct look like the best channel.</strong> Last-touch credits Direct with 57% of purchases. But most Direct visits are people coming back after another channel introduced them. The data-driven model gives Direct 20% less credit.</li>
+          <li><strong>Organic Search is how most customers discover the store.</strong> It's the first touch for 50% of buyers, and it gets 24% more credit in the data-driven model than in the default report.</li>
+          <li><strong>Paid Search and Display start journeys.</strong> Both earn clearly more credit under first-touch than last-touch (+35% and +46%). They introduce customers who buy later through another channel.</li>
+          <li><strong>Social brings visitors, not sales.</strong> It drives about a quarter of all visits but, even under the most generous model, less than 1.5% of purchases. Its value has to be measured another way, which is the subject of Part 2.</li>
+          <li><strong>All six models agree on the ranking.</strong> What changes is how much credit each channel gets. For this store, the risk isn't picking the wrong winner: it's cutting the budget of the channels that bring in its customers.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Why it matters:</strong> a team that sets budgets from the default report would see Organic Search, Paid Search and Display as weaker than they are, and could cut the very channels that bring new customers in.</p>
+        </div>
+
+        <h2>Recommended actions</h2>
+        <ol class="actions-list">
+          <li><strong>Don't set budgets from last-touch alone.</strong> Report a data-driven or position-based view next to it, so the channels that start journeys are visible.</li>
+          <li><strong>Protect the investment in search.</strong> Organic Search (SEO) and Paid Search bring in a large share of new buyers. Judge them by the customers they introduce, not only by the sales they close.</li>
+          <li><strong>Measure Social and Display against their own goals.</strong> Track reach, new visitors and later purchases instead of same-visit sales. Part 2 shows how.</li>
+          <li><strong>Fix the tracking.</strong> Filter out internal employee traffic and handle returning direct visits in the analytics setup, so future reports start from clean data.</li>
+        </ol>
+
+        <!-- ============ TECHNICAL DEEP DIVE ============ -->
+        <details class="deep-dive">
+          <summary>
+            <div>
+              <strong>See the full technical process</strong>
+              <span>Data pipeline, SQL, model formulas, validation and limitations</span>
+            </div>
+          </summary>
+          <div class="deep-dive__body">
+
+            <h3>1. Data source</h3>
+            <p>
+              <code>bigquery-public-data.google_analytics_sample.ga_sessions_*</code>: Google Analytics 360 (Universal Analytics) export,
+              one row per session. 903,653 sessions, 714,167 visitors and 12,115 transactions between 1 Aug 2016 and 1 Aug 2017.
+              Queried from Python with the BigQuery client in a free sandbox project.
+            </p>
+
+            <h3>2. Pipeline</h3>
+            <ol>
+              <li><strong>SQL · build touchpoints</strong> (<a href="../analysis/01-multitouch-attribution/sql/01_build_touchpoints.sql">01_build_touchpoints.sql</a>): one row per visit, with the cleaned channel, ordered per visitor.</li>
+              <li><strong>SQL · paths</strong> (<a href="../analysis/01-multitouch-attribution/sql/02_paths.sql">02_paths.sql</a>): every journey as a channel sequence, grouped (2,380 distinct paths) with journeys, conversions and revenue.</li>
+              <li><strong>SQL · buyer touchpoints</strong> (<a href="../analysis/01-multitouch-attribution/sql/03_converter_touchpoints.sql">03_converter_touchpoints.sql</a>): the 10,191 visits of the 5,378 buyers.</li>
+              <li><strong>Python · models</strong> (<a href="../analysis/01-multitouch-attribution/attribution.py">attribution.py</a>): five rule-based models and a Markov chain model.</li>
+            </ol>
+
+            <h3>3. Journey rules</h3>
+            <ul>
+              <li><strong>Buyers:</strong> visits in the 30 days up to and including the <em>first</em> purchase. Later visits aren't part of the journey that led to it.</li>
+              <li><strong>Non-buyers:</strong> all their visits. They're needed by the Markov model, which learns from journeys that failed as well as those that succeeded.</li>
+              <li><strong>Channel cleaning:</strong> the core of the SQL is a single <code>CASE</code> expression:</li>
+            </ul>
+<pre><code>CASE
+  -- Masked referral with employee-store behaviour: excluded later
+  WHEN channelGrouping = 'Referral' AND trafficSource.source = '(direct)' THEN 'Internal'
+  -- GA re-uses the previous campaign for direct returns; restore them
+  WHEN trafficSource.isTrueDirect THEN 'Direct'
+  ELSE channelGrouping
+END AS channel</code></pre>
+            <p>Each buyer's first purchase is found with <code>ARRAY_AGG(... ORDER BY visit_ts, visit_id LIMIT 1)</code>, and visit order comes from <code>ROW_NUMBER() OVER (PARTITION BY visitor_id ORDER BY visit_ts, visit_id)</code>.</p>
+
+            <h3>4. Data quality checks</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Check</th><th>Finding</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td>Referral sources</td><td>Source masked as "(direct)" on the root path: 67,236 visits, 51% Bay Area (site: 7%), 99% desktop (site: 71%), 79 purchases per 1,000 visits (site: 8)</td><td>Labeled Internal; those visitors excluded</td></tr>
+                  <tr><td><code>isTrueDirect</code></td><td>130,981 returning sessions carried the previous campaign's channel</td><td>Relabeled Direct</td></tr>
+                  <tr><td>Totals</td><td>Conversions in the paths table (5,378) = buyers; journeys (675,810) = visitors</td><td>Passed</td></tr>
+                  <tr><td>Lookback</td><td>No buyer touchpoint more than 30 days before the purchase</td><td>Passed</td></tr>
+                  <tr><td>Zero revenue</td><td>18 purchases recorded with $0 revenue</td><td>Kept as purchases; add no revenue</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>5. Rule-based models</h3>
+            <p>For a journey with <em>n</em> touchpoints, each model gives touchpoint <em>i</em> a weight; weights sum to 1 per journey (checked with an assertion), then are summed by channel.</p>
+            <ul>
+              <li><strong>First / last-touch:</strong> weight 1 on the first / last touchpoint.</li>
+              <li><strong>Linear:</strong> 1/<em>n</em>.</li>
+              <li><strong>Time-decay:</strong> 0.5<sup>days before purchase / 7</sup>, normalized within the journey (7-day half-life).</li>
+              <li><strong>Position-based:</strong> 0.4 first, 0.4 last, 0.2 / (<em>n</em> − 2) to each middle touchpoint; 0.5 / 0.5 when <em>n</em> = 2.</li>
+            </ul>
+
+            <h3>6. Data-driven model: Markov chain</h3>
+            <p>
+              Every journey becomes a chain of states: <code>START → channel → … → CONVERSION</code> or <code>NULL</code> (no purchase).
+              Transition probabilities are estimated from all 675,810 journeys. The overall conversion probability
+              P(conv) is solved exactly as an absorbing Markov chain, from (I − Q)·x = R.
+            </p>
+            <p>
+              A channel's <strong>removal effect</strong> is how much conversion falls if the channel disappears (every transition into it goes to NULL):
+              RE(c) = 1 − P(conv without c) / P(conv). Credit is then RE(c) / Σ RE × total purchases.
+            </p>
+<pre><code># Absorption probabilities: x = Q x + R  →  (I − Q) x = R
+x = np.linalg.solve(np.eye(n) - Q, R)
+p_conv = x[idx["START"]]
+
+effect = {c: 1 - conversion_probability(paths, removed=c, order=4) / base
+          for c in channels}</code></pre>
+
+            <h3>7. Why a 4th-order chain</h3>
+            <p>
+              The standard first-order chain has no memory: it only knows the current channel, not how the visitor got there.
+              It credited Social with 173 purchases even though only 83 buyers ever came through Social. Social sends huge numbers of
+              low-intent visitors, and when some of them return through Direct, a memoryless chain gives them Direct's average conversion rate.
+              With states made of the last <em>k</em> channels, credit stabilizes; order 4 is the first where every sizable channel stays below the
+              number of buyers who touched it (⚠ marks an impossible value).
+            </p>
+            <div class="table-wrap" id="table-markov"></div>
+
+            <h3>8. Limitations</h3>
+            <ul>
+              <li><strong>Cookie-based:</strong> one person on two devices counts as two visitors, so some journeys are cut short.</li>
+              <li><strong>30-day lookback</strong> is a choice; longer windows would give more credit to discovery channels.</li>
+              <li><strong>One B2C store</strong>, with 2016–17 Universal Analytics data. The method transfers; the numbers don't.</li>
+              <li><strong>Revenue in the Markov model</strong> is its share of purchases × total revenue, not a separate revenue-weighted model.</li>
+              <li><strong>Affiliates</strong> (11 buyers) is too small to draw conclusions from; the order-4 chain still slightly over-credits it.</li>
+              <li><strong>Attribution is not causality.</strong> These models split credit for sales that happened; measuring true incremental impact needs experiments (holdout tests), which this data doesn't allow.</li>
+            </ul>
+
+            <h3>9. Files</h3>
+            <ul>
+              <li>SQL: <a href="../analysis/01-multitouch-attribution/sql/01_build_touchpoints.sql">01_build_touchpoints.sql</a>, <a href="../analysis/01-multitouch-attribution/sql/02_paths.sql">02_paths.sql</a>, <a href="../analysis/01-multitouch-attribution/sql/03_converter_touchpoints.sql">03_converter_touchpoints.sql</a></li>
+              <li>Python: <a href="../analysis/01-multitouch-attribution/build_journeys.py">build_journeys.py</a>, <a href="../analysis/01-multitouch-attribution/attribution.py">attribution.py</a>, <a href="../analysis/01-multitouch-attribution/export_web_data.py">export_web_data.py</a></li>
+              <li>Data: <a href="../analysis/01-multitouch-attribution/data/paths.csv">paths.csv</a>, <a href="../analysis/01-multitouch-attribution/data/converter_touchpoints.csv">converter_touchpoints.csv</a></li>
+              <li>Results: <a href="../analysis/01-multitouch-attribution/results/attribution_by_model.csv">attribution_by_model.csv</a>, <a href="../analysis/01-multitouch-attribution/results/markov_order_comparison.csv">markov_order_comparison.csv</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="awareness-campaigns.html" class="btn btn--ghost">Part 2: Measuring awareness campaigns</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/chart-kit.js"></script>
+  <script src="../assets/data/attribution-part1.js"></script>
+  <script src="../js/attribution-part1.js"></script>
+</body>
+</html>

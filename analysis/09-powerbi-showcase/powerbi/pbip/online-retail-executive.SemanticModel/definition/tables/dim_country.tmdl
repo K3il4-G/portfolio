@@ -1,0 +1,40 @@
+table dim_country
+	lineageTag: bc5338f1-a32d-447f-b3b9-17ff75afe073
+
+	column country
+		dataType: string
+		lineageTag: b0b27385-3cb8-4006-8fcb-cbed08d7965d
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: f0d184ae-ddcd-4b13-a579-d2c3ffa8b0a3
+		summarizeBy: none
+		sourceColumn: region
+		sortByColumn: region_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 52d59599-6653-4bf3-a4d6-a916474c53d7
+		summarizeBy: none
+		sourceColumn: region_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_country.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"country", type text}, {"region", type text}, {"region_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

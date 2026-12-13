@@ -1,0 +1,211 @@
+table _Measures
+	lineageTag: ebefd736-28c3-42c9-931f-7ff03619c503
+
+	measure Sales = SUM ( fact_sales[sales] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Sales and profit
+		lineageTag: 435d008d-90fa-4e0f-812f-bafe15e38f44
+
+	measure 'Product Cost' = SUM ( fact_sales[product_cost] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Sales and profit
+		lineageTag: 6ed87281-f690-4f63-8f24-1f1f26c9485f
+
+	measure 'Gross Profit' = [Sales] - [Product Cost]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Sales and profit
+		lineageTag: bac695b9-1a07-49d7-8b8c-0f5612d79942
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Sales and profit
+		lineageTag: 90d49ea3-d5be-4601-851d-822526987ca0
+
+	measure Freight = SUM ( fact_sales[freight] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Sales and profit
+		lineageTag: c3b9f955-9a76-40e1-83d8-4cde2bc4fa71
+
+	measure 'Profit after Freight' = [Gross Profit] - [Freight]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Sales and profit
+		lineageTag: 3c9ebd62-bc72-45ad-8193-23645d634e42
+
+	measure 'Margin after Freight %' = DIVIDE ( [Profit after Freight], [Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Sales and profit
+		lineageTag: ce211cec-0c39-4d5d-93e6-f4e3ab7f9718
+
+	measure 'Sales Last Year' = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( dim_month[month] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Time comparisons
+		lineageTag: 95ac1182-a9e2-42b1-9a73-a5978a75c673
+
+	measure 'Sales vs Last Year %' = DIVIDE ( [Sales] - [Sales Last Year], [Sales Last Year] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Time comparisons
+		lineageTag: 6e449450-0827-45c6-8e32-968f03b6ea05
+
+	measure Resellers = DISTINCTCOUNT ( fact_sales[reseller_key] )
+		formatString: #,0
+		displayFolder: Resellers
+		lineageTag: 7f043501-6f15-4583-8d4e-3dc4244fede6
+
+	measure 'Profitable Resellers' =
+			// online sales have no reseller: skip that blank row
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( dim_reseller[reseller_key] ),
+			        NOT ISBLANK ( dim_reseller[reseller_key] ) && [Profit after Freight] > 0
+			    )
+			)
+		formatString: #,0
+		displayFolder: Resellers
+		lineageTag: 2573d4eb-4975-4930-9d89-2cddaad8a01f
+
+	measure 'Losing Resellers' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( dim_reseller[reseller_key] ),
+			        NOT ISBLANK ( dim_reseller[reseller_key] ) && [Profit after Freight] <= 0
+			    )
+			)
+		formatString: #,0
+		displayFolder: Resellers
+		lineageTag: b468c5fb-67c1-4d30-b9d2-af9ce7ebb60a
+
+	measure 'Reseller Profit Rank' =
+			IF (
+			    HASONEVALUE ( dim_reseller[reseller] ),
+			    RANKX (
+			        FILTER ( ALL ( dim_reseller ), NOT ISBLANK ( dim_reseller[reseller_key] ) ),
+			        [Profit after Freight], [Profit after Freight], DESC, DENSE
+			    )
+			)
+		formatString: 0
+		displayFolder: Resellers
+		lineageTag: 198802d7-928a-4772-98a9-c0c8a5f78b44
+
+	measure 'Running Profit after Freight' =
+			VAR ThisProfit = [Profit after Freight]
+			RETURN
+			    SUMX (
+			        FILTER (
+			            ALL ( dim_reseller ),
+			            NOT ISBLANK ( dim_reseller[reseller_key] ) && [Profit after Freight] >= ThisProfit
+			        ),
+			        [Profit after Freight]
+			    )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Resellers
+		lineageTag: 4137a326-ee31-42b0-86a8-ab1537bf9430
+
+	measure 'Whale Running Profit' =
+			// cumulative profit of every reseller ranked at or above the one on the axis
+			VAR R = MAX ( dim_reseller[profit_rank] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( R ),
+			        CALCULATE ( [Profit after Freight], REMOVEFILTERS ( dim_reseller ), dim_reseller[profit_rank] <= R )
+			    )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Resellers
+		lineageTag: 667f253a-679e-485a-bc6e-c9d965f2fa0d
+
+	measure 'Profit Color' =
+			VAR P = [Profit after Freight]
+			RETURN
+			    IF ( NOT ISBLANK ( P ), IF ( P < 0, "#c0392b", "#191919" ) )
+		displayFolder: Resellers
+		lineageTag: c709211d-c42d-4e48-88a9-2b36fb104fda
+
+	measure Units = SUM ( fact_sales[units] )
+		formatString: #,0
+		displayFolder: Bike pricing
+		lineageTag: b4323c1e-b749-4819-b449-9b90df692457
+
+	measure 'Average Price' = DIVIDE ( [Sales], [Units] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Bike pricing
+		lineageTag: b0fc0962-4710-45aa-bffb-4044217736be
+
+	measure 'Average Cost' = DIVIDE ( [Product Cost], [Units] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Bike pricing
+		lineageTag: f276e553-1bcd-4543-905b-a9203a895537
+
+	measure 'Sales Below Cost' =
+			SUMX (
+			    FILTER ( fact_sales, fact_sales[sales] < fact_sales[product_cost] ),
+			    fact_sales[sales]
+			)
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Bike pricing
+		lineageTag: 69e1be7f-dcd8-4568-a01c-85b0f048c1c6
+
+	measure 'Ledger Actual' = SUMX ( budget_vs_actual, IF ( budget_vs_actual[sign] = "-", -1, 1 ) * budget_vs_actual[actual] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Budget vs actual
+		lineageTag: cd5e2db3-4286-48c4-92a8-6bcc34a9bead
+
+	measure 'Ledger Budget' = SUMX ( budget_vs_actual, IF ( budget_vs_actual[sign] = "-", -1, 1 ) * budget_vs_actual[budget] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Budget vs actual
+		lineageTag: 43a5a9fb-9903-49f6-8757-750865130d8e
+
+	measure Variance = [Ledger Actual] - [Ledger Budget]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Budget vs actual
+		lineageTag: 84f07d28-b390-4038-a48b-52758ce17eda
+
+	measure 'Variance %' = DIVIDE ( [Variance], [Ledger Budget] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Budget vs actual
+		lineageTag: 2232ae97-351b-4890-8ed7-ca50f7ecff1e
+
+	measure 'Variance Is Favorable' =
+			VAR Line = SELECTEDVALUE ( budget_vs_actual[pl_line] )
+			RETURN
+			    IF ( Line = "Net Sales", [Variance] > 0, [Variance] < 0 )
+		displayFolder: Budget vs actual
+		lineageTag: 237ef0c6-3b5b-42a8-ae73-31ebc9849b16
+
+	measure 'Variance Color' =
+			IF (
+			    NOT ISBLANK ( [Variance] ) && NOT ISBLANK ( SELECTEDVALUE ( budget_vs_actual[pl_line] ) ),
+			    IF ( [Variance Is Favorable], "#1e7b4f", "#c0392b" )
+			)
+		displayFolder: Budget vs actual
+		lineageTag: f50fb521-bc0a-4655-9220-e80ff47139a6
+
+	measure 'Forecast Sales' = SUM ( forecast[sales] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Forecast
+		lineageTag: dc86bdf1-2934-4b36-8ee6-2d40d11ca3db
+
+	measure 'Forecast Low' = SUM ( forecast[low] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Forecast
+		lineageTag: 4514bb32-730a-4a19-91fc-0563fdf393aa
+
+	measure 'Forecast High' = SUM ( forecast[high] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Forecast
+		lineageTag: 9aa5aed9-95d1-4546-8dd6-d7d80c56d01d
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: eb216b3b-5d78-485a-aaf2-2648005b21fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Value", "" )
+
+	annotation PBI_ResultType = Table
+

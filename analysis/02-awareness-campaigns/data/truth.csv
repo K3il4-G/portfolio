@@ -1,0 +1,4 @@
+channel,opps_actual,opps_without_channel,pipeline_actual,pipeline_without_channel,incremental_opps,incremental_pipeline,spend
+LinkedIn Ads,1337,1047,42978693.0,32063452.0,290,10915241.0,560000.0
+Display,1337,1229,42978693.0,39390079.0,108,3588614.0,442000.0
+Both,1337,945,42978693.0,27848204.0,392,15130489.0,1002000.0

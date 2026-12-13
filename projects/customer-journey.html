@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Customer Journey, Part 3 | Keila Payares</title>
+  <meta name="description" content="What do buyers have in common? 5,028 real customer journeys from the Google Merchandise Store: when people buy, where visits break, and which first-time visitors come back to buy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TITLE ============ -->
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">All projects</a>
+        <p class="eyebrow">Marketing analytics · Multi-touch attribution</p>
+        <h1>Part 3: What do buyers have in common?</h1>
+        <p class="page-hero__summary">
+          Parts 1 and 2 asked which marketing deserves the credit for a sale. This part looks at the shoppers themselves:
+          how long they take to buy, where the store loses them, and which first-time visitors are worth following up.
+          It uses a year of real visits to Google's online merchandise store.
+        </p>
+        <ul class="tools"><li>SQL</li><li>BigQuery</li><li>Python</li><li>Funnel analysis</li><li>Logistic regression</li></ul>
+        <ul class="parts-nav" aria-label="Project parts">
+          <li><a href="multitouch-attribution.html">Part 1 · Comparing attribution models</a></li>
+          <li><a href="awareness-campaigns.html">Part 2 · Measuring awareness campaigns</a></li>
+          <li><span class="is-current">Part 3 · The customer journey</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AT A GLANCE ============ -->
+    <div class="container">
+      <div class="glance">
+        <div>
+          <h3>The problem</h3>
+          <p>Only 1 in 350 first-time visitors to the store comes back later to buy. Marketing can't follow up with everyone. Who is worth it, and where are buyers being lost?</p>
+        </div>
+        <div>
+          <h3>What I did</h3>
+          <p>Rebuilt 5,028 buyer journeys and 825,011 visits with SQL, measured the shopping funnel by device, and built a scoring model, tested on months it had never seen.</p>
+        </div>
+        <div>
+          <h3>The result</h3>
+          <p>The <strong>top 10%</strong> of scored visitors included <strong>71% of the later buyers</strong>. Mobile shoppers who add to cart order at <strong>half the desktop rate</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BUSINESS STORY ============ -->
+    <section class="section">
+      <div class="container content">
+
+        <h2>The business problem</h2>
+        <p>
+          Most people who visit an online store leave without buying, and most never come back. Marketing teams try to bring
+          the promising ones back with reminder emails and ads that follow them around the web (<em>retargeting</em>).
+          Both cost money and attention, so they work best when aimed at people who are actually likely to buy.
+          The same data also shows where the store itself loses buyers before they reach the end.
+        </p>
+        <div class="callout">
+          <p><strong>The question:</strong> what do the visitors who buy have in common, and what can a first visit tell us about who will come back to buy?</p>
+        </div>
+
+        <h2>The data</h2>
+        <p>
+          The same public dataset as Part 1: the Google Analytics records of the
+          <strong>Google Merchandise Store</strong>, which sells Google-branded clothing and accessories, from August 2016 to August 2017.
+          This time I used the detail inside each visit, such as products viewed, items added to the cart and checkout steps, not only the channel it came from.
+          After the same cleaning as in Part 1, that's <strong>825,011 visits</strong> from <strong>675,810 visitors</strong>,
+          of whom <strong>5,378 bought</strong>, for <strong>$1.05M</strong> in revenue. For <strong>5,028</strong> of those buyers,
+          the data includes their very first visit, so their whole journey can be followed.
+        </p>
+
+        <h2>Most buyers decide on the first visit</h2>
+        <p>
+          57% of buyers ordered during their first visit. The other 43% came back, usually quickly: half of them within
+          <strong>2.3 days</strong>. But a long tail took weeks, and 240 buyers took more than a month.
+        </p>
+        <div class="chart-card">
+          <h3>How long buyers took from their first visit to their first purchase</h3>
+          <p class="chart-sub">5,028 buyers whose first visit is in the data</p>
+          <div id="chart-timing"></div>
+        </div>
+        <p>
+          That tail matters for Part 1. Its journeys only looked back 30 days before a purchase, a common default.
+          For 11% of the buyers who came back, the visit that first brought them to the store happened before that window,
+          so that visit, and the channel behind it, was left out of their journey.
+        </p>
+
+        <h2>How buyers come back</h2>
+        <p>
+          Most buyers who came back (71%) arrived through more than one channel, and the most common journey,
+          by far, is finding the store on Google and later returning by typing the address or using a bookmark.
+          The most common routes, from first visit to the visit with the purchase:
+        </p>
+        <div class="table-wrap" id="table-paths"></div>
+        <p>
+          86% of returning buyers made their purchase on a direct visit. A last-touch report gives all of those sales to "Direct",
+          even though the store was usually found through search: the same pattern behind Part 1's finding that Paid Search starts more journeys than it finishes.
+          The wait also seems to pay: returning buyers spent a median of <strong>$50.57</strong> on their first order, against
+          <strong>$40.76</strong> for first-visit buyers (a difference of $6 to $13 with 95% confidence).
+        </p>
+
+        <h2>Where the store loses buyers</h2>
+        <p>
+          Every visit can go through the same steps: view a product, add it to the cart, start checkout, pay. Only 1 in 8 visits
+          gets as far as a product page. After that, the steps are where the devices part ways.
+        </p>
+        <div class="chart-card">
+          <h3>Mobile shoppers drop off more at every step after the product page</h3>
+          <p class="chart-sub">Share of visits that reached each step and continued to the next one, August 2016 to August 2017</p>
+          <div id="chart-funnel"></div>
+        </div>
+        <p>
+          Mobile visitors look at products as often as desktop visitors, but fewer add to cart, fewer start checkout, and far fewer
+          finish paying (32% against 47%). Put together, a mobile cart ends in an order about half as often:
+        </p>
+        <div class="table-wrap" id="table-gap"></div>
+        <p>
+          Mobile orders are small, so even closing the whole gap would add about $49k a year. That figure is an upper bound: some shoppers
+          may start on their phone and finish on a computer, which this data counts as two different visitors.
+          It's still a clear sign that the mobile checkout deserves a closer look.
+        </p>
+
+        <h2>Which first-time visitors come back to buy</h2>
+        <p>
+          Of the <strong>611,731</strong> people whose first visit ended without a purchase (up to June 2017, so each has 30 days of follow-up),
+          <strong>1,752</strong> came back and bought within 30 days: 0.29%, or 1 in 350. Here's how that chance changes with what happened on the first visit.
+          Each dot is a group of visitors; the line through it is the 95% range.
+        </p>
+        <div class="chart-card">
+          <h3>Visitors who added to cart are 11 times as likely to come back and buy</h3>
+          <p class="chart-sub">Chance that a first-time visitor who left without buying orders within 30 days (log scale)</p>
+          <div id="chart-signals"></div>
+        </div>
+        <ul>
+          <li><strong>What they did matters most.</strong> Visitors who left after one page came back to buy 0.05% of the time. Those who added to cart: 3.2%. Those who started checkout: 5.0%.</li>
+          <li><strong>Country is the strongest single trait.</strong> 92% of buyers are in the United States. A US visitor is about 25 times as likely to come back and buy as a visitor from anywhere else.</li>
+          <li><strong>Social traffic doesn't buy.</strong> A third of all first-time visitors came from social media, and only 20 of them came back to buy within 30 days.</li>
+        </ul>
+
+        <h2>Scoring every first-time visitor</h2>
+        <p>
+          A common shortcut is to follow up only with people who added something to the cart. That's a good start, but it ignores
+          everything else the first visit shows. So I combined all the traits above in one <strong>scoring model</strong>
+          (a logistic regression), built on visits from August 2016 to February 2017, and tested it on March to June 2017,
+          months it had never seen.
+        </p>
+        <div class="chart-card">
+          <h3>A small, well-chosen audience reaches most of the future buyers</h3>
+          <p class="chart-sub">Share of the visitors who later bought, reached by targeting the top-scored first-time visitors (March–June 2017)</p>
+          <div id="chart-gains"></div>
+        </div>
+        <div class="table-wrap" id="table-model"></div>
+        <p>
+          Targeting the top 10% of scores reaches <strong>71%</strong> of the people who will buy. At the same audience size as the
+          "added to cart" rule (3.9% of visitors), the model finds 51% of later buyers instead of 40%, about a quarter more for the same budget.
+        </p>
+
+        <h2>Key findings</h2>
+        <ul>
+          <li><strong>Most sales happen on the first visit.</strong> 57% of buyers ordered the first time they came. Of the rest, half returned within 2.3 days.</li>
+          <li><strong>A 30-day lookback misses part of the journey.</strong> 11% of returning buyers first visited more than 30 days before they bought.</li>
+          <li><strong>Search finds customers; "Direct" closes the sale.</strong> 86% of returning buyers bought on a direct visit, and the most common journey started on Google.</li>
+          <li><strong>The mobile checkout loses buyers.</strong> A mobile cart becomes an order 9.5% of the time, against 17.8% on desktop. The biggest gap is at the last step, paying.</li>
+          <li><strong>The first visit tells you who will come back to buy.</strong> Visitors who started checkout came back to buy nearly 100 times as often as those who left after one page, and US visitors 25 times as often as everyone else.</li>
+          <li><strong>A simple model beats the usual rule.</strong> On months it hadn't seen, it found about a quarter more later buyers than the "added to cart" rule with the same audience size, and its predicted chances matched what happened.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Why it matters:</strong> follow-up budget aimed at everyone is mostly spent on people who will never buy. One in 350 first-time visitors comes back to buy, but among the top 10% of scores it's about 1 in 44.</p>
+        </div>
+
+        <h2>Recommended actions</h2>
+        <ol class="actions-list">
+          <li><strong>Build retargeting audiences from the score.</strong> Start with the top 10% of first-time visitors, which holds 71% of the people who will buy. Leave out visitors outside the store's main market and those who only arrived from social media.</li>
+          <li><strong>Send cart reminders fast.</strong> Visitors who leave a full cart are among the most likely to come back to buy, and 40% of returning buyers ordered within a day of their first visit. A reminder sent the next day catches them while they're still deciding.</li>
+          <li><strong>Review and test the mobile checkout.</strong> Mobile payment completion is 32% against 47% on desktop. Test a simpler mobile checkout against the current one, with an A/B test, before rebuilding anything.</li>
+          <li><strong>Lengthen the attribution lookback to 60–90 days.</strong> A 30-day window leaves out the first visit, and the channel that brought it, for 1 in 9 returning buyers.</li>
+          <li><strong>Don't fund "Direct" as if it were a channel.</strong> Most direct buyers were found by search first. Pair this view with the data-driven model from Part 1, which gives the search channels their share.</li>
+        </ol>
+
+        <!-- ============ TECHNICAL DEEP DIVE ============ -->
+        <details class="deep-dive">
+          <summary>
+            <div>
+              <strong>See the full technical process</strong>
+              <span>SQL, journey rules, funnel counts, the scoring model and its validation, and limitations</span>
+            </div>
+          </summary>
+          <div class="deep-dive__body">
+
+            <h3>1. Sessions table (SQL, BigQuery)</h3>
+            <p>
+              <a href="../analysis/03-customer-journey/sql/01_build_sessions.sql">01_build_sessions.sql</a> builds one row per visit from
+              <code>bigquery-public-data.google_analytics_sample.ga_sessions_*</code>, with the same channel and cleaning rules as Part 1
+              (internal "employee store" traffic removed, true-direct returns labeled Direct, "(Other)" dropped).
+              Shopping steps are counted from the Enhanced Ecommerce action on each hit inside the visit:
+            </p>
+<pre><code>-- inside each visit: 2 = product view, 3 = add to cart, 5 = checkout
+(SELECT COUNTIF(h.eCommerceAction.action_type = '3')
+   FROM UNNEST(hits) h)  AS add_to_cart</code></pre>
+            <p>Each query reads about 0.2 GB, well inside BigQuery's free monthly allowance.</p>
+
+            <h3>2. Journey rules</h3>
+            <ul>
+              <li><strong>Complete journeys only:</strong> a visitor's journey is followed only if their first row has <code>visitNumber = 1</code> (their first ever visit). That holds for 667,940 of 675,810 visitors; the rest started before August 2016. 5,028 of the 5,378 buyers qualify.</li>
+              <li><strong>First purchase:</strong> a buyer's journey runs from the first visit to the first visit with a transaction. Days are measured between the start of those two visits.</li>
+              <li><strong>Funnel steps never go up:</strong> a visit counts at a step if it reached that step or any later one (e.g. a purchase recorded without a checkout hit still passed checkout). Without this rule, 763 purchases would skip the cart step, a tracking gap rather than real behavior.</li>
+            </ul>
+            <div class="table-wrap" id="table-funnel-counts"></div>
+
+            <h3>3. First-visit cohort</h3>
+            <ul>
+              <li><strong>Who:</strong> visitors whose first visit (August 2016 to 30 June 2017) ended without a purchase: 611,731 people.</li>
+              <li><strong>Outcome:</strong> a purchase on a later visit within 30 days of the first one (1,752 buyers). The June cutoff gives everyone the full 30 days.</li>
+              <li><strong>No leakage:</strong> only what was known when the first visit ended is used: deepest shopping step, pages viewed, site search, device, country and channel. Anything later, such as a second visit, would give away the answer.</li>
+              <li><strong>Rates and ranges:</strong> 95% Wilson intervals, which stay sensible for rates near zero.</li>
+            </ul>
+
+            <h3>4. Scoring model</h3>
+            <p>
+              Logistic regression on the first-visit traits, fitted with Newton–Raphson steps in NumPy
+              (<a href="../analysis/03-customer-journey/analyze.py">analyze.py</a>). The visitors are grouped by identical traits
+              (1,753 groups), so the model is fitted on counts, which is exactly equivalent to fitting it on each visitor.
+              A light ridge penalty (λ = 1) keeps small groups, such as Display visitors, from producing extreme estimates.
+            </p>
+            <ul>
+              <li><strong>Time split:</strong> fitted on first visits from August 2016 to February 2017 (421,240 visitors, 1,147 later buyers); evaluated on March to June 2017 (190,491 visitors, 605 later buyers).</li>
+              <li><strong>Uncertainty:</strong> the test months were resampled 1,000 times (bootstrap) with the model held fixed, giving the 95% ranges in the results table.</li>
+              <li><strong>Comparison:</strong> the "added to cart" rule targets everyone who added to cart or started checkout on the first visit (3.9% of visitors). In the chart, its line continues past that point by adding product viewers next, then everyone else at random.</li>
+            </ul>
+            <p>
+              Odds ratios from the fitted model show each trait's effect with the others held constant; for example, a US visitor has
+              about 11 times the odds of a comparable visitor elsewhere (the 25× in the chart also includes differences in behavior):
+            </p>
+            <div class="table-wrap" id="table-coef"></div>
+            <p>
+              Compared with an organic-search desktop visitor from outside the US who left after one page. Some steps and page counts
+              overlap (a visitor who reaches checkout has also seen several pages), which widens their individual ranges; the combined
+              score is not affected.
+            </p>
+            <p><strong>Calibration:</strong> on the test months, the predicted chance matched the actual rate across score groups, so the scores can be read as probabilities:</p>
+            <div class="table-wrap" id="table-calibration"></div>
+
+            <h3>5. Limitations</h3>
+            <ul>
+              <li><strong>Visitors are cookies, not people.</strong> Someone who switches device or clears cookies becomes a new visitor. Journeys that cross devices look like two short journeys, and the mobile gap may be partly shoppers finishing on a computer.</li>
+              <li><strong>These are associations, not causes.</strong> Adding to cart signals intent; it doesn't create it. Whether a reminder actually brings people back needs a test with a group that doesn't get one, the method from Part 2.</li>
+              <li><strong>One store, one year.</strong> A US-focused merchandise store in 2016–2017. The method transfers; the exact numbers won't.</li>
+              <li><strong>Google's sample is partly obfuscated</strong>, and some fields (such as product details) are incomplete, so the model uses only well-populated traits.</li>
+              <li><strong>Grouped traits:</strong> pages viewed are grouped into ranges, and time on site isn't used (it overlaps heavily with pages viewed).</li>
+            </ul>
+
+            <h3>6. Files</h3>
+            <ul>
+              <li>SQL: <a href="../analysis/03-customer-journey/sql/01_build_sessions.sql">01_build_sessions.sql</a>, <a href="../analysis/03-customer-journey/sql/02_buyer_journeys.sql">02_buyer_journeys.sql</a>, <a href="../analysis/03-customer-journey/sql/03_funnel.sql">03_funnel.sql</a>, <a href="../analysis/03-customer-journey/sql/04_first_visits.sql">04_first_visits.sql</a></li>
+              <li>Python: <a href="../analysis/03-customer-journey/build_data.py">build_data.py</a>, <a href="../analysis/03-customer-journey/analyze.py">analyze.py</a>, <a href="../analysis/03-customer-journey/export_web_data.py">export_web_data.py</a></li>
+              <li>Data: <a href="../analysis/03-customer-journey/data/buyer_journeys.csv">buyer_journeys.csv</a>, <a href="../analysis/03-customer-journey/data/funnel.csv">funnel.csv</a>, <a href="../analysis/03-customer-journey/data/first_visits.csv">first_visits.csv</a></li>
+              <li>Results: <a href="../analysis/03-customer-journey/results/first_visit_signals.csv">first_visit_signals.csv</a>, <a href="../analysis/03-customer-journey/results/funnel_steps.csv">funnel_steps.csv</a>, <a href="../analysis/03-customer-journey/results/model_performance.csv">model_performance.csv</a>, <a href="../analysis/03-customer-journey/results/model_coefficients.csv">model_coefficients.csv</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="awareness-campaigns.html" class="btn btn--ghost">Part 2: Measuring awareness campaigns</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/chart-kit.js"></script>
+  <script src="../assets/data/journey-part3.js"></script>
+  <script src="../js/journey-part3.js"></script>
+</body>
+</html>

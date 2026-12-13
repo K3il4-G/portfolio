@@ -1,0 +1,21 @@
+﻿# Original source files (web-optimized copies live in assets/)
+files/
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Large downloaded source data (rebuilt by get_data.py)
+analysis/04-financial-performance/data/raw/
+analysis/04-financial-performance/data/*.db
+analysis/06-customer-behavior/data/raw/
+analysis/08-python-showcase/data/
+analysis/09-powerbi-showcase/data/
+analysis/09-powerbi-showcase/powerbi/fact_sales.csv
+analysis/10-excel-showcase/monthly-exports/
+analysis/10-excel-showcase/new-month/
+
+# Power BI project: local cache and per-user settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

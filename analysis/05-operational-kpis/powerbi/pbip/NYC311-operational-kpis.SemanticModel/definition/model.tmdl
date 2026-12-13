@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "fact_daily", "dim_agency", "dim_date", "backlog_monthly", "alerts_weekly", "alert_episodes", "heat_daily", "heat_forecast"]
+
+ref table fact_daily
+ref table dim_agency
+ref table dim_date
+ref table backlog_monthly
+ref table alerts_weekly
+ref table alert_episodes
+ref table heat_daily
+ref table heat_forecast
+ref table _Measures

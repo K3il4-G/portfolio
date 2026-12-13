@@ -1,0 +1,62 @@
+table dim_reseller
+	lineageTag: 8e69f4a3-90ee-4975-9a62-14317b08e030
+
+	column reseller_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 94aad4d3-3bb4-4e81-b04f-4281a8249125
+		summarizeBy: none
+		sourceColumn: reseller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column reseller
+		dataType: string
+		lineageTag: d4e485ad-181b-4ea4-be91-923e4c5c7bb9
+		summarizeBy: none
+		sourceColumn: reseller
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_type
+		dataType: string
+		lineageTag: 73312668-f4ab-4077-ab5b-9a3d82ff6d6a
+		summarizeBy: none
+		sourceColumn: business_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: c0d0fb39-1392-4264-8cc5-b02308737d8b
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_rank =
+			RANKX (
+			    FILTER ( ALL ( dim_reseller ), NOT ISBLANK ( dim_reseller[reseller_key] ) ),
+			    CALCULATE ( [Profit after Freight], fact_sales[channel] = "Reseller" ),
+			    ,
+			    DESC
+			)
+		dataType: int64
+		formatString: 0
+		lineageTag: d3f72a5d-2d20-446d-b661-2734d7aa02b9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_reseller = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_reseller.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"reseller_key", Int64.Type}, {"reseller", type text}, {"business_type", type text}, {"country", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

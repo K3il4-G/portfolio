@@ -1,0 +1,108 @@
+table alert_episodes
+	lineageTag: 15fa987f-b8b9-463b-b4ab-68f0dc9e0628
+
+	column agency
+		dataType: string
+		lineageTag: 6a540678-9814-4498-9e52-d85f51a755cc
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 1554ca66-ca24-4c1c-9df1-218d1e9ee660
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column start
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 970cc994-5d79-4bfb-9652-a1b0336bd59d
+		summarizeBy: none
+		sourceColumn: start
+
+		annotation SummarizationSetBy = Automatic
+
+	column end
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 2126a342-7f26-4f1d-9ce3-fc14670cda62
+		summarizeBy: none
+		sourceColumn: end
+
+		annotation SummarizationSetBy = Automatic
+
+	column weeks
+		dataType: int64
+		formatString: #,0
+		lineageTag: faa29000-9375-4f3d-9fb9-c5700f902007
+		summarizeBy: none
+		sourceColumn: weeks
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction
+		dataType: string
+		lineageTag: 136f3f59-ea76-4dce-8e41-9da16d6720a6
+		summarizeBy: none
+		sourceColumn: direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column change
+		dataType: double
+		formatString: +0%;-0%;0%
+		lineageTag: 2628af72-5b74-4161-b568-822b9db8dcda
+		summarizeBy: none
+		sourceColumn: change
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver
+		dataType: string
+		lineageTag: a92db97e-7932-459d-b981-1a609ff2020b
+		summarizeBy: none
+		sourceColumn: driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_year_before
+		dataType: int64
+		formatString: #,0
+		lineageTag: dbec784c-9f04-4642-a2f0-d0ddfaa9c724
+		summarizeBy: none
+		sourceColumn: driver_year_before
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_now
+		dataType: int64
+		formatString: #,0
+		lineageTag: 58384340-26c4-4149-950a-a5c2da4bf1b7
+		summarizeBy: none
+		sourceColumn: driver_now
+
+		annotation SummarizationSetBy = Automatic
+
+	column what_happened
+		dataType: string
+		lineageTag: b697d086-232b-43b6-8bfc-3a6650850071
+		summarizeBy: none
+		sourceColumn: what_happened
+
+		annotation SummarizationSetBy = Automatic
+
+	partition alert_episodes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "alert_episodes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"agency", type text}, {"name", type text}, {"start", type date}, {"end", type date}, {"weeks", Int64.Type}, {"direction", type text}, {"change", type number}, {"driver", type text}, {"driver_year_before", Int64.Type}, {"driver_now", Int64.Type}, {"what_happened", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

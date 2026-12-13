@@ -1,0 +1,95 @@
+// =====================================================================
+// Measures for the AdventureWorks profitability report
+// Create a table called "_Measures" (Home > Enter data > OK), then add
+// each measure below with Modeling > New measure, into that table.
+// =====================================================================
+
+// ---------- Sales and profit ----------
+Sales = SUM ( fact_sales[sales] )
+
+Product Cost = SUM ( fact_sales[product_cost] )
+
+Gross Profit = [Sales] - [Product Cost]
+
+Gross Margin % = DIVIDE ( [Gross Profit], [Sales] )
+
+Freight = SUM ( fact_sales[freight] )
+
+Profit after Freight = [Gross Profit] - [Freight]
+
+Margin after Freight % = DIVIDE ( [Profit after Freight], [Sales] )
+
+// ---------- Time comparisons (needs dim_month marked as date table) ----------
+Sales Last Year =
+CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( dim_month[month] ) )
+
+Sales vs Last Year % =
+DIVIDE ( [Sales] - [Sales Last Year], [Sales Last Year] )
+
+// ---------- Resellers ----------
+Resellers = DISTINCTCOUNT ( fact_sales[reseller_key] )
+
+Profitable Resellers =
+COUNTROWS (
+    FILTER ( VALUES ( dim_reseller[reseller_key] ), [Profit after Freight] > 0 )
+)
+
+Losing Resellers =
+COUNTROWS (
+    FILTER ( VALUES ( dim_reseller[reseller_key] ), [Profit after Freight] <= 0 )
+)
+
+Reseller Profit Rank =
+IF (
+    HASONEVALUE ( dim_reseller[reseller] ),
+    RANKX ( ALL ( dim_reseller[reseller] ), [Profit after Freight], , DESC, DENSE )
+)
+
+// Running total for the "whale curve": profit of this reseller and of every
+// reseller ranked above it. Put dim_reseller[reseller] on the X axis of a
+// line chart and sort the axis by [Profit after Freight], descending.
+Running Profit after Freight =
+VAR ThisProfit = [Profit after Freight]
+RETURN
+    SUMX (
+        FILTER ( ALL ( dim_reseller[reseller] ), [Profit after Freight] >= ThisProfit ),
+        [Profit after Freight]
+    )
+
+// ---------- Bike pricing ----------
+Units = SUM ( fact_sales[units] )
+
+Average Price = DIVIDE ( [Sales], [Units] )
+
+Average Cost = DIVIDE ( [Product Cost], [Units] )
+
+Sales Below Cost =
+SUMX (
+    FILTER ( fact_sales, fact_sales[sales] < fact_sales[product_cost] ),
+    fact_sales[sales]
+)
+
+// ---------- Budget vs actual (general ledger, USA Operations) ----------
+// Accounts with sign "-" (returns, discounts) reduce their line.
+Ledger Actual =
+SUMX ( budget_vs_actual, IF ( budget_vs_actual[sign] = "-", -1, 1 ) * budget_vs_actual[actual] )
+
+Ledger Budget =
+SUMX ( budget_vs_actual, IF ( budget_vs_actual[sign] = "-", -1, 1 ) * budget_vs_actual[budget] )
+
+Variance = [Ledger Actual] - [Ledger Budget]
+
+Variance % = DIVIDE ( [Variance], [Ledger Budget] )
+
+// Favorable when it helps profit: more sales, or less cost / expense.
+Variance Is Favorable =
+VAR Line = SELECTEDVALUE ( budget_vs_actual[pl_line] )
+RETURN
+    IF ( Line = "Net Sales", [Variance] > 0, [Variance] < 0 )
+
+// ---------- Forecast ----------
+Forecast Sales = SUM ( forecast[sales] )
+
+Forecast Low = SUM ( forecast[low] )
+
+Forecast High = SUM ( forecast[high] )

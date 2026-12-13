@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI: Executive Dashboard | Keila Payares</title>
+  <meta name="description" content="A one-page Power BI executive dashboard for a UK online retailer: about 1 million sales lines cleaned into a star schema, DAX measures for year-over-year, new vs returning customers and retention.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo">Keila Payares</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#tools">Tool showcase</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a href="../index.html#tools" class="back-link">Tool showcase</a>
+        <p class="eyebrow">Tool showcase · Power BI</p>
+        <h1>A one-page executive dashboard for an online retailer</h1>
+        <p class="page-hero__summary">
+          Two years of sales from a UK online gift shop, about a million order lines, turned into a clean star schema,
+          a set of DAX measures and one page an executive can read in a minute: how the year went, where the money came from,
+          and who is buying.
+        </p>
+        <ul class="tools"><li>Power BI</li><li>DAX</li><li>Star schema</li><li>Python (data prep)</li></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content">
+
+        <figure class="figure">
+          <a href="../assets/img/projects/powerbi/executive-page.png"><img src="../assets/img/projects/powerbi/executive-page.png" alt="Power BI executive summary for FY2011: net revenue £9,330,919 (+1.9% vs last year), 18,957 orders (−4.0%), average order value £508.14 (+6.8%), 4,293 customers (+1.3%), return rate 3.1% (+0.6 points). Charts: net revenue by month against the year before, top 10 products, sales by returning, new and guest customers, top 10 markets outside the UK, UK share 84.5% and 63.9% of last year's customers buying again." loading="lazy" width="1327" height="738"></a>
+          <figcaption>
+            The executive summary, set to FY2011. Fiscal year and region filters at the top; every card shows the change against the year before.
+            Click to see it full size, or <a href="../analysis/09-powerbi-showcase/powerbi/online-retail-executive.pbix" download>download the .pbix</a>.
+          </figcaption>
+        </figure>
+
+        <h2>The data</h2>
+        <p>
+          <strong>Online Retail II</strong> from the UCI Machine Learning Repository: every sale of a UK-based online shop selling gifts and home
+          decorations, mostly to wholesalers, from December 2009 to December 2011. <strong>1,067,371 lines</strong>, one per product per invoice.
+          The shop's year peaks in November, so the dashboard uses a <strong>December-to-November fiscal year</strong>.
+          That gives two full years to compare: FY2010 and FY2011. The last nine days of data, a partial month, are left out.
+        </p>
+        <p>The raw file needs work before a dashboard can trust it. <a href="../analysis/09-powerbi-showcase/prepare.py">prepare.py</a> (pandas) does it, step by step:</p>
+        <div class="table-wrap">
+          <table class="data-table data-table--wrap">
+            <thead><tr><th>Step</th><th class="num">Lines removed</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Exact duplicate lines</td><td class="num">34,335</td><td>The same invoice, product, quantity, time and price recorded twice</td></tr>
+              <tr><td>Partial month (Dec 2011)</td><td class="num">25,247</td><td>Nine days would make December look like a collapse</td></tr>
+              <tr><td>Codes that aren't products</td><td class="num">5,726</td><td>Postage, Amazon fees, bank charges, manual adjustments, test items, gift vouchers</td></tr>
+              <tr><td>No sale value</td><td class="num">5,909</td><td>Zero price or negative quantity outside a cancellation: stock write-offs, notes like "damaged"</td></tr>
+              <tr><td>Cancellations</td><td class="num">17,567</td><td>Not deleted: moved to their own returns table, so revenue can be shown net of returns</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Two more fixes: product codes that differ only in case (85123A and 85123a) become one product, and the 23% of lines with no customer ID are kept as
+          <strong>guest orders</strong>. They count in revenue but not in customer numbers.
+        </p>
+
+        <h2>The model</h2>
+        <p>
+          A <strong>star schema</strong>: two fact tables (968,417 sales lines and 17,510 return lines) around four dimensions (date, product, customer and country).
+          Every relationship is many-to-one and single direction, so every filter flows the same way, from the dimensions to the facts.
+        </p>
+        <figure class="figure">
+          <a href="../assets/img/projects/powerbi/model.png"><img src="../assets/img/projects/powerbi/model.png" alt="Power BI model view: fact_sales and fact_returns in the middle, connected to dim_date, dim_product, dim_customer and dim_country, plus a _Measures table." loading="lazy" width="1477" height="673"></a>
+          <figcaption>Model view. Key columns in the fact tables are hidden, so the report always filters through the dimensions.</figcaption>
+        </figure>
+
+        <h3>The DAX measures</h3>
+        <p>
+          All the logic lives in measures (<a href="../analysis/09-powerbi-showcase/powerbi/measures.dax">measures.dax</a>), not in calculated columns,
+          so every number responds to the year and region filters. Three of them:
+        </p>
+<pre><code>-- Revenue net of returns, and the same period a year earlier
+Net Revenue = [Gross Sales] - [Returns]
+Net Revenue PY = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+-- New customers: first purchase falls inside the dates in the filter
+New Customers =
+VAR FirstDay = MIN ( dim_date[date] )
+VAR LastDay  = MAX ( dim_date[date] )
+RETURN CALCULATE ( [Customers],
+    KEEPFILTERS ( dim_customer[first_purchase] >= FirstDay
+               &amp;&amp; dim_customer[first_purchase] <= LastDay ) )
+
+-- Of last year's customers, the share who bought again this year
+Customers Kept % =
+VAR LastYear = CALCULATETABLE ( VALUES ( fact_sales[customer_id] ),
+    SAMEPERIODLASTYEAR ( dim_date[date] ), NOT ISBLANK ( fact_sales[customer_id] ) )
+VAR ThisYear = CALCULATETABLE ( VALUES ( fact_sales[customer_id] ),
+    NOT ISBLANK ( fact_sales[customer_id] ) )
+RETURN DIVIDE ( COUNTROWS ( INTERSECT ( LastYear, ThisYear ) ), COUNTROWS ( LastYear ) )</code></pre>
+        <p>
+          A label measure and a color measure for each card turn the year-over-year change into the "+1.9% vs last year" line, green or red.
+          For the return rate the colors are reversed: up is bad. Before publishing, every total was checked against the same numbers calculated in Python.
+        </p>
+
+        <h2>What the page says about FY2011</h2>
+        <ul class="fix-list">
+          <li><strong>Revenue grew 1.9%, to £9.33M, but on fewer orders.</strong> Orders fell 4.0%; the average order grew 6.8%, to £508. Growth came from bigger baskets, not more buying.</li>
+          <li><strong>The UK was flat; growth came from abroad.</strong> UK revenue moved less than 0.1% and is 84.5% of the total. Europe grew 3%, and the rest of the world tripled, mostly Australia (£30k to £138k) and Japan.</li>
+          <li><strong>The year is decided in the autumn.</strong> September to November bring 38% of the year's revenue. Spring was weak: April was 24% below the year before.</li>
+          <li><strong>Customers stay.</strong> 63.9% of FY2010's customers bought again in FY2011, and they bring most of the revenue. The 1,585 new customers added £1.45M, 15% of sales.</li>
+          <li><strong>Two things to watch.</strong> The return rate rose from 2.6% to 3.1% of sales, and guest orders (no customer ID) went from 11% to 15% of sales. Those sales can't be tied to a customer, so they can't be followed up.</li>
+        </ul>
+
+        <h2>What this shows</h2>
+        <ul>
+          <li><strong>Data preparation before visuals:</strong> duplicates, non-product lines and cancellations handled and logged, so the headline number means what it says.</li>
+          <li><strong>A model built for analysis:</strong> a star schema with a date table and one-way filters, which keeps the measures simple and fast on a million rows.</li>
+          <li><strong>DAX beyond sums:</strong> time intelligence, new and returning customers, retention with table functions, and dynamic labels and colors.</li>
+          <li><strong>Designed for an executive:</strong> one page, five numbers with their trend, and charts that answer "where" and "who" without a click.</li>
+        </ul>
+        <p>
+          Files in <code>analysis/09-powerbi-showcase</code>: <a href="../analysis/09-powerbi-showcase/get_data.py">get_data.py</a>, <a href="../analysis/09-powerbi-showcase/prepare.py">prepare.py</a>,
+          and in <code>powerbi</code>: <a href="../analysis/09-powerbi-showcase/powerbi/online-retail-executive.pbix" download>online-retail-executive.pbix</a>,
+          <a href="../analysis/09-powerbi-showcase/powerbi/measures.dax">measures.dax</a> and the <a href="../analysis/09-powerbi-showcase/powerbi/README.md">build guide</a>.
+          Data: <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">UCI Machine Learning Repository, Online Retail II</a> (Daqing Chen, CC BY 4.0).
+        </p>
+      </div>
+    </section>
+
+    <section class="next-project">
+      <div class="container">
+        <p class="eyebrow">Keep exploring</p>
+        <a href="excel-product-range-review.html" class="btn btn--ghost">Excel showcase</a>
+        <a href="../index.html#projects" class="btn">Back to all projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Keila Payares</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

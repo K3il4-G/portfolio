@@ -1,0 +1,75 @@
+table alerts_weekly
+	lineageTag: d24bc9e9-057a-4f0f-8a91-968b1607c6b6
+
+	column agency
+		dataType: string
+		lineageTag: 2b30996d-6fa5-47ad-b989-9dbaa96a3398
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_ending
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 00b30731-e431-442d-9e4b-3723c1f29d38
+		summarizeBy: none
+		sourceColumn: week_ending
+
+		annotation SummarizationSetBy = Automatic
+
+	column requests
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5fdcdb35-4927-40e6-bdb4-a9ffc94d51ae
+		summarizeBy: sum
+		sourceColumn: requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 83fed7ff-9d22-46e0-bef0-b3723864e221
+		summarizeBy: sum
+		sourceColumn: expected
+
+		annotation SummarizationSetBy = Automatic
+
+	column lower
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 834e8204-c3fb-4f3e-8e0f-1b52d5518de8
+		summarizeBy: sum
+		sourceColumn: lower
+
+		annotation SummarizationSetBy = Automatic
+
+	column upper
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8bb30fe1-fecd-4d44-9703-7e368c44a1e8
+		summarizeBy: sum
+		sourceColumn: upper
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag
+		dataType: boolean
+		lineageTag: b7de5484-fdc3-4aaf-982e-d45f7bbbf826
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition alerts_weekly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "alerts_weekly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"agency", type text}, {"week_ending", type date}, {"requests", Int64.Type}, {"expected", type number}, {"lower", type number}, {"upper", type number}, {"flag", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

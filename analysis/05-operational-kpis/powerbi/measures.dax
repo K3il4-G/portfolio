@@ -1,0 +1,67 @@
+// ============================================================
+// Measures for the 311 Operational KPIs report.
+// Create each one in the _Measures table (Modeling -> New measure).
+// ============================================================
+
+// ---------- Volume and speed (fact_daily) ----------
+Requests = SUM ( fact_daily[requests] )
+
+Closed in 7 Days % =
+DIVIDE ( SUM ( fact_daily[within_7d] ), [Requests] )
+
+Closed in 3 Days % =
+DIVIDE ( SUM ( fact_daily[within_3d] ), [Requests] )
+
+Valid Close Time % =
+DIVIDE ( SUM ( fact_daily[closed_valid] ), [Requests] )
+
+Requests Year Before =
+CALCULATE ( [Requests], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Requests vs Year Before % =
+DIVIDE ( [Requests] - [Requests Year Before], [Requests Year Before] )
+
+Closed in 7 Days % Year Before =
+CALCULATE ( [Closed in 7 Days %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Closed in 7 Days Change (pts) =
+( [Closed in 7 Days %] - [Closed in 7 Days % Year Before] ) * 100
+
+// ---------- Backlog (backlog_monthly): value at the last month in the filter ----------
+Open Requests =
+VAR LastMonth = MAX ( backlog_monthly[month_start] )
+RETURN CALCULATE ( SUM ( backlog_monthly[backlog] ), backlog_monthly[month_start] = LastMonth )
+
+Open a Year or More =
+VAR LastMonth = MAX ( backlog_monthly[month_start] )
+RETURN CALCULATE ( SUM ( backlog_monthly[open_1y_plus] ), backlog_monthly[month_start] = LastMonth )
+
+// ---------- Early warnings (alerts_weekly, alert_episodes) ----------
+Weekly Requests = SUM ( alerts_weekly[requests] )
+Expected = SUM ( alerts_weekly[expected] )
+Normal Range Low = SUM ( alerts_weekly[lower] )
+Normal Range High = SUM ( alerts_weekly[upper] )
+
+Alert Weeks =
+CALCULATE ( COUNTROWS ( alerts_weekly ), alerts_weekly[flag] = TRUE () )
+
+// Shows the week's requests only when it is an alert, for red markers on the line chart
+Alert Marker =
+IF ( [Alert Weeks] > 0, [Weekly Requests] )
+
+Alerts = COUNTROWS ( alert_episodes )
+
+// ---------- Heat season (heat_daily, heat_forecast) ----------
+Heat Requests = SUM ( heat_daily[heat_requests] )
+Avg Temperature (°C) = AVERAGE ( heat_daily[temp_mean_c] )
+
+Heat Closed in 3 Days % =
+DIVIDE ( SUM ( heat_daily[within_3d] ), [Heat Requests] )
+
+Forecast = SUM ( heat_forecast[p50] )
+Forecast Low = SUM ( heat_forecast[p10] )
+Forecast High = SUM ( heat_forecast[p90] )
+Capacity Line = 8000
+
+Weeks Likely Above Capacity =
+SUMX ( heat_forecast, heat_forecast[share_above_capacity] )

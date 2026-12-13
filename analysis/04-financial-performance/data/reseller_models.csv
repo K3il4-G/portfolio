@@ -1,0 +1,118 @@
+model,category,subcategory,year,units,sales,product_cost,gross_profit
+Bike Wash,Accessories,Cleaners,2013,2184,10171.38,6493.69,3677.69
+Cable Lock,Accessories,Locks,2012,979,14637.6,10095.94,4541.66
+Chain,Components,Chains,2013,734,8891.95,6596.16,2295.79
+Classic Vest,Clothing,Vests,2013,5620,204535.14,133469.38,71065.76
+Cycling Cap,Clothing,Caps,2011,945,4873.59,5391.41,-517.83
+Cycling Cap,Clothing,Caps,2012,2089,10617.18,10924.84,-307.66
+Cycling Cap,Clothing,Caps,2013,2573,13483.71,17811.08,-4327.36
+Front Brakes,Components,Brakes,2013,725,46209.71,34282.35,11927.36
+Front Derailleur,Components,Derailleurs,2013,759,41519.99,30831.79,10688.2
+Full-Finger Gloves,Clothing,Gloves,2012,5469,117209.51,85704.15,31505.35
+HL Bottom Bracket,Components,Bottom Brackets,2013,509,37103.05,27456.27,9646.77
+HL Crankset,Components,Cranksets,2013,568,137867.02,102135.26,35731.76
+HL Fork,Components,Forks,2012,420,57729.95,42795.31,14934.64
+HL Headset,Components,Headsets,2012,242,18110.8,13401.98,4708.81
+HL Mountain Frame,Components,Mountain Frames,2011,946,710446.95,613352.56,97094.39
+HL Mountain Frame,Components,Mountain Frames,2012,1571,1163465.85,1033157.63,130308.21
+HL Mountain Frame,Components,Mountain Frames,2013,1529,1245587.94,1136806.62,108781.32
+HL Mountain Front Wheel,Components,Wheels,2012,192,34584.77,25592.74,8992.03
+HL Mountain Handlebars,Components,Handlebars,2012,229,15022.81,11116.87,3905.94
+HL Mountain Handlebars,Components,Handlebars,2013,210,15154.02,11213.98,3940.04
+HL Mountain Pedal,Components,Pedals,2013,733,35524.71,26358.39,9166.32
+HL Mountain Rear Wheel,Components,Wheels,2012,781,152590.66,113466.41,39124.25
+HL Mountain Seat/Saddle 2,Components,Saddles,2013,486,15349.82,11358.89,3990.93
+HL Road Frame,Components,Road Frames,2011,57,43210.33,42634.19,576.14
+HL Road Frame,Components,Road Frames,2012,693,541107.01,500523.96,40583.05
+HL Road Frame,Components,Road Frames,2013,623,535094.7,541159.11,-6064.41
+HL Road Front Wheel,Components,Wheels,2012,500,99018.0,73273.3,25744.7
+HL Road Handlebars,Components,Handlebars,2012,282,18499.71,13689.77,4809.93
+HL Road Handlebars,Components,Handlebars,2013,263,18978.61,14044.17,4934.43
+HL Road Pedal,Components,Pedals,2013,618,30031.09,22223.03,7808.06
+HL Road Rear Wheel,Components,Wheels,2012,75,16067.7,11890.1,4177.6
+HL Road Seat/Saddle 2,Components,Saddles,2013,109,3442.66,2547.57,895.09
+HL Touring Frame,Components,Touring Frames,2013,2035,1220947.51,1224548.43,-3600.92
+HL Touring Handlebars,Components,Handlebars,2013,194,10658.75,7887.48,2771.27
+HL Touring Seat/Saddle,Components,Saddles,2013,397,12538.85,9278.76,3260.08
+Half-Finger Gloves,Clothing,Gloves,2012,1690,23785.69,16415.98,7369.7
+Half-Finger Gloves,Clothing,Gloves,2013,3221,46795.44,29502.11,17293.33
+Hitch Rack - 4-Bike,Accessories,Bike Racks,2013,2617,182830.88,117450.96,65379.92
+Hydration Pack,Accessories,Hydration Packs,2013,1860,60151.35,38253.32,21898.03
+LL Bottom Bracket,Components,Bottom Brackets,2013,350,11337.9,8390.06,2947.84
+LL Crankset,Components,Cranksets,2013,399,42012.31,31089.12,10923.18
+LL Fork,Components,Forks,2012,175,15563.1,11516.7,4046.4
+LL Headset,Components,Headsets,2012,85,1744.2,1290.71,453.49
+LL Mountain Frame,Components,Mountain Frames,2013,3071,474773.96,433739.94,41034.02
+LL Mountain Front Wheel,Components,Wheels,2012,560,20385.37,15103.65,5281.72
+LL Mountain Handlebars,Components,Handlebars,2012,373,9061.85,6705.79,2356.05
+LL Mountain Handlebars,Components,Handlebars,2013,401,10628.72,7930.1,2698.63
+LL Mountain Pedal,Components,Pedals,2013,409,9936.25,7352.84,2583.41
+LL Mountain Rear Wheel,Components,Wheels,2012,294,15478.22,11453.89,4024.33
+LL Mountain Seat/Saddle 2,Components,Saddles,2013,304,4937.26,3660.56,1276.71
+LL Road Frame,Components,Road Frames,2011,1468,267374.72,263809.72,3565.0
+LL Road Frame,Components,Road Frames,2012,3287,643818.27,595857.14,47961.13
+LL Road Frame,Components,Road Frames,2013,890,179841.04,182116.34,-2275.29
+LL Road Handlebars,Components,Handlebars,2012,94,2283.68,1689.93,593.75
+LL Road Handlebars,Components,Handlebars,2013,79,2111.2,1562.29,548.91
+LL Road Pedal,Components,Pedals,2013,777,18876.44,13968.6,4907.84
+LL Road Rear Wheel,Components,Wheels,2012,809,54639.05,40432.93,14206.12
+LL Road Seat/Saddle 1,Components,Saddles,2013,9,146.45,108.37,38.08
+LL Touring Frame,Components,Touring Frames,2013,1348,269554.2,269400.36,153.84
+LL Touring Handlebars,Components,Handlebars,2013,47,1299.74,961.81,337.93
+LL Touring Seat/Saddle,Components,Saddles,2013,74,1204.13,891.06,313.07
+Long-Sleeve Logo Jersey,Clothing,Jerseys,2011,1818,52250.51,57674.96,-5424.45
+Long-Sleeve Logo Jersey,Clothing,Jerseys,2012,4199,119516.14,122109.86,-2593.72
+Long-Sleeve Logo Jersey,Clothing,Jerseys,2013,4758,140180.66,183146.36,-42965.7
+ML Crankset,Components,Cranksets,2013,52,8002.49,5921.84,2080.64
+ML Headset,Components,Headsets,2012,636,38536.29,28885.08,9651.21
+ML Mountain Frame,Components,Mountain Frames,2012,1490,311504.9,276870.76,34634.14
+ML Mountain Frame-W,Components,Mountain Frames,2012,477,99815.11,88635.81,11179.31
+ML Mountain Frame-W,Components,Mountain Frames,2013,1542,336292.31,307437.33,28854.98
+ML Mountain Front Wheel,Components,Wheels,2012,232,29096.28,21531.25,7565.03
+ML Mountain Handlebars,Components,Handlebars,2012,699,23565.68,17470.25,6095.44
+ML Mountain Handlebars,Components,Handlebars,2013,660,24469.45,18145.05,6324.4
+ML Mountain Pedal,Components,Pedals,2013,312,11623.25,8601.22,3022.03
+ML Mountain Rear Wheel,Components,Wheels,2012,785,110577.48,82264.15,28313.32
+ML Mountain Seat/Saddle 2,Components,Saddles,2013,481,11267.36,8358.91,2908.44
+ML Road Frame,Components,Road Frames,2011,320,114207.36,112684.61,1522.75
+ML Road Frame-W,Components,Road Frames,2012,1699,551245.14,509901.84,41343.3
+ML Road Frame-W,Components,Road Frames,2013,1323,472176.05,477527.32,-5351.27
+ML Road Front Wheel,Components,Wheels,2012,460,68554.26,50730.13,17824.13
+ML Road Pedal,Components,Pedals,2013,605,22538.67,16678.64,5860.03
+ML Road Rear Wheel,Components,Wheels,2012,54,8922.47,6602.63,2319.85
+ML Touring Seat/Saddle,Components,Saddles,2013,70,1643.88,1216.47,427.41
+Men's Bib-Shorts,Clothing,Bib-Shorts,2012,2789,149499.35,103530.19,45969.16
+Men's Sports Shorts,Clothing,Shorts,2012,2052,73561.33,50778.59,22782.75
+Minipump,Accessories,Pumps,2012,1008,12073.53,8311.87,3761.66
+Mountain Bike Socks,Clothing,Socks,2011,1154,6328.29,3919.33,2408.96
+Mountain-100,Bikes,Mountain Bikes,2011,4438,8331493.97,8453550.15,-122056.18
+Mountain-200,Bikes,Mountain Bikes,2012,5451,6724226.5,6059246.25,664980.25
+Mountain-200,Bikes,Mountain Bikes,2013,4829,6644053.43,6074839.79,569213.64
+Mountain-300,Bikes,Mountain Bikes,2012,2699,1747297.68,1615177.14,132120.53
+Mountain-400-W,Bikes,Mountain Bikes,2013,1190,548589.12,499536.3,49052.82
+Mountain-500,Bikes,Mountain Bikes,2013,3248,976800.95,982311.94,-5510.99
+Patch kit,Accessories,Tires and Tubes,2013,590,809.79,505.33,304.46
+Racing Socks,Clothing,Socks,2013,3186,16671.86,10712.29,5959.58
+Rear Brakes,Components,Brakes,2013,230,14697.0,10875.78,3821.22
+Rear Derailleur,Components,Derailleurs,2013,328,23903.33,17688.45,6214.88
+Road-150,Bikes,Road Bikes,2011,1084,2327306.81,2353682.91,-26376.1
+Road-250,Bikes,Road Bikes,2012,4127,5666029.14,5794170.05,-128140.92
+Road-250,Bikes,Road Bikes,2013,2022,2964272.22,3144104.65,-179832.43
+Road-350-W,Bikes,Road Bikes,2013,3315,3332297.24,3588520.65,-256223.41
+Road-450,Bikes,Road Bikes,2011,2046,1788676.71,1810113.18,-21436.47
+Road-550-W,Bikes,Road Bikes,2012,2818,1689919.82,1706719.45,-16799.63
+Road-550-W,Bikes,Road Bikes,2013,2513,1687421.19,1791969.54,-104548.35
+Road-650,Bikes,Road Bikes,2011,5053,2117824.78,2087628.25,30196.53
+Road-650,Bikes,Road Bikes,2012,10381,4788018.93,5052501.21,-264482.29
+Road-750,Bikes,Road Bikes,2013,2730,880452.45,938163.41,-57710.95
+Short-Sleeve Classic Jersey,Clothing,Jerseys,2013,6758,213249.76,280945.6,-67695.85
+Sport-100,Accessories,Helmets,2011,1741,35119.18,20940.4,14178.78
+Sport-100,Accessories,Helmets,2012,4375,87244.62,60717.13,26527.49
+Sport-100,Accessories,Helmets,2013,5729,118103.74,74971.41,43132.33
+Touring Pedal,Components,Pedals,2013,128,6220.03,4602.83,1617.2
+Touring-1000,Bikes,Touring Bikes,2013,4767,6377212.26,7064397.97,-687185.71
+Touring-2000,Bikes,Touring Bikes,2013,2180,1581058.76,1646228.74,-65169.99
+Touring-3000,Bikes,Touring Bikes,2013,4831,1950533.54,2229239.83,-278706.29
+Water Bottle,Accessories,Bottles and Cages,2013,2336,6830.84,4359.68,2471.16
+Women's Mountain Shorts,Clothing,Shorts,2013,6220,243934.67,162816.59,81118.08
+Women's Tights,Clothing,Tights,2012,4137,183355.36,127971.48,55383.89

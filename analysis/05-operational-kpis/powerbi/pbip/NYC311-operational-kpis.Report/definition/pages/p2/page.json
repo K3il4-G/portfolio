@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "p2",
+  "displayName": "Backlog and alerts",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "p2v05",
+      "target": "p2v02",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2v05",
+      "target": "p2v03",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2v05",
+      "target": "p2v04",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2v05",
+      "target": "p2v07",
+      "type": "NoFilter"
+    }
+  ]
+}
