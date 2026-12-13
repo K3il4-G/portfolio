@@ -2,6 +2,8 @@
 
 Personal portfolio: Business Intelligence & Data Analytics.
 
+**Live site: https://k3il4-g.github.io/portfolio/**
+
 A static site (HTML + CSS + a little JavaScript) with no build step, so it can be hosted for free on GitHub Pages.
 
 ## Structure
